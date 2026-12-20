@@ -55,32 +55,38 @@ if (!empty($_GET['id'])) {
         case '8':
             echo HEROES;
             break;
+        case '50':
+            echo defined('PLUSSTATS_TITLE') ? PLUSSTATS_TITLE : 'Graphical statistics';
+            break;
         case '0':
             echo GENERAL;
             break;
         case '99':
-            echo 'WW';
+            echo WWS;
             break;
         case '7':
-            echo 'TOP 10 PLAYERS';
+            echo TOP10A;
             break;
         case '31':
-            echo 'ATTACKERS';
+            echo TOP10PA;
             break;
         case '32':
-            echo 'DEFENDERS';
+            echo TOP10PD;
             break;
 		case '41':
-            echo 'ALLIANCES Attackers';
+            echo TOP10AA;
             break;
         case '42':
-            echo 'ALLIANCES Defenders';
+            echo TOP10AD;
             break;
         case '43':
-            echo 'TOP 10 ALLIANCES';
+            echo TOP10A;
             break;
         case '1':
             echo PLAYERS;
+            break;
+		case '3':
+            echo MILESTONES;
             break;
     }
 } else {
@@ -101,15 +107,11 @@ if (!empty($_GET['id'])) {
 	<link href="<?php echo GP_LOCATE; ?>lang/en/lang.css?f4b7d" rel="stylesheet" type="text/css" />
 	<link href="<?php echo GP_LOCATE; ?>lang/en/compact.css?f4b7i" rel="stylesheet" type="text/css" />
 	<?php
-	if($session->gpack == null || GP_ENABLE == false) {
+	// GP_LOCATE contine deja pachetul efectiv: alegerea jucatorului cand
+	// e permisa si valida, altfel pachetul serverului (vezi config.php).
 	echo "
 	<link href='".GP_LOCATE."travian.css?e21d2' rel='stylesheet' type='text/css' />
 	<link href='".GP_LOCATE."lang/en/lang.css?e21d2' rel='stylesheet' type='text/css' />";
-	} else {
-	echo "
-	<link href='".$session->gpack."travian.css?e21d2' rel='stylesheet' type='text/css' />
-	<link href='".$session->gpack."lang/en/lang.css?e21d2' rel='stylesheet' type='text/css' />";
-	}
 	?>
 	<script type="text/javascript">
 
@@ -134,6 +136,9 @@ if (!empty($_GET['id'])) {
  | <a href="statistiken.php?id=2" <?php if(isset($_GET['id']) && $_GET['id'] == 2) { echo "class=\"selected \""; } ?>><?php echo VILLAGES; ?></a>
  | <a href="statistiken.php?id=8" <?php if(isset($_GET['id']) && $_GET['id'] == 8) { echo "class=\"selected \""; } ?>><?php echo HEROES; ?></a>
  | <a href="statistiken.php?id=0" <?php if(isset($_GET['id']) && $_GET['id'] == 0) { echo "class=\"selected \""; } ?>><?php echo GENERAL; ?></a>
+<?php if (defined('NEW_FUNCTIONS_MILESTONES') && NEW_FUNCTIONS_MILESTONES): ?>
+ | <a href="statistiken.php?id=3"<?php if (isset($_GET['id']) && $_GET['id'] == 3) echo ' class="selected"'; ?>><?php echo MILESTONES; ?></a>
+<?php endif; ?>
  <?php if(WW == true) { echo
  '|'; } else { echo ''; } ?> <a href="statistiken.php?id=99" <?php if(isset($_GET['id']) && $_GET['id'] == 99) { echo "class=\"selected \""; } ?>><?php if(WW == true) { echo
  'WW'; } else { echo ''; }?></a>
@@ -153,6 +158,9 @@ if(isset($_GET['id'])) {
 		case 2:
 			include("Templates/Ranking/villages.tpl");
 			break;
+		case 3:
+			include("Templates/Ranking/milestones.tpl");
+			break;
 		case 4:
 			include("Templates/Ranking/alliance.tpl");
 			break;
@@ -168,6 +176,18 @@ if(isset($_GET['id'])) {
 		case 13:
 			include("Templates/Ranking/player_3.tpl");
 			break;
+		case 16:
+			include("Templates/Ranking/player_6.tpl");
+			break;
+		case 17:
+			include("Templates/Ranking/player_7.tpl");
+			break;
+		case 18:
+			include("Templates/Ranking/player_8.tpl");
+			break;
+		case 19:
+			include("Templates/Ranking/player_9.tpl");
+			break;
 		case 41:
 			include("Templates/Ranking/alliance_attack.tpl");
 			break;
@@ -176,6 +196,11 @@ if(isset($_GET['id'])) {
 			break;
 		case 43:
 			include("Templates/Ranking/ally_top10.tpl");
+			break;
+		case 50:
+			// Statistici grafice (Travian Plus). Sablonul isi verifica singur si
+			// flagul, si contul Plus, deci intrarea directa pe URL nu ocoleste nimic.
+			include("Templates/Ranking/statistics.tpl");
 			break;
 		case 0:
 			include("Templates/Ranking/general.tpl");

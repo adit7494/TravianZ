@@ -3,16 +3,21 @@
 #################################################################################
 ##              -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-                 ##
 ## --------------------------------------------------------------------------- ##
-##  Project:       TravianZ                                                    ##
-##  Version:       30.04.2026                                                   ##
-##  Filename       Alliance.php                                                ##
-##  Developed by:  Dzoki                                                       ##
-##  Refactored by: Shadow (cata7007@gmail.com)                                 ##
-##  License:       TravianZ Project                                            ##
-##  Copyright:     TravianZ (c) 2010-2026. All rights reserved.                ##
-##  URLs:          https://travianz.org                                        ##
-##                 https://github.com/Shadowss/TravianZ                        ##
-##                                                                             ##
+##  Filename       : Alliance.php                      	                       ##
+##  Type           : Alliance System Backend                                   ##
+## --------------------------------------------------------------------------- ##
+##  Developed by   : Dzoki           			                               ##
+##  Refactored by  : Shadow & Ferywir									       ##
+##  Thanks to      : ronix, InCube, Akakori, Elmar & Kirilloid                 ##
+## --------------------------------------------------------------------------- ##
+##  Contact        : cata7007@gmail.com                                        ##
+##  Project        : TravianZ                                                  ##
+##  URLs:          : https://travianz.org                                      ##
+##  GitHub         : https://github.com/Shadowss/TravianZ                      ##
+## --------------------------------------------------------------------------- ##
+##  License        : TravianZ Project                                          ##
+##  Copyright      : TravianZ (c) 2010-2026. All rights reserved.              ##
+## --------------------------------------------------------------------------- ##
 #################################################################################
 
 use App\Entity\User;
@@ -347,6 +352,12 @@ class Alliance {
 					// Acceptăm invitația
                     $database->removeInvitation($inviteID);
                     $database->updateUserField($invite['uid'], "alliance", $invite['alliance'], 1);
+                    // Bonusurile de alianta devin disponibile treptat pentru
+                    // membrii noi, deci retinem cand a intrat. Fara asta,
+                    // cineva ar putea sari dintr-o alianta in alta doar ca sa
+                    // culeaga bonusuri de nivel mare.
+                    $database->updateUserField($invite['uid'], "alliance_joined", time(), 1);
+
                     $database->createAlliPermissions($invite['uid'], $invite['alliance'], '', 0, 0, 0, 0, 0, 0, 0, 0);
                     // Invalidate the 30s session user-cache (see Session::PopulateVar) so the
                     // new alliance membership shows up immediately, without a re-login.
@@ -398,7 +409,23 @@ class Alliance {
         }
         $maxMembers = $bid18[$building->getTypeLevel(18)]['attri'];
         $aid = $database->createAlliance($tag, $name, $session->uid, $maxMembers);
+		
+		// Milestone: first alliance ever founded on the server.
+        if (defined('NEW_FUNCTIONS_MILESTONES') && NEW_FUNCTIONS_MILESTONES) {
+            $database->recordMilestoneIfFirst('first_alliance', $session->uid, 0, $tag . ' - ' . $name);
+        }
+		
         $database->updateUserField($session->uid, "alliance", $aid, 1);
+
+        // FONDATORUL nu e "membru nou": alianta nu exista inaintea lui, deci nu
+        // are de unde sa "sara" ca sa culeaga bonusuri deja deblocate. Lasam
+        // alliance_joined pe 0, adica acces complet.
+        //
+        // Intarzierea de disponibilitate exista ca sa nu poti trece dintr-o
+        // alianta in alta doar ca sa profiti de nivelurile ei mari - lucru
+        // imposibil intr-o alianta pe care tocmai ai infiintat-o.
+        $database->updateUserField($session->uid, "alliance_joined", 0, 1);
+
         $database->procAllyPop($aid);
         $database->createAlliPermissions($session->uid, $aid, 'Alliance founder', '1', '1', '1', '1', '1', '1', '1', '1');
         // Invalidate the 30s session user-cache (see Session::PopulateVar) so the

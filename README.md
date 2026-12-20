@@ -1,5 +1,7 @@
 # TravianZ
 
+**English** | [简体中文](./README.zh-CN.md)
+
 [![Maintenance](https://img.shields.io/maintenance/yes/2026.svg)](https://github.com/Shadowss/TravianZ)
 [![GitHub Release](https://img.shields.io/github/release/Shadowss/TravianZ/all.svg)](https://github.com/Shadowss/TravianZ)
 [![GitHub contributors](https://img.shields.io/github/contributors/Shadowss/TravianZ.svg)](https://github.com/Shadowss/TravianZ)
@@ -11,7 +13,7 @@ This repository currently targets modern local/server setups with PHP 8.x and Ma
 
 Project Status
 
-* Version: v10 Full Refactor
+* Version: v11 Full Refactor
 * PHP 8.3+ compatible
 * Actively maintained
 * Suitable for production servers
@@ -21,26 +23,78 @@ Upgrading from older versions is not recommended. Perform a fresh installation a
 
 ⸻
 
-Version 10 Highlights
+Version 11 Highlights
 
 Massive Code Refactor
 
 * Fully refactored Templates folder/system.
 * Added 🇫🇷 French and 🇷🇴 Romanian languages.
-* Large portions of GameEngine fully refactored.
-* Remaining work planned for parts of Automation, Database, Units and Technology.
+* GameEngine fully refactored, file by file, with randomized equivalence testing (20k-30k cases per critical function).
+* Database.php (~450 methods) split into 14 domain traits under GameEngine/Database/ - zero call-site changes, validated via reflection parity.
+* Automation.php (~116 methods) split into 11 domain traits under GameEngine/Automation/ using the same method.
+* Village.php: production getters unified, one UPDATE per resource tick instead of two, side-effect-free constructor with explicit tick(), automation lock race (TOCTOU) fixed.
+* Building.php: build requirements rewritten as a declarative table, per-village instance caches, dead code removed (2,085 -> 1,829 lines).
+* Units.php, Market.php, Message.php, Profile.php and Chat.php refactored and hardened.
 * starvation() function in Automation refactored and split into multiple methods.
 * sendUnitsComplete() function fully refactored, reducing a 1711-line function into 26 separate methods.
 * checkAllianceEmbassiesStatus() in Database redesigned and split into multiple functions.
 * Medal system completely rewritten for easier maintenance and readability.
 * Removed obsolete and unused code/folders from both the game and Admin Panel.
+* Automation moved to a real cron job.
+* Database cleanup with configurable retention (battle reports, chat, stale rows).
+* SQL index audit for hot columns.
+* Static asset compression and browser caching (.htaccess).
+
+⸻
+
+New Playable Tribes
+
+Four fully playable tribes added on top of the original three, across the data layer, game engine and templates:
+
+* Huns (tribe 6, units u51-u60) - Command Center (gid 44) replaces Residence/Palace, Makeshift Wall.
+* Egyptians (tribe 7, units u61-u70) - Waterworks, Stone Wall.
+* Spartans (tribe 8, units u71-u80) - Defensive Wall.
+* Vikings (tribe 9, units u81-u90) - Barricade.
+* New buildings integrated across gids 42-50 (incl. the Hospital family and Great Workshop) with per-tribe build requirements.
+* Unit-range formula (tribe-1)*10+1; Great Building training queue offset moved to +500 to avoid unit-ID conflicts.
+* Per-tribe Academy templates, troops.tpl unit cap raised 50 -> 90, statistics routing and CSS, profile/ranking/map tribe arrays, admin dropdowns, install feature flags.
+* Three-step registration wizard: visual tribe cards -> starting quadrant -> confirmation.
+
+⸻
+
+T4 Hero System
+
+Travian 4-style hero system ported into the T3.6 engine, in phases:
+
+* Items backend (HeroItems.php) with equippable hero items and data layer.
+* Adventures backend (HeroAdventure.php) with adventure generation and rewards.
+* Auction house (HeroAuction.php) for player-to-player item trading.
+* A new ability : resources production added.
+* Battle and speed integration (HeroBattleBonus.php + Battle.php hooks): item fighting strength, per-unit weapon bonuses, armor damage reduction, hunting horn and speed effects, artwork culture-point item.
+
+⸻
+
+Alliance Bonus System
+
+Travian 4-style alliance system ported into the T3.6 engine, in phases:
+
+* Added Metalurgy Bonus - Speeds up troop training in every troop-producing building. Multiplies with hero helmets.
+* Added Philosophy Bonus - Increases culture point production from buildings and hero helmets. Town hall celebrations are not affected.
+* Added Metallurgy Bonus - Increases the offensive and defensive strength of your troops, on top of your smithy upgrades.
+* Added Commerce Bonus - Increases how much each merchant can carry. Multiplies with the trade office.
 
 ⸻
 
 Admin Panel
 
 * Complete frontend and backend redesign.
+* Multi-Account Detection
+* Push Protection Dashboard
+* Registration Blocklist
+* Add Protected Players (cannot attack,raid,etc.)
+* Quest Editor Page
 * New Admin Panel design.
+* World Map Heatmap
 * New homepage with server statistics.
 * New Server Info page.
 * New Natars Management format.
@@ -73,10 +127,17 @@ Admin Panel
 Gameplay Improvements
 
 * Vacation Mode added (requires 9 conditions).
+* Added Graphical Statistics
+* Added Sitters Permissions
+* Added time reduction display for Stables, Barracks, and Workshop (Artifacts, Hero Bonus, Alliance Bonus).
+* Added Server Milestones
+* Activated gpack for each player
+* NEW gpack travian_t4 style buildings
 * Alliance rank and privilege management added.
 * Main Building instant demolition with 10 gold.
 * Account Statement added in Travian Plus section (received/spent gold history).
 * Winner registration check added.
+* Added Reports filter on Attacks
 * Medal onclick support.
 * Complete Preferences system (frontend & backend):
     * Language
@@ -85,6 +146,8 @@ Gameplay Improvements
     * Reports
     * Auto-completions
     * Other player settings
+* Server Milestones system (first village, first artifact, WW progress...) with ranking widget and SVG badges.
+* Mead-Festival mechanic for the Brewery (Teuton-only, 72-hour timer) with correct catapult-confusion integration.
 * New Special Medal System:
     * Artifact Owner
     * WW Owner
@@ -108,6 +171,11 @@ Bug Fixes
     * Various game mechanics
 * Winner registration issues fixed.
 * Punish troop deletion fixed.
+* Huns can now build the Stonemason's Lodge (via Command Center >= 3) - engine and templates.
+* Master Builder gold finish now always deducts resources (was free with <= 2 queued jobs) and validates the building type instead of the slot number.
+* finishAll() no longer recomputes culture points from stale cached data (wrong CP was being persisted).
+* isCastleBuilt() strict type check - a WW at level 26 or a matching village ref no longer falsely blocks Palace construction.
+* Undefined-variable warnings on PHP 8 fixed (chat refresh wrote to the error log on every request).
 
 ⸻
 
@@ -118,6 +186,10 @@ Security Improvements
 * New CSRF protection system implemented.
 * Added protection against race conditions.
 * Improved validation across critical systems.
+* Server-side culture-point check on village founding was silently bypassed - fixed (client-side was the only enforcement).
+* IDOR in friend-list operations fixed: client-supplied user ID replaced with the session user.
+* Negative-amount guard on marketplace resource sending.
+* Repo-wide audit (342 PHP files, ~66k lines): systemic cache-invalidation gaps closed via a central invalidateCachesFor(), reflected XSS fixes (warsim.php, Preferences), hardened .htaccess, error_reporting bitmask and MD5-fallback guards.
 
 ⸻
 
@@ -158,18 +230,16 @@ Completed
 * Templates system.
 * Admin Panel.
 * Frontend and backend redesign.
-* Major parts of GameEngine.
-* Automation functions.
-* Database alliance systems.
+* GameEngine (full sweep - all files audited, refactored where needed).
+* Automation functions + split into 11 domain traits.
+* Database split into 14 domain traits, with request-level caching and central invalidation.
+* Units, Technology, Village, Building, Market, Message, Profile and Chat refactors.
 * Medal system.
 * Logging system.
 
 Still Planned
 
-* Remaining Automation cleanup.
-* Database optimization.
-* Units system refactor.
-* Technology system refactor.
+Nothing for the moment !
 
 ⸻
 
@@ -223,6 +293,8 @@ Notes:
   - World data
   - Croppers build
 5. After success, access the game root.
+6. Installation in cPanel (Cron Jobs → Add New Cron Job, every minute):
+   - * * * * * /usr/bin/php /home/USER/public_html/cron.php >/dev/null 2>&1 (REPLACE USER WITH YOUR USERNAME)
 
 ## Environment Configuration
 
@@ -355,8 +427,17 @@ docker compose up -d
 # Logs
 docker compose logs -f web
 
-# Validate PHP files
-find . -name '*.php' -not -path './var/*' -print0 | xargs -0 -n1 php -l
+# Run every local quality check
+./scripts/check.sh
+
+# Run only PHP syntax checks and regression tests
+./scripts/check.sh php
+
+# Run all zero-dependency regression and contract tests
+./scripts/check.sh test
+
+# Validate Docker Compose
+./scripts/check.sh compose
 ```
 
 Repository references:

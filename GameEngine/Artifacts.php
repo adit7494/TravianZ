@@ -3,16 +3,21 @@
 #################################################################################
 ##              -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-                 ##
 ## --------------------------------------------------------------------------- ##
-##  Project:       TravianZ                                                    ##
-##  Version:       13.05.2026	           			       			   		   ##
-##  Filename       Artifacts.php                                               ##
-##  Developed by:  Dzoki							   						   ##
-##  Refactored by: Shadow (cata7007@gmail.com)								   ##
-##  License:       TravianZ Project                                            ##
-##  Copyright:     TravianZ (c) 2010-2026. All rights reserved.                ##
-##  URLs:          https://travianz.org                                        ##
-##                 https://github.com/Shadowss/TravianZ                        ##
-##                                                                             ##
+##  Filename       : Artifacts.php                     	                       ##
+##  Type           : Artifacts System Backend                                  ##
+## --------------------------------------------------------------------------- ##
+##  Developed by   : Dzoki           			                               ##
+##  Refactored by  : Shadow & Ferywir									       ##
+##  Thanks to      : ronix, InCube, Akakori, Elmar & Kirilloid                 ##
+## --------------------------------------------------------------------------- ##
+##  Contact        : cata7007@gmail.com                                        ##
+##  Project        : TravianZ                                                  ##
+##  URLs:          : https://travianz.org                                      ##
+##  GitHub         : https://github.com/Shadowss/TravianZ                      ##
+## --------------------------------------------------------------------------- ##
+##  License        : TravianZ Project                                          ##
+##  Copyright      : TravianZ (c) 2010-2026. All rights reserved.              ##
+## --------------------------------------------------------------------------- ##
 #################################################################################
 
 class Artifacts
@@ -36,7 +41,7 @@ class Artifacts
      * @var string Default Natars' email
      */
     
-    NATARS_EMAIL = TRIBE5."@noreply.com",
+    NATARS_EMAIL = TRIBE5."@travianz.org",
     
     /**
      * @var string Default Natars' description
@@ -145,7 +150,68 @@ class Artifacts
         "f4" => 5, "f7" => 5, "f10" => 5, "f11" => 5,
         //All Cropland of the 6th level
         "f2" => 6, "f8" => 6, "f9" => 6, "f12" => 6, "f13" => 6, "f15" => 6],
-    
+
+	/**
+	 * @var array Natar Capital Army
+	 *
+	 * The Natar unit IDs are u41–u50. The classification follows the
+	 * $unitsbytype array (GameEngine/Data/unitdata.php), not the unit names:
+	 *
+	 *   u41 Pikeman, u42 Thorned Warrior, u43 Guardsman,
+	 *   u44 Birds of Prey (Scout), u45 Axerider, u46 Natarian Knight
+	 *        -> Main army, 9,000,000 units each
+	 *
+	 *   u47 War Elephant (Ram), u48 Ballista (Catapult),
+	 *   u49 Natarian Emperor (Chief), u50 Natarian Settler (Settler)
+	 *        -> 999 units each
+	 *
+	 * The Natars are exempt from starvation (see getProfileVillages, mode 2,
+	 * which excludes owner 3), so their enormous crop consumption does not
+	 * affect them.
+	 */
+
+    NATARS_CAPITAL_UNITS = [
+        41 => 9000000, 42 => 9000000, 43 => 9000000,
+        44 => 9000000, 45 => 9000000, 46 => 9000000,
+        47 => 999, 48 => 999, 49 => 999, 50 => 999
+    ],
+	
+	/**
+	 * @var array Natar Capital Buildings
+	 *
+	 * The capital is the Natar World Wonder village. It starts with the World
+	 * Wonder already present (level 0 – the Natars upgrade it themselves, see
+	 * AutomationNatarsWWBuild), along with the infrastructure required to support
+	 * its construction.
+	 *
+	 * All resource fields are level 20, while the Great Warehouses and Great
+	 * Granaries are fully built and filled, since each World Wonder level requires
+	 * hundreds of thousands of resources.
+	 *
+	 * Building slots 25, 26, 29, 30, and 33 remain EMPTY, as they are reserved for
+	 * World Wonder–related buildings.
+	 */
+
+    NATARS_CAPITAL_BUILDINGS = [
+	    //All Woodcutter of the 20th level
+        "f1" => 20, "f3" => 20, "f14" => 20, "f17" => 20,
+        //All Clay Pit of the 20th level
+        "f5" => 20, "f6" => 20, "f16" => 20, "f18" => 20,
+        //All Iron Mine of the 20th level
+        "f4" => 20, "f7" => 20, "f10" => 20, "f11" => 20,
+        //All Cropland of the 20th level
+        "f2" => 20, "f8" => 20, "f9" => 20, "f12" => 20, "f13" => 20, "f15" => 20,
+		// Town Hall, Great Warehouses (38), and Great Granaries (39), all at level 20.
+		// Building slots 25, 26, 29, 30, and 33 remain EMPTY, as they are reserved
+		// for World Wonder–related buildings.
+        "f19t" => 15, "f19" => 20, "f20t" => 38, "f20" => 20, "f21t" => 39, "f21" => 20,
+        "f22t" => 38, "f22" => 20, "f23t" => 39, "f23" => 20, "f24t" => 38, "f24" => 20,
+        "f27t" => 39, "f27" => 20, "f28t" => 38, "f28" => 20, "f31t" => 39, "f31" => 20,
+        "f32t" => 38, "f32" => 20, "f34t" => 38, "f34" => 20, "f35t" => 39, "f35" => 20,
+        "f36t" => 38, "f36" => 20, "f37t" => 39, "f37" => 20, "f38t" => 38, "f38" => 20,
+		// Rally Point, City Wall, World Wonder (level 0)
+        "f39t" => 16, "f39" => 20, "f40t" => 31, "f40" => 20, "f99t" => 40, "f99" => 0],
+
     /**
      * @var int The base amount of Natars' spying units, used when Natars account is created
      */
@@ -211,19 +277,58 @@ class Artifacts
         global $database;
         
         //Register the Natars account, the Natars' password is the same as the MH's one
+        //NOTE: pre-existing anomaly, left untouched - this call passes 8 args
+        //(...,  self::NATARS_DESC, self::NATARS_DESC2) but register() only
+        //accepts up to $desc (7 params), so NATARS_DESC2 is silently dropped
+        //by PHP. Not related to the crash fixed below.
         $password = $database->getUserField(5, 'password', 0);
         $database->register(TRIBE5, $password, self::NATARS_EMAIL, self::NATARS_TRIBE, null, self::NATARS_UID, self::NATARS_DESC, self::NATARS_DESC2);
-        
-        //Convert from coordinates to village IDs
-        $possibleWids = $database->getVilWrefs(self::NATARS_CAPITAL_COORDINATES);
-        
-        //Check if the villages aren't already taken
-        $wid = $database->getFreeVillage($possibleWids);
 
-        //Generate the Natars' capital
-        $wid = $database->generateVillages([['wid' => $wid, 'mode' => 2, 'type' => 3, 'kid' => 0, 'capital' => 1, 'pop' => 834, 'name' => null, 'natar' => 0]], self::NATARS_UID, TRIBE5);
+        //Idempotency guard: this whole method isn't wrapped in a transaction,
+        //so a previous run may have already built the Natars' capital (e.g.
+        //the register() call above went through, then the process died/timed
+        //out before finishing). Reuse the existing capital instead of trying
+        //to generate a second one, which would either collide or leave a
+        //stray village behind.
+        $existingCapital = $database->getVrefCapital(self::NATARS_UID);
+        if ($existingCapital) {
+            $wid = $existingCapital['wref'];
+        } else {
+            //Convert from coordinates to village IDs
+            $possibleWids = $database->getVilWrefs(self::NATARS_CAPITAL_COORDINATES);
+
+            //Check if the villages aren't already taken
+            $wid = $database->getFreeVillage($possibleWids);
+
+            //Generate the Natars' capital
+            //
+            // The capital starts with the World Wonder and the infrastructure defined
+            // in NATARS_CAPITAL_BUILDINGS. The data is passed in the same format used
+            // for World Wonder villages: [0] = column names, [1][] = values.
+            $capitalBuildings = [];
+            $capitalBuildings[0]   = array_keys(self::NATARS_CAPITAL_BUILDINGS);
+            $capitalBuildings[1][] = array_values(self::NATARS_CAPITAL_BUILDINGS);
+
+            // The capital army, using the same format as World Wonder villages:
+            // [0] = column names, [1][] = values.
+            $capitalUnits = [];
+            $capitalUnits[0]   = array_keys(self::NATARS_CAPITAL_UNITS);
+            $capitalUnits[1][] = array_values(self::NATARS_CAPITAL_UNITS);
+
+            $wid = $database->generateVillages(
+                [['wid' => $wid, 'mode' => 2, 'type' => 3, 'kid' => 0, 'capital' => 1, 'pop' => 1163, 'name' => null, 'natar' => 0]],
+                self::NATARS_UID,
+                TRIBE5,
+                $capitalUnits,
+                $capitalBuildings
+            );
+        }
 
         //Scouts all players
+        //NOTE: if this retry path is taken (capital already existed), players
+        //get scouted again - harmless duplicate espionage reports, not data
+        //corruption. Only reachable if a prior run died after building the
+        //capital but before finishing artifact spawning below.
         $this->scoutAllPlayers($wid);
         
         //Add artifacts
@@ -496,7 +601,6 @@ class Artifacts
             $nextEffect = date("d.m.Y H:i:s", $artifact['lastupdate'] + (86400 / (SPEED == 2 ? 1.5 : (SPEED == 3 ? 2 : SPEED))));
           }
 
-          //// Added by brainiac - thank you
           if ($artifact['type'] == 8)
           {
             $kind = $artifact['kind'];

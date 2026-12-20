@@ -93,7 +93,7 @@ $hasRally = $village->resarray['f39'] > 0;
         </tbody>
         <tbody class="infos"><tr><th><?= UPKEEP ?></th><td colspan="<?= $colspan ?>">
             <div class="sup"><?= $technology->getUpkeep($e,$tribe) ?><img class="r4" src="img/x.gif"> <?= PER_HR ?></div>
-            <div class="sback"><?php if(!$isTaskmaster): ?><a href="a2b.php?w=<?= $e['id'] ?>"><?= SEND_BACK ?></a><?php else: ?><span class="none"><b><?= SEND_BACK ?></b></span><?php endif; ?></div>
+            <div class="sback"><?php if(!$isTaskmaster): ?><a href="a2b.php?w=<?= $e['id'] ?>"><?= SEND_BACK ?></a><?php elseif (defined('NEW_FUNCTIONS_HERO_T4') && NEW_FUNCTIONS_HERO_T4): ?><a href="a2b.php?releaseanimals=<?= $e['id'] ?>" onclick="return confirm('<?= defined('HERO_RELEASE_CONFIRM') ? HERO_RELEASE_CONFIRM : 'Release these animals? They will be gone for good.' ?>');"><?= defined('HERO_RELEASE_ANIMALS') ? HERO_RELEASE_ANIMALS : 'Release' ?></a><?php else: ?><span class="none"><b><?= SEND_BACK ?></b></span><?php endif; ?></div>
         </td></tr></tbody>
     </table>
     <?php endforeach; ?>
@@ -207,6 +207,11 @@ $hasRally = $village->resarray['f39'] > 0;
     $set = $database->getMovement(5,$village->wid,0);
     $cnt = count($set);
     foreach($out as $u) if($u['vref']==$village->wid) $cnt++;
+    // T4 hero port: adventure legs count as troops on their way too.
+    if (defined('NEW_FUNCTIONS_HERO_T4') && NEW_FUNCTIONS_HERO_T4) {
+        $cnt += count($database->getMovement(20,$village->wid,0));
+        $cnt += count($database->getMovement(21,$village->wid,1));
+    }
     ?>
     <?php if($cnt>=1): ?>
         <h4><?= TROOPS_ON_THEIR_WAY ?></h4>

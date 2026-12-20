@@ -40,6 +40,23 @@ if (!isset($_SESSION['search']) || !is_numeric($_SESSION['search'])) {
                 <?php echo TZ_THE_LARGEST_PLAYERS; ?>
 
                 <div id="submenu">
+                    <?php
+                        // Tabul de statistici grafice: apare doar cand functia e
+                        // pornita SI jucatorul are Plus activ.
+                        //
+                        // Iconita foloseste acelasi tipar ca vecinele ei: un
+                        // img gol (img/x.gif) cu imaginea pusa din CSS prin
+                        // clasa. Sprite-ul e la gpack/<pachet>/img/s/stats.gif,
+                        // 30x63, cu starea normala sus si cea activa jos.
+                        if (defined('NEW_FUNCTIONS_PLUS_STATISTICS') && NEW_FUNCTIONS_PLUS_STATISTICS
+                            && isset($session->plus) && (int) $session->plus == 1) {
+                            $psLabel = defined('PLUSSTATS_TITLE') ? PLUSSTATS_TITLE : 'Graphical statistics';
+                            $psLabel = htmlspecialchars($psLabel, ENT_QUOTES, 'UTF-8');
+                            echo '<a title="' . $psLabel . '" href="statistiken.php?id=50">'
+                               . '<img class="btn_stats" src="img/x.gif" alt="' . $psLabel . '" />'
+                               . '</a>';
+                        }
+                    ?>
                     <a title="<?php echo TZ_TOP_10; ?>" href="statistiken.php?id=7">
                         <img class="btn_top10" src="img/x.gif" alt="<?php echo TZ_TOP_10; ?>" />
                     </a>
@@ -63,6 +80,26 @@ if (!isset($_SESSION['search']) || !is_numeric($_SESSION['search'])) {
                     <a title="<?php echo TRIBE3; ?>" href="statistiken.php?id=13">
                         <img class="btn_v3" src="img/x.gif" alt="<?php echo TRIBE3; ?>">
                     </a>
+                    <?php if (defined('NEW_FUNCTION_TRIBE_HUNS') && NEW_FUNCTION_TRIBE_HUNS): ?>
+                    <a title="<?php echo TRIBE6; ?>" href="statistiken.php?id=16">
+                        <img class="btn_v6" src="img/x.gif" alt="<?php echo TRIBE6; ?>">
+                    </a>
+                    <?php endif; ?>
+                    <?php if (defined('NEW_FUNCTION_TRIBE_EGIPTEANS') && NEW_FUNCTION_TRIBE_EGIPTEANS): ?>
+                    <a title="<?php echo TRIBE7; ?>" href="statistiken.php?id=17">
+                        <img class="btn_v7" src="img/x.gif" alt="<?php echo TRIBE7; ?>">
+                    </a>
+                    <?php endif; ?>
+                    <?php if (defined('NEW_FUNCTION_TRIBE_SPARTANS') && NEW_FUNCTION_TRIBE_SPARTANS): ?>
+                    <a title="<?php echo TRIBE8; ?>" href="statistiken.php?id=18">
+                        <img class="btn_v8" src="img/x.gif" alt="<?php echo TRIBE8; ?>">
+                    </a>
+                    <?php endif; ?>
+                    <?php if (defined('NEW_FUNCTION_TRIBE_VIKINGS') && NEW_FUNCTION_TRIBE_VIKINGS): ?>
+                    <a title="<?php echo TRIBE9; ?>" href="statistiken.php?id=19">
+                        <img class="btn_v9" src="img/x.gif" alt="<?php echo TRIBE9; ?>">
+                    </a>
+                    <?php endif; ?>
                 </div>
 
             </th>
@@ -125,7 +162,7 @@ if (count($rankArray) > 1) {
         echo "<td class=\"pla\">";
 
         $uid = (int)($row['userid'] ?? 0);
-        $username = htmlspecialchars($row['username'], ENT_QUOTES, 'UTF-8');
+        $username = htmlspecialchars((string) $row['username'], ENT_QUOTES, 'UTF-8');
 
         if (!empty($row['access']) && $row['access'] > 2) {
             echo "<u><a href=\"spieler.php?uid={$uid}\">{$username}</a></u>";
@@ -140,7 +177,7 @@ if (count($rankArray) > 1) {
 
         if (!empty($row['aname']) && !empty($row['alliance'])) {
             $aid = (int)$row['alliance'];
-            $aname = htmlspecialchars($row['aname'], ENT_QUOTES, 'UTF-8');
+            $aname = htmlspecialchars((string) $row['aname'], ENT_QUOTES, 'UTF-8');
             echo "<a href=\"allianz.php?aid={$aid}\">{$aname}</a>";
         } else {
             echo "-";

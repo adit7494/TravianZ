@@ -1,14 +1,23 @@
 <?php
 
 #################################################################################
-##  TravianZ Project - Map View Large                                          ##
-##  Incremental Refactor (Shadow Assistant)                                    ##
+##              -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-                 ##
 ## --------------------------------------------------------------------------- ##
-##  Credits: Advocaite, yi12345, Shadow, MisterX                               ##
-##  Fixed by: Shadow & MisterX - Attack image view on map                      ##
-##  Refactor (readability / structure): ChatGPT                                ##
-##  Compatibility: PHP 7+ / legacy                                             ##
-##  Note: No behavior change - only refactor, cleanup, readability             ##
+##  Filename       : mapscroll2.tpl                      	                   ##
+##  Type           : Karte Map Scroll Large Backend                            ##
+## --------------------------------------------------------------------------- ##
+##  Developed by   : Dzoki & Advocaite & Donnchadh                             ##
+##  Refactored by  : Shadow & Ferywir									       ##
+##  Redesign by    : Shadow                                                    ##
+## --------------------------------------------------------------------------- ##
+##  Contact        : cata7007@gmail.com                                        ##
+##  Project        : TravianZ                                                  ##
+##  URLs:          : https://travianz.org                                      ##
+##  GitHub         : https://github.com/Shadowss/TravianZ                      ##
+## --------------------------------------------------------------------------- ##
+##  License        : TravianZ Project                                          ##
+##  Copyright      : TravianZ (c) 2010-2026. All rights reserved.              ##
+## --------------------------------------------------------------------------- ##
 #################################################################################
 
 /* =========================
@@ -610,10 +619,10 @@ while ($donnees = mysqli_fetch_assoc($result2)) {
 					</script>
 					<img id="map_navibox" src="img/x.gif" usemap="#map_navibox"/>
 					<map name="map_navibox">
-						<area id="ma_n1p7" href="karte.php?z=<?php echo $generator->getBaseID($x,$yp7) ?>" coords="51,15,73,3,95,15,73,27" shape="poly" title="<?php echo NORTH; ?>"/>
-						<area id="ma_n2p7" href="karte.php?z=<?php echo $generator->getBaseID($xm7,$y) ?>" coords="51,41,73,29,95,41,73,53" shape="poly" title="<?php echo EAST; ?>"/>
-						<area id="ma_n3p7" href="karte.php?z=<?php echo $generator->getBaseID($x,$ym7) ?>" coords="4,41,26,29,48,41,26,53" shape="poly" title="<?php echo SOUTH; ?>"/>
-						<area id="ma_n4p7" href="karte.php?z=<?php echo $generator->getBaseID($xp7,$y) ?>" coords="4,15,26,3,48,15,26,27" shape="poly" title="<?php echo WEST; ?>"/>
+						<area id="ma_n1p7" href="karte2.php?z=<?php echo $generator->getBaseID($x,$yp7) ?>" coords="51,15,73,3,95,15,73,27" shape="poly" title="<?php echo NORTH; ?>"/>
+						<area id="ma_n2p7" href="karte2.php?z=<?php echo $generator->getBaseID($xm7,$y) ?>" coords="51,41,73,29,95,41,73,53" shape="poly" title="<?php echo EAST; ?>"/>
+						<area id="ma_n3p7" href="karte2.php?z=<?php echo $generator->getBaseID($x,$ym7) ?>" coords="4,41,26,29,48,41,26,53" shape="poly" title="<?php echo SOUTH; ?>"/>
+						<area id="ma_n4p7" href="karte2.php?z=<?php echo $generator->getBaseID($xp7,$y) ?>" coords="4,15,26,3,48,15,26,27" shape="poly" title="<?php echo WEST; ?>"/>
 					</map>
 					<div id="map_coords">
 						<form name="map_coords" method="post" >

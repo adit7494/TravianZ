@@ -4,6 +4,84 @@ if (!function_exists('tz_def')) {
     function tz_def($k, $v) { if (!defined($k)) { define($k, $v); } }
 }
 
+// Administration pages and filters
+tz_def('ADM_LOOKUP_NOW_COUNT', '%d online');
+tz_def('ADM_LOOKUP_LAST_ACTION', 'Last action');
+tz_def('ADM_LOOKUP_JUST_NOW', 'just now');
+tz_def('ADM_LOOKUP_MIN_AGO', '%d min ago');
+tz_def('ADM_LOOKUP_ACCESS_LEVEL', 'Level %d');
+tz_def('ADM_LOOKUP_KIND', 'Search %s');
+tz_def('ADM_LOOKUP_PLAYERS', 'Players');
+tz_def('ADM_LOOKUP_ALLIANCES', 'Alliances');
+tz_def('ADM_LOOKUP_VILLAGES', 'Villages');
+tz_def('ADM_LOOKUP_EMAILS', 'E-mails');
+tz_def('ADM_LOOKUP_IPS', 'IP addresses');
+tz_def('ADM_LOOKUP_DELETED', 'Deleted players');
+tz_def('ADM_LOOKUP_REMOVED', 'User was deleted successfully.');
+tz_def('ADM_LOOKUP_FOUND', '%s found: %d');
+tz_def('ADM_LOOKUP_NO_MATCHES', 'No results');
+tz_def('ADM_LOOKUP_VILLAGE_QUERY', 'Village name: %s');
+tz_def('ADM_LOOKUP_REPORT_MISSING', 'Report #%d does not exist.');
+tz_def('ADM_TAB_SETTLE', 'Settlement');
+tz_def('ADM_TAB_SPY', 'Spy');
+tz_def('ADM_TAB_INVENTORY', 'Inventory');
+tz_def('ADM_TAB_AUCTIONS', 'Open auctions');
+tz_def('ADM_TAB_BIDS', 'Bids');
+tz_def('ADM_TAB_NO_OASES', 'No oases');
+tz_def('ADM_TAB_REASON_PUSH', 'Pushing');
+tz_def('ADM_TAB_REASON_CHEAT', 'Cheat');
+tz_def('ADM_TAB_REASON_HACK', 'Hack');
+tz_def('ADM_TAB_REASON_BUG', 'Bug');
+tz_def('ADM_TAB_REASON_NAME', 'Bad name');
+tz_def('ADM_TAB_REASON_MULTI', 'Multi-account');
+tz_def('ADM_TAB_REASON_SWEAR', 'Swearing');
+tz_def('ADM_TAB_SYSTEM', 'System');
+tz_def('ADM_TAB_TRADES', 'Trades');
+tz_def('ADM_TAB_UNBAN', 'Unban');
+tz_def('ADM_TAB_POOL', 'Resources in pool');
+tz_def('ADM_TAB_RANGE', '%s days');
+tz_def('ADM_TAB_EMPTY_RANGE', 'No users in this range');
+tz_def('ADM_TAB_AGO', '%d d %d h ago');
+tz_def('ADM_TAB_FOUND', '%d found');
+tz_def('ADM_TAB_ALLY_MISSING', 'Alliance (ID %d not found)');
+
+
+// Administration interface
+tz_def('ADM_UI_ACTIVE', 'Enabled');
+tz_def('ADM_UI_INACTIVE', 'Disabled');
+tz_def('ADM_UI_CRON', 'Cron job');
+tz_def('ADM_UI_FALLBACK', 'Page loads (fallback)');
+tz_def('ADM_UI_NEVER', 'Never');
+tz_def('ADM_UI_NOT_RUN', 'Not run yet');
+tz_def('ADM_UI_ONCE', 'Single tick');
+tz_def('ADM_UI_NO_LIMIT', 'Limit mailbox disabled');
+tz_def('ADM_UI_HOURS', ' hours');
+tz_def('ADM_UI_DAYS', ' days');
+tz_def('ADM_UI_AGO', 's ago');
+tz_def('ADM_UI_TICKS', ' ticks per invocation');
+tz_def('ADM_UI_HIDE', 'Hide');
+tz_def('ADM_UI_GEN', 'A key will be generated on save.');
+tz_def('ADM_UI_PANEL', 'Admin Panel');
+tz_def('ADM_UI_LOGGED', 'Signed in as');
+tz_def('ADM_UI_GUEST', 'Not logged in');
+tz_def('ADM_UI_ROLE_ADMIN', 'Administrator');
+tz_def('ADM_UI_ROLE_MH', 'Multihunter');
+tz_def('ADM_UI_ROLE_USER', 'User');
+tz_def('ADM_UI_WELCOME', 'Welcome to the %s control panel');
+tz_def('ADM_UI_SERVER_TIME', 'Server time');
+tz_def('ADM_UI_ACTIVE24', 'active in 24h');
+tz_def('ADM_UI_PER_PLAYER', 'Villages per player');
+tz_def('ADM_UI_PLUS_ACTIVE', 'with Plus active');
+tz_def('ADM_UI_UPTIME', 'Uptime');
+tz_def('ADM_UI_NOT_LAUNCHED', 'Not launched');
+tz_def('ADM_UI_LAUNCHED', 'Launched (%d)');
+tz_def('ADM_UI_LOGIN_FAILED', 'Login failed');
+tz_def('ADM_UI_REPORTS', 'Reports');
+tz_def('ADM_UI_CHAT', 'Chat');
+tz_def('ADM_UI_DELETED', 'Deleted messages');
+tz_def('ADM_UI_MESSAGES', 'messages');
+
+
 //////////////////////////////////////////////////////////////////////////////////////////////////////
 //                                             TRAVIANZ                                             //
 //            Only for advanced users, do not edit if you dont know what are you doing!             //
@@ -29,7 +107,10 @@ tz_def('TRIBE2', 'Teutons');
 tz_def('TRIBE3', 'Gauls');
 tz_def('TRIBE4', 'Nature');
 tz_def('TRIBE5', 'Natars');
-tz_def('TRIBE6', 'Monsters');
+tz_def('TRIBE6', 'Huns');
+tz_def('TRIBE7', 'Egyptians');
+tz_def('TRIBE8', 'Spartans');
+tz_def('TRIBE9', 'Vikings');
 
 tz_def('HOME', 'Homepage');
 tz_def('INSTRUCT', 'Instructions');
@@ -195,6 +276,7 @@ tz_def('WAIT_FOR_CONFIRM', 'Wait for confirm');
 tz_def('CONFIRM', 'Confirm');
 tz_def('WRITE_MESS_WARN', '<b>Warning:</b> you can`t use the values <b>[message]</b> or <b>[/message]</b> in your message because it can cause problem with bbcode system');
 tz_def('NO_REPORTS', 'There are no reports available');
+tz_def('READ_ALL_REPORTS', 'Mark all as read');
 tz_def('ATTACKER', 'Attacker');
 tz_def('NATAR_COUNTERFORCE', 'Natar Counterforce');
 tz_def('FROM_THE_VILL', 'from the village');
@@ -717,18 +799,50 @@ tz_def('U47', 'War Elephant');
 tz_def('U48', 'Ballista');
 tz_def('U49', 'Natarian Emperor');
 tz_def('U50', 'Natarian Settler');
-
-//MONSTER UNITS
-tz_def('U51', 'Monster Peon');
-tz_def('U52', 'Monster Hunter');
-tz_def('U53', 'Monster Warrior');
-tz_def('U54', 'Ghost');
-tz_def('U55', 'Monster Steed');
-tz_def('U56', 'Monster War Steed');
-tz_def('U57', 'Monster Ram');
-tz_def('U58', 'Monster Catapult');
-tz_def('U59', 'Monster Chief');
-tz_def('U60', 'Monster Settler');
+//HUNS (TRIBE 6)
+tz_def('U51', 'Hun Warrior');
+tz_def('U52', 'Scout Rider');
+tz_def('U53', 'Horse Archer');
+tz_def('U54', 'Steppe Rider');
+tz_def('U55', 'Hun Lancer');
+tz_def('U56', 'Elite Rider');
+tz_def('U57', 'Ram');
+tz_def('U58', 'Catapult');
+tz_def('U59', 'Tribal Chief');
+tz_def('U60', 'Hun Settler');
+//EGYPTIANS (TRIBE 7)
+tz_def('U61', 'Armed Slave');
+tz_def('U62', 'Egyptian Fighter');
+tz_def('U63', 'Temple Guardian');
+tz_def('U64', 'Horse Scout');
+tz_def('U65', 'Chariot');
+tz_def('U66', 'Royal Chariot');
+tz_def('U67', 'Ram');
+tz_def('U68', 'Catapult');
+tz_def('U69', 'Nomarch');
+tz_def('U70', 'Egyptian Settler');
+//SPARTANS (TRIBE 8)
+tz_def('U71', 'Spartan Hoplite');
+tz_def('U72', 'Agoge Warrior');
+tz_def('U73', 'Homoioi');
+tz_def('U74', 'Perioikoi Scout');
+tz_def('U75', 'Spartan Rider');
+tz_def('U76', 'Hippeis');
+tz_def('U77', 'Ram');
+tz_def('U78', 'Catapult');
+tz_def('U79', 'Ephor');
+tz_def('U80', 'Spartan Settler');
+//VIKINGS (TRIBE 9)
+tz_def('U81', 'Viking Raider');
+tz_def('U82', 'Viking Scout');
+tz_def('U83', 'Axeman');
+tz_def('U84', 'Berserker');
+tz_def('U85', 'Viking Rider');
+tz_def('U86', 'Huscarl');
+tz_def('U87', 'Ram');
+tz_def('U88', 'Catapult');
+tz_def('U89', 'Jarl');
+tz_def('U90', 'Viking Settler');
 
 //INDEX.php
 tz_def('LOGIN', 'Login');
@@ -756,8 +870,6 @@ tz_def('BECOME_COMUNITY', 'Become part of our community now!');
 tz_def('BECOME_COMUNITY2', 'Become a part of one of<br>the biggest gaming<br>communities in the<br>world.');
 tz_def('NEWS', 'News');
 tz_def('SCREENSHOTS', 'Screenshots');
-if(!defined('FAQ')) tz_def('FAQ', 'FAQ');
-if(!defined('SPIELREGELN')) tz_def('SPIELREGELN', 'Rules');
 tz_def('AGB', 'Terms and Conditions');
 tz_def('LEARN1', 'Upgrade your fields and mines to increase your resource production. You will need resources to construct buildings and train soldiers.');
 tz_def('LEARN2', 'Construct and expand the buildings in your village. Buildings improve your overall infrastructure, increase your resource production and allow you to research, train and upgrade your troops.');
@@ -783,7 +895,7 @@ tz_def('SE', 'South East');
 tz_def('RANDOM', 'random');
 tz_def('ACCEPT_RULES', ' I accept the game rules and general terms and conditions.');
 tz_def('ONE_PER_SERVER', 'Each player may only own ONE account per server.');
-tz_def('BEFORE_REGISTER', 'Before you register an account you should read the <a href="/anleitung.php" target="_blank">instructions</a> of Travian ro1 to see the specific advantages and disadvantages of the three tribes.');
+tz_def('BEFORE_REGISTER', 'Before you register an account you should read the <a href="/anleitung.php" target="_blank">instructions</a> of Travian ro1 to see the specific advantages and disadvantages of the each tribes.');
 tz_def('BUILDING_UPGRADING', 'Building:');
 tz_def('HOURS', 'hours');
 
@@ -834,6 +946,11 @@ tz_def('VILLAGE_OF_THE_ELDERS_TROOPS', 'village of the elders troops');
 
 //SEND TROOP
 tz_def('REINFORCE', 'Reinforcement');
+tz_def('TZ_DISPATCH_TO', '%1$s to %2$s');
+tz_def('TZ_DISPATCH_MILITARY', 'Military');
+tz_def('TZ_DISPATCH_ONLY', 'only');
+tz_def('TZ_DISPATCH_LOSE_PROTECTION', 'Caution: attacking another player will end your beginner protection!');
+tz_def('TZ_DISPATCH_TARGET_PROTECTED', 'This player currently has beginner protection.');
 tz_def('NORMALATTACK', 'Normal Attack');
 tz_def('RAID', 'Raid');
 tz_def('OR', 'or');
@@ -882,6 +999,14 @@ tz_def('STATISTICS', 'Statistics');
 tz_def('ALLIANCES', 'Alliances');
 tz_def('HEROES', 'Heroes');
 tz_def('GENERAL', 'General');
+tz_def('WWS', 'World Wonder');
+tz_def('TOP10P', 'TOP 10 Players');
+tz_def('TOP10PA', 'TOP 10 Attackers');
+tz_def('TOP10PD', 'TOP 10 Defenders');
+tz_def('TOP10A', 'TOP 10 Alliances');
+tz_def('TOP10AA', 'TOP 10 Alliances Attackers');
+tz_def('TOP10AD', 'TOP 10 Alliances Defenders');
+tz_def('MILESTONES', 'Milestones');
 tz_def('OASIS', 'Oasis');
 tz_def('NO_OASIS', 'You do not own any oases.');
 tz_def('NO_VILLAGES', 'There are no villages.');
@@ -1256,8 +1381,14 @@ tz_def('STONEMASON_DESC', 'The Stonemason is an expert it cutting stone. The hig
 
 tz_def('BREWERY', 'Brewery');
 tz_def('CURRENT_BONUS', 'Current bonus:');
+tz_def('WATERWORKS_HINT', '(Boost by Waterworks)');
+tz_def('WATERWORKS_AFFECTED', 'annexed oases benefit from this bonus.');
+tz_def('OASIS_EFFECTIVE_BONUS', 'Effective oasis bonus:');
 tz_def('BONUS_LEVEL', 'Bonus at level');
 tz_def('BREWERY_DESC', 'Tasty mead is brewed here.Drinks make your soldiers braver and stronger when attacking others (1% per Brewery level). Unfortunately, the persuasive power of leaders is reduced by 50% and catapults can only make random hits. Can only be built in the capital, but affects all your villages. The mead-festivals always last 72 hours.<br>Tribe-specific: Teutons only');
+tz_def('MEAD_FESTIVAL', 'Mead-Festival');
+tz_def('MEAD_FESTIVAL_IN_PROGRESS', 'Mead-Festival<br>in progress');
+tz_def('MEAD_FESTIVAL_COMMENCE_BREWERY', 'The Mead-Festival can be started once the Brewery is completed.');
 
 tz_def('TRAPPER', 'Trapper');
 tz_def('CURRENT_TRAPS', 'Currect maximum traps to train:');
@@ -1315,6 +1446,73 @@ tz_def('HORSEDRINKING_DESC', 'Decreases the training time and the upkeep of cava
 tz_def('GREATWORKSHOP', 'Great Workshop');
 tz_def('TRAINING_COMMENCE_GREATWORKSHOP', 'Training can commence when great workshop is completed.');
 tz_def('GREATWORKSHOP_DESC', 'The Great Workshop allows you to build a second Workshop in the same village, but catapults and rams cost 3 times the original amount.<br>Combined with the regular Workshop, you can train your troops twice as fast in one village');
+
+tz_def('STONEWALL', 'Stone Wall');
+tz_def('STONEWALL_DESC', 'The Stone Wall protects your village against the attacks of other players. Its solid construction grants a high defence bonus.<br>Tribe-specific: Egyptians only');
+tz_def('MAKESHIFTWALL', 'Makeshift Wall');
+tz_def('MAKESHIFTWALL_DESC', 'The Makeshift Wall offers basic protection for your village. It is cheap and quick to build, but grants only a small defence bonus.<br>Tribe-specific: Huns only');
+tz_def('COMMANDCENTER', 'Command Center');
+tz_def('COMMANDCENTER_TRAIN_DESC', 'You need at least level 10 to train settlers and chiefs in the Command Center.');
+tz_def('COMMANDCENTER_CULTURE_DESC', 'Culture points determine how many villages you may found or conquer.');
+tz_def('COMMANDCENTER_LOYALTY_DESC', 'The Command Center protects the village against enemy chiefs. Current loyalty:');
+tz_def('COMMANDCENTER_DESC', 'The Command Center is the seat of power of a Hun village. It allows you to train settlers and chiefs and to control your expansion without needing a Residence or Palace.<br>Tribe-specific: Huns only');
+tz_def('WATERWORKS', 'Waterworks');
+tz_def('WATERWORKS_DESC', 'The Waterworks increases the bonus given by the oases annexed to this village by 5% per level.<br>Tribe-specific: Egyptians only');
+tz_def('HOSPITAL', 'Hospital');
+tz_def('HOSPITAL_DESC', 'The Hospital takes care of your wounded troops. A part of the units lost while defending or attacking can be healed here instead of being lost forever. Higher levels reduce the healing time.');
+tz_def('DEFENSIVEWALL', 'Defensive Wall');
+tz_def('DEFENSIVEWALL_DESC', 'The Defensive Wall protects your village against the attacks of other players. Built in the tradition of the great Spartan fortifications, it grants a strong defence bonus.<br>Tribe-specific: Spartans only');
+tz_def('BIGHOSPITAL', 'Big Hospital');
+tz_def('BIGHOSPITAL_DESC', 'The Big Hospital is a larger version of the Hospital, allowing even more of your wounded troops to be healed after battle. Higher levels reduce the healing time.<br>Tribe-specific: Spartans and Vikings only');
+tz_def('BARRICADE', 'Barricade');
+tz_def('HEALING_TIME_NOW', 'Healing time now');
+tz_def('WOUNDED_TROOPS', 'Wounded troops');
+tz_def('NO_WOUNDED', 'There are no wounded troops in the hospital.');
+tz_def('HEAL_BUTTON', 'Heal');
+tz_def('HEAL_COST_HINT', 'Healing costs 50% of the unit training cost.');
+tz_def('HEALING_IN_PROGRESS', 'Healing in progress');
+tz_def('MANUAL_UDESC_51', "The Hun Warrior is the backbone of the Hun infantry. Cheap and quick to train, he is a decent all-round soldier for early raids and basic defence.");
+tz_def('MANUAL_UDESC_52', "The Scout Rider spies out enemy villages at great speed. He can only be seen by other scouts and carries no weapons for battle.");
+tz_def('MANUAL_UDESC_53', "The Horse Archer strikes from the saddle with deadly arrows. A fast raider with a good balance between attack power and carrying capacity.");
+tz_def('MANUAL_UDESC_54', "The Steppe Rider is a swift skirmisher of the plains. His speed makes him ideal for quick raids on undefended villages.");
+tz_def('MANUAL_UDESC_55', "The Hun Lancer charges with a heavy lance. A powerful offensive cavalry unit that also holds his ground against enemy horsemen.");
+tz_def('MANUAL_UDESC_56', "The Elite Rider is the pride of the Hun horde. Extremely strong in attack, he crushes everything in his path, but his training is expensive.");
+tz_def('MANUAL_UDESC_57', "The Ram is a heavy war machine that batters enemy walls. Protect it well, as it is slow and defenceless on its own.");
+tz_def('MANUAL_UDESC_58', "The Catapult hurls stones over great distances to destroy enemy buildings and fields. It must be well protected by other troops.");
+tz_def('MANUAL_UDESC_59', "The Tribal Chief lowers the loyalty of enemy villages with his fearsome presence until they join the Hun horde.");
+tz_def('MANUAL_UDESC_60', "Settlers are brave subjects who move out to found a new village for the Huns. Three of them are needed, with supplies.");
+tz_def('MANUAL_UDESC_61', "The Armed Slave is cheap and quick to train. Individually weak, but in great numbers he can overwhelm defences at little cost.");
+tz_def('MANUAL_UDESC_62', "The Egyptian Fighter is a solid infantry soldier of the Pharaoh, useful both in attack and in the defence of the realm.");
+tz_def('MANUAL_UDESC_63', "The Temple Guardian protects the holy places of Egypt. An excellent defensive unit against enemy infantry.");
+tz_def('MANUAL_UDESC_64', "The Horse Scout rides ahead of the army to spy out enemy villages. Only enemy scouts can stop or see him.");
+tz_def('MANUAL_UDESC_65', "The Chariot races across the battlefield, running down infantry. A strong defensive cavalry unit of the Egyptian army.");
+tz_def('MANUAL_UDESC_66', "The Royal Chariot carries the elite of the Egyptian army. Devastating in attack and a symbol of the Pharaoh's power.");
+tz_def('MANUAL_UDESC_67', "The Ram is a heavy war machine that batters enemy walls. Protect it well, as it is slow and defenceless on its own.");
+tz_def('MANUAL_UDESC_68', "The Catapult hurls stones over great distances to destroy enemy buildings and fields. It must be well protected by other troops.");
+tz_def('MANUAL_UDESC_69', "The Nomarch persuades enemy villages with gifts and speeches, lowering their loyalty until they join the Egyptian empire.");
+tz_def('MANUAL_UDESC_70', "Settlers are brave subjects who move out to found a new village for Egypt. Three of them are needed, with supplies.");
+tz_def('MANUAL_UDESC_71', "The Spartan Hoplite fights in the famous phalanx. An outstanding all-round infantry soldier, strong in attack and defence alike.");
+tz_def('MANUAL_UDESC_72', "The Agoge Warrior was raised for war since childhood. A cheap, sturdy defender of the Spartan homeland.");
+tz_def('MANUAL_UDESC_73', "The Homoioi are the equals, full citizens of Sparta. Heavy infantry with tremendous attacking power.");
+tz_def('MANUAL_UDESC_74', "The Perioikoi Scout observes enemy movements for Sparta. Only enemy scouts can see or stop him.");
+tz_def('MANUAL_UDESC_75', "The Spartan Rider patrols the borders of Lacedaemon. A fast cavalry unit with balanced combat values.");
+tz_def('MANUAL_UDESC_76', "The Hippeis are the royal guard of the Spartan kings. Elite cavalry that excels in attack.");
+tz_def('MANUAL_UDESC_77', "The Ram is a heavy war machine that batters enemy walls. Protect it well, as it is slow and defenceless on its own.");
+tz_def('MANUAL_UDESC_78', "The Catapult hurls stones over great distances to destroy enemy buildings and fields. It must be well protected by other troops.");
+tz_def('MANUAL_UDESC_79', "The Ephor speaks with the authority of Sparta, lowering the loyalty of enemy villages until they submit.");
+tz_def('MANUAL_UDESC_80', "Settlers are brave subjects who move out to found a new village for Sparta. Three of them are needed, with supplies.");
+tz_def('MANUAL_UDESC_81', "The Viking Raider lives for plunder. Quick to train and always ready to sail out for the next raid.");
+tz_def('MANUAL_UDESC_82', "The Viking Scout slips unseen into enemy lands to gather information. Only enemy scouts can catch him.");
+tz_def('MANUAL_UDESC_83', "The Axeman swings his great axe with brutal force. A strong offensive infantry unit of the North.");
+tz_def('MANUAL_UDESC_84', "The Berserker fights in a battle frenzy, fearing neither pain nor death. Devastating in attack, weak in defence.");
+tz_def('MANUAL_UDESC_85', "The Viking Rider combines northern toughness with the speed of a horse. A versatile cavalry unit.");
+tz_def('MANUAL_UDESC_86', "The Huscarl is the sworn bodyguard of the Jarl. Elite heavy cavalry, feared across all the seas.");
+tz_def('MANUAL_UDESC_87', "The Ram is a heavy war machine that batters enemy walls. Protect it well, as it is slow and defenceless on its own.");
+tz_def('MANUAL_UDESC_88', "The Catapult hurls stones over great distances to destroy enemy buildings and fields. It must be well protected by other troops.");
+tz_def('MANUAL_UDESC_89', "The Jarl bends enemy villages to his will, lowering their loyalty until they swear allegiance to the North.");
+tz_def('MANUAL_UDESC_90', "Settlers are brave subjects who move out to found a new village for the Vikings. Three of them are needed, with supplies.");
+tz_def('HEALING_TIME_LEVEL', 'Healing time at level');
+tz_def('BARRICADE_DESC', 'The Barricade protects your village against the attacks of other players. Its layered wooden construction grants a solid defence bonus.<br>Tribe-specific: Vikings only');
 
 tz_def('BUILDING_MAX_LEVEL_UNDER', 'Building max level under construction');
 tz_def('BUILDING_BEING_DEMOLISHED', 'Building presently being demolished');
@@ -1459,6 +1657,10 @@ tz_def('DIRECT_LINKS', 'Direct links');
 tz_def('NUMBER0', 'No');
 tz_def('LINK_NAME', 'Link name');
 tz_def('LINK_TARGET', 'Link target');
+tz_def('TZ_LINK_GENERATOR', 'Game link generator');
+tz_def('TZ_LINK_GENERATOR_DESC', 'Builds a link by building type instead of slot location, so it works in every village regardless of where that building is built there. Copy the result below into the Link target field.');
+tz_def('TZ_TAB_OPTIONAL', 'Tab (optional)');
+tz_def('TZ_GENERATED_LINK', 'Generated link');
 tz_def('AUTO_COMPL', 'Auto completion');
 tz_def('AUTO_COMPL2', 'Used for rally point and marketplace');
 tz_def('OWN_VILLAGES', 'own villages');
@@ -1872,6 +2074,11 @@ tz_def('TZ_ARRIVED', 'Arrived:');
 tz_def('TZ_ASSIGN_TO_POSITION', 'Assign to position');
 tz_def('TZ_AS_SOON_AS_A_PLAYER_YOU_INVITED_FO', 'As soon as a player you invited founds his');
 tz_def('TZ_ATTACKS', 'Attacks');
+tz_def('TZ_OVERVIEW', 'Overview');
+tz_def('TZ_FORUM', 'Forum');
+tz_def('TZ_CHAT', 'Chat');
+tz_def('TZ_NEWS', 'News');
+tz_def('TZ_OPTIONS', 'Options');
 tz_def('TZ_BOLD', 'bold');
 tz_def('TZ_BUILDING', 'Building');
 tz_def('TZ_CATAPULT_TARGET', 'catapult target');
@@ -1927,6 +2134,12 @@ tz_def('TZ_PREVIEW', 'Preview');
 tz_def('TZ_PREVIEW_2', 'preview');
 tz_def('TZ_PROGRESS_OF_YOUR_INVITED_FRIENDS', 'Progress of your invited friends');
 tz_def('TZ_QUIT_ALLIANCE', 'Quit alliance');
+tz_def('NO_EVENTS', 'No events');
+tz_def('NO_ALLIANCES_FOUND', "No alliance's found");
+tz_def('TZ_MANAGE_FORUMS', 'Manage forums');
+tz_def('TZ_IGMS_TO_EVERY_ALLIANCE_MEMBER', 'IGMs to every alliance member');
+tz_def('TZ_HERE_YOU_CAN_GRANT_THE_PLAYERS', 'Here you can grant the players from your alliance rights & positions.');
+tz_def('TZ_CHANGE_ALLIANCE_DESCRIPTION', 'Change alliance description');
 tz_def('TZ_REGISTER_FOR_THE_GAME', 'register for the game');
 tz_def('TZ_REGISTRATION', 'registration');
 tz_def('TZ_SENT', 'Sent:');
@@ -2088,6 +2301,7 @@ tz_def('TZ_IN_THE_VILLAGE_YOU_CAN_BUILD_BUILD', 'In the village you can build bu
 tz_def('TZ_IRON_25_5_GOLD', 'Iron +25% (5 gold)');
 tz_def('TZ_ISO_YY_MM_DD_24H', 'ISO (yy/mm/dd 24h)');
 tz_def('TZ_ITALIAN', 'Italian');
+tz_def('TZ_SPANISH', 'Spanish');
 tz_def('TZ_I_ACTIVATED_PLUS_BUT_PRODUCTION_DI', 'I activated Plus, but production did not increase.');
 tz_def('TZ_JOIN_AN_ALLIANCE', 'Join an alliance');
 tz_def('TZ_JOIN_AN_ALLIANCE_OR_FOUND_ONE_ON_Y', 'Join an alliance or found one on your own.');
@@ -2224,6 +2438,10 @@ tz_def('TZ_THE_LARGEST_GAULS', 'The largest Gauls');
 tz_def('TZ_THE_LARGEST_PLAYERS', 'The largest players');
 tz_def('TZ_THE_LARGEST_ROMANS', 'The largest Romans');
 tz_def('TZ_THE_LARGEST_TEUTONS', 'The largest Teutons');
+tz_def('TZ_THE_LARGEST_HUNS', 'The largest Huns');
+tz_def('TZ_THE_LARGEST_EGYPTIANS', 'The largest Egyptians');
+tz_def('TZ_THE_LARGEST_SPARTANS', 'The largest Spartans');
+tz_def('TZ_THE_LARGEST_VIKINGS', 'The largest Vikings');
 tz_def('TZ_THE_LARGEST_VILLAGES', 'The largest villages');
 tz_def('TZ_THE_MOST_EXPERIENCED_HEROES', 'The most experienced heroes');
 tz_def('TZ_THE_MOST_SUCCESSFUL_ATTACKERS', 'The most successful attackers');
@@ -2299,6 +2517,9 @@ tz_def('TZ_WE_STRIVE_TO_ENSURE_SPEEDY_PROCESS', 'We strive to ensure speedy proc
 tz_def('TZ_WHY_CAN_T_I_FINISH_SOME_BUILDINGS', 'Why can\'t I finish some buildings with Gold?');
 tz_def('TZ_WILL_BE_ATTACKED_BY_CATAPULT_S', '(will be attacked by catapult(s))');
 tz_def('TZ_WILL_SPAWN_IN', 'will spawn in:');
+tz_def('TZ_WILL_SPAWN_IN_ARTIFACTS', 'Artifacts');
+tz_def('TZ_WILL_SPAWN_IN_WW', 'WW villages');
+tz_def('TZ_WILL_SPAWN_IN_PLAN', 'WW building plans');
 tz_def('TZ_WOODCUTTER_INSTANTLY_COMPLETED', 'Woodcutter instantly completed.');
 tz_def('TZ_WORLD_STATS', 'World Stats');
 tz_def('TZ_WRITE_THE_CODE', 'Write the code');
@@ -2307,6 +2528,20 @@ tz_def('TZ_YOUR_ACCOUNT_HAS_BEEN_SUCCESSFULLY', 'Your account has been successfu
 tz_def('TZ_YOUR_VILLAGE_AND_YOUR_NEIGHBOURS', 'Your village and your neighbours');
 tz_def('TZ_YOU_CAN_UNDO_THE_REGISTRATION_AND', 'You can undo the registration and re-register with a');
 tz_def('TZ_YOU_CAN_USE_THIS_GOLD_FOR_PLUS_OR', '. You can use this gold for Plus or any gold advantage.');
+
+// ===== Server Milestones (NEW_FUNCTIONS_MILESTONES) =====
+tz_def('TZ_SERVER_MILESTONES', 'Server Milestones');
+tz_def('TZ_MILESTONE_NOT_YET', 'Not yet achieved');
+tz_def('TZ_MILESTONE_SECOND_VILLAGE', 'First to Settle a 2nd Village');
+tz_def('TZ_MILESTONE_POPULATION_1000', 'First to reach 1,000 Population');
+tz_def('TZ_MILESTONE_FIRST_ARTIFACT', 'First to Capture an Artefact');
+tz_def('TZ_MILESTONE_FIRST_WW', 'First to Conquer a Wonder of the World');
+tz_def('TZ_MILESTONE_FIRST_WW_PLAN', 'First to Conquer a WW Building Plan');
+tz_def('TZ_MILESTONE_FIRST_ALLIANCE', 'First Alliance Founded');
+tz_def('TZ_MILESTONE_FIRST_PVP_CONQUEST', 'First Village Conquered from a Player');
+tz_def('TZ_MILESTONE_FIVE_VILLAGES', 'First to Found 5 Villages');
+tz_def('TZ_MILESTONE_FOUNDED_BY', 'Founded by');
+tz_def('TZ_MILESTONE_HERO_MASTER', 'First Hero Master (full tier 3 equipment)');
 
 // ===== i18n etape 2 (lot suivant) =====
 tz_def('TZ_ACCOUNT_OR_INCREASE_YOUR_RESOURCE', '-Account or increase your resource production.To do so click');
@@ -2660,7 +2895,1766 @@ if (!function_exists('tz_loc_topic')) {
             'Unoccupied Oasis'                     => TZ_RT_UNOCC_OASIS,
             'New village founded'                  => TZ_RT_NEW_VILLAGE,
             'Settlers returned - valley occupied'  => TZ_RT_VALLEY_OCCUPIED,
+            // T4 hero port (Phase 6)
+            'Hero returned from an adventure'      => TZ_RT_ADV_RETURNED,
+            'Hero fell on an adventure'            => TZ_RT_ADV_FELL,
+            'Auction won'                          => TZ_RT_AUC_WON,
+            'Auction sold'                         => TZ_RT_AUC_SOLD,
+            'Auction expired'                      => TZ_RT_AUC_EXPIRED,
         );
         return strtr($s, $map);
     }
 }
+
+/* =============================================================================
+ * T4 HERO PORT (Phase 6) - items / adventures / auction house
+ * ========================================================================== */
+tz_def('HERO_T4_TAB_HERO',       'Hero');
+tz_def('HERO_T4_TAB_OASIS',      'Oasis');
+tz_def('HERO_T4_TAB_ITEMS',      'Inventory');
+tz_def('HERO_T4_TAB_ADVENTURES', 'Adventures');
+tz_def('HERO_T4_TAB_AUCTION',    'Auctions');
+
+tz_def('HERO_EXCHANGE', 'Exchange office');
+tz_def('HERO_EXCHANGE_G2S', 'Gold to silver');
+tz_def('HERO_EXCHANGE_S2G', 'Silver to gold');
+tz_def('HERO_EXCHANGE_OK', 'Exchange completed.');
+tz_def('HERO_EXCHANGE_NOTENOUGH', 'You do not have enough for this exchange.');
+tz_def('HERO_EXCHANGE_FAIL', 'The exchange could not be completed.');
+tz_def('HERO_EXCHANGE_HINT', 'You type the amount you give. Silver left over below one unit of gold stays with you.');
+tz_def('HERO_RES_PRODUCTION', 'Resources');
+tz_def('HERO_RES_TYPE', 'Produced resource');
+tz_def('HERO_RES_ALL', 'All resources');
+tz_def('HERO_RES_TYPE_HINT', 'Can be changed at any time, free of charge.');
+tz_def('HERO_SILVER',            'Silver');
+tz_def('HERO_EXPERIENCE',        'Experience');
+tz_def('RESOURCES',              'Resources');
+
+/* Equipment slots */
+tz_def('HERO_SLOT_1', 'Helmet');
+tz_def('HERO_SLOT_2', 'Body');
+tz_def('HERO_SLOT_3', 'Right hand');
+tz_def('HERO_SLOT_4', 'Left hand');
+tz_def('HERO_SLOT_5', 'Shoes');
+tz_def('HERO_SLOT_6', 'Horse');
+tz_def('HERO_SLOT_7', 'Bag');
+
+/* Inventory actions */
+tz_def('HERO_ITEMS_EQUIPPED',    'Equipped');
+tz_def('HERO_ITEMS_BAG',         'Inventory');
+tz_def('HERO_ITEMS_EMPTY',       'Your hero owns no items yet. Adventures and the auction house are good places to find some.');
+tz_def('HERO_EQUIP',             'Equip');
+tz_def('HERO_UNEQUIP',           'Take off');
+tz_def('HERO_USE_ITEM',          'Use');
+tz_def('HERO_QUANTITY',          'Amount');
+tz_def('HERO_ITEM_USED_OK',      'The item has been used.');
+tz_def('HERO_ITEM_USE_FAIL',     'This item cannot be used right now.');
+tz_def('HERO_ITEM_USE_BATTLE',   'This item is used automatically (bandages heal returning troops after battles).');
+tz_def('HERO_EQUIP_OK',          'Item equipped.');
+tz_def('HERO_LOCKED_NOHERO', 'You have no hero yet. Train one in the Hero\'s Mansion before equipping items.');
+tz_def('HERO_EQUIP_FAIL',        'This item cannot be equipped (wrong hero unit or item type).');
+tz_def('HERO_UNEQUIP_OK',        'Item taken off.');
+
+/* Adventures */
+tz_def('HERO_ADV_NORMAL',        'a normal adventure');
+tz_def('HERO_ADV_HARD',          'a hard adventure');
+tz_def('HERO_ADV_LIST',          'Available adventures');
+tz_def('HERO_ADV_NONE',          'No adventures available right now. New ones appear over time.');
+tz_def('HERO_ADV_DIFFICULTY',    'Difficulty');
+tz_def('HERO_ADV_DIFF_NORMAL',   'Normal');
+tz_def('HERO_ADV_DIFF_HARD',     'Hard');
+tz_def('HERO_ADV_PLACE', 'Place');
+tz_def('HERO_ADV_DANGER', 'Danger');
+tz_def('HERO_ADV_LINK', 'Link');
+tz_def('HERO_ADV_DURATION',      'Travel time (one way)');
+tz_def('HERO_ADV_EXPIRES',       'Expires in');
+tz_def('HERO_ADV_GO',            'Start adventure');
+tz_def('HERO_ADV_RUNNING',       'Your hero is on an adventure and will arrive in');
+tz_def('HERO_ADV_START_OK',      'Your hero has set off on the adventure.');
+tz_def('HERO_ADV_START_NOHERO',  'You need a living hero to start an adventure.');
+tz_def('HERO_ADV_START_AWAY',    'Your hero is not at home.');
+tz_def('HERO_ADV_START_FAIL',    'This adventure is no longer available.');
+tz_def('HERO_ADV_RETURNED',      'Your hero has returned from');
+tz_def('HERO_ADV_REWARD',        'Reward');
+tz_def('HERO_ADV_AMOUNT',        'Amount');
+tz_def('HERO_ADV_ITEM_FOUND',    'Item found');
+tz_def('HERO_ADV_HP_LOST',       'Health lost');
+tz_def('HERO_ADV_DIED',          'Your hero fell on');
+tz_def('HERO_ADV_DIED_INFO',     "All loot was lost. The hero can be revived at the Hero's Mansion.");
+
+/* Auction house */
+tz_def('HERO_AUC_OPEN',          'Open auctions');
+tz_def('HERO_AUC_NONE',          'There are no open auctions at the moment.');
+tz_def('HERO_AUC_ITEM',          'Item');
+tz_def('HERO_AUC_PRICE',         'Current price');
+tz_def('HERO_AUC_FINAL_PRICE',   'Final price');
+tz_def('HERO_AUC_TIME_LEFT',     'Ends in');
+tz_def('HERO_AUC_YOUR_MAX',      'Your maximum');
+tz_def('HERO_AUC_BID',           'Bid');
+tz_def('HERO_AUC_BID_OK',        'Your bid was placed. You are the highest bidder.');
+tz_def('HERO_AUC_BID_OUTBID',    'Your bid was immediately outbid by a higher maximum.');
+tz_def('HERO_AUC_BID_FAIL',      'Your bid was not accepted.');
+tz_def('HERO_AUC_BID_NOSILVER',  'You do not have enough silver for this bid.');
+tz_def('HERO_AUC_MY_BIDS',       'My bids');
+tz_def('HERO_AUC_MY_SALES',      'My sales');
+tz_def('HERO_AUC_SELL',          'Sell an item');
+tz_def('HERO_AUC_SELL_OK',       'Your item has been listed.');
+tz_def('HERO_AUC_SELL_FAIL',     'This item cannot be listed (equipped items must be taken off first).');
+tz_def('HERO_AUC_START_PRICE',   'Starting price');
+tz_def('HERO_AUC_DURATION',      'Duration');
+tz_def('HERO_AUC_LIST',          'List item');
+tz_def('HERO_AUC_SELLER_NPC',    'Merchant');
+tz_def('HERO_AUC_WON',           'You won the auction for');
+tz_def('HERO_AUC_SOLD',          'Your auction sold:');
+tz_def('HERO_AUC_REFUND',        'Refunded from your maximum bid');
+tz_def('HERO_AUC_FEE',           'Auction fee');
+tz_def('HERO_AUC_PAYOUT',        'Payout');
+tz_def('HERO_AUC_EXPIRED',       'Your auction ended without bids. The item was returned to your inventory:');
+
+/* Report topics (raw English strings live in ndata.topic) */
+tz_def('TZ_RT_ADV_RETURNED',     'Hero returned from an adventure');
+tz_def('TZ_RT_ADV_FELL',         'Hero fell on an adventure');
+tz_def('TZ_RT_AUC_WON',          'Auction won');
+tz_def('TZ_RT_AUC_SOLD',         'Auction sold');
+tz_def('TZ_RT_AUC_EXPIRED',      'Auction expired');
+
+/* T4 hero port - movement display (dorf1 + rally point) */
+tz_def('HERO_ADV_MOV_OUT',   'Hero on an adventure');
+tz_def('HERO_ADV_MOV_BACK',  'Hero returning from an adventure');
+tz_def('HERO_ADV_MOV_SHORT', 'Adventure');
+
+/* T4 hero port - tooltip effect fragments (heroItemBonusText) */
+tz_def('HB_TXT_FIGHT',      'fighting strength');
+tz_def('HB_TXT_UNIT_OFF',   'attack');
+tz_def('HB_TXT_UNIT_DEF',   'defense');
+tz_def('HB_TXT_PER',        'per');
+tz_def('HB_TXT_VS_NATARS',  'strength vs Natars');
+tz_def('HB_TXT_RAID',       'raided resources');
+tz_def('HB_TXT_RETURN',     'troop return speed');
+tz_def('HB_TXT_SPEED_OWN',  'speed between own villages');
+tz_def('HB_TXT_SPEED_ALLY', 'speed between ally villages');
+tz_def('HB_TXT_XP',         'experience');
+tz_def('HB_TXT_REGEN',      'HP per day');
+tz_def('HB_TXT_CP',         'culture points per day');
+tz_def('HB_TXT_TRAIN_CAV',  'cavalry training time');
+tz_def('HB_TXT_TRAIN_INF',  'infantry training time');
+tz_def('HB_TXT_DMG',        'damage taken by the hero');
+tz_def('HB_TXT_SPEED20',    'troop speed beyond 20 tiles');
+tz_def('HB_TXT_MOUNT',      'fields/hour while mounted');
+tz_def('HB_TXT_HORSE',      'fields/hour hero speed');
+tz_def('HB_TXT_OINTMENT',   'Heals 1% hero health per unit (max 99%)');
+tz_def('HB_TXT_SCROLL',     'hero experience each');
+tz_def('HB_TXT_BUCKET',     'Instantly revives the hero at no cost');
+tz_def('HB_TXT_TABLET',     '+1% own village loyalty each (max 125%)');
+tz_def('HB_TXT_BOOK',       'Resets the hero attribute points');
+tz_def('HB_TXT_ARTWORK',    'Culture points equal to your daily production');
+tz_def('HB_TXT_BANDAGE_A',  'Heals');
+tz_def('HB_TXT_BANDAGE_B',  "of the hero's fallen troops after battle");
+tz_def('HB_TXT_CAGE',       'Captures 1 oasis animal per cage');
+tz_def('HB_TXT_NEEDS_HORSE','requires an equipped horse');
+tz_def('HB_TXT_ONLY',       'only for a');
+tz_def('HB_TXT_HERO',       'hero');
+
+/* T4 hero port - captured animals release action */
+tz_def('HERO_RELEASE_ANIMALS', 'Release');
+tz_def('HERO_RELEASE_CONFIRM', 'Release these animals? They will be gone for good.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// PANOU DE ADMINISTRARE - etichete de meniu si titluri de pagina
+// (erau scrise direct in Admin/admin.php, deci meniul ramanea in engleza)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ADMIN_LOGOUT', 'Logout');
+tz_def('ADMIN_SERVER_HOMEPAGE', 'Server Homepage');
+tz_def('ADMIN_CONTROL_PANEL_HOME', 'Control Panel Home');
+tz_def('ADMIN_RETURN_TO_THE_SERVER', 'Return to the server');
+tz_def('ADMIN_SERVER_INFO', 'Server Info');
+tz_def('ADMIN_ONLINE_USERS', 'Online Users');
+tz_def('ADMIN_PLAYERS_NOT_ACTIVATED', 'Players Not Activated');
+tz_def('ADMIN_PLAYERS_INACTIVATE', 'Players Inactivate');
+tz_def('ADMIN_PLAYERS_REPORT', 'Players Report');
+tz_def('ADMIN_PLAYERS_MESSAGE', 'Players Message');
+tz_def('ADMIN_MAP', 'Map');
+tz_def('ADMIN_MAP_TILE', 'Map Tile');
+tz_def('ADMIN_NATARS_MANAGEMENT', 'Natars Management');
+tz_def('ADMIN_SEARCH', 'Search');
+tz_def('ADMIN_GENERAL_SEARCH', 'General Search');
+tz_def('ADMIN_SEARCH_IGMS_REPORTS', 'Search IGMs/Reports');
+tz_def('ADMIN_MESSAGES', 'Messages');
+tz_def('ADMIN_CREATE_MASS_MESSAGE', 'Create Mass Message');
+tz_def('ADMIN_CREATE_SYSTEM_MESSAGE', 'Create System Message');
+tz_def('ADMIN_BAN', 'Ban');
+tz_def('ADMIN_BAN_UNBAN_PLAYERS', 'Ban/Unban Players');
+tz_def('ADMIN_CLEAN_BANLIST_DATA', 'Clean Banlist Data');
+tz_def('ADMIN_GOLD', 'Gold');
+tz_def('ADMIN_GIVE_ALL_FREE_GOLD', 'Give All Free Gold');
+tz_def('ADMIN_GIVE_FREE_GOLD_TO_SPECIFIC_USER', 'Give Free Gold To Specific User');
+tz_def('ADMIN_GOLD_SHOP_PROMO_CODES', 'Gold Shop &amp; Promo Codes');
+tz_def('ADMIN_RESET_GOLD', 'Reset Gold');
+tz_def('ADMIN_PLUS_RES_BONUS', 'Plus &amp; Res Bonus');
+tz_def('ADMIN_GIVE_ALL_PLUS', 'Give All Plus');
+tz_def('ADMIN_RESET_PLUS', 'Reset Plus');
+tz_def('ADMIN_GIVE_ALL_RES_BONUS', 'Give All Res Bonus');
+tz_def('ADMIN_RESET_RES_BONUS', 'Reset Res Bonus');
+tz_def('ADMIN_USERS', 'Users');
+tz_def('ADMIN_LIST_USERS', 'List Users');
+tz_def('ADMIN_CREATE_USERS', 'Create Users');
+tz_def('ADMIN_MULTI_ACCOUNT_DETECTION', 'Multi-Account Detection');
+tz_def('ADMIN_PUSH_PROTECTION', 'Push Protection');
+tz_def('ADMIN_REGISTRATION_BLOCKLIST', 'Registration Blocklist');
+tz_def('ADMIN_ADMIN', 'Admin');
+tz_def('ADMIN_ADMIN_LOG', 'Admin Log');
+tz_def('ADMIN_QUEST_EDITOR', 'Quest Editor');
+tz_def('ADMIN_WORLD_MAP_HEATMAP', 'World Map Heatmap');
+tz_def('ADMIN_DEBUG_ERROR_LOG', 'Debug Error Log');
+tz_def('ADMIN_SERVER_SETTINGS', 'Server Settings');
+tz_def('ADMIN_SERVER_MAINTENANCE', 'Server Maintenance');
+tz_def('ADMIN_SERVER_RESETTING', 'Server Resetting');
+tz_def('ADMIN_IN_GAME_MESSAGES', 'In-Game Messages');
+tz_def('ADMIN_MSG_REP', 'Msg/Rep');
+tz_def('ADMIN_MASS_MESSAGE', 'Mass Message');
+tz_def('ADMIN_SYSTEM_MESSAGE', 'System Message');
+tz_def('ADMIN_DELETE_PLAYER_MEDALS', 'Delete Player Medals');
+tz_def('ADMIN_DELETE_ALLY_MEDALS', 'Delete Ally Medals');
+tz_def('ADMIN_USERS_LIST', 'Users List');
+tz_def('ADMIN_SERVER_CONFIGURATION', 'Server Configuration');
+tz_def('ADMIN_CRON_AUTOMATION', 'Cron &amp; Automation');
+tz_def('ADMIN_PLUS_SETTINGS', 'PLUS Settings');
+tz_def('ADMIN_LOG_SETTINGS', 'Log Settings');
+tz_def('ADMIN_NEWSBOX_SETTINGS', 'NewsBox Settings');
+tz_def('ADMIN_NEW_FUNCTIONS_SETTINGS', 'New Functions Settings');
+tz_def('ADMIN_EXTRA_SETTINGS', 'Extra Settings');
+tz_def('ADMIN_EDIT_ADMIN_INFORMATION', 'Edit Admin Information');
+tz_def('ADMIN_PLAYER_DETAILS', 'Player Details');
+tz_def('ADMIN_EDIT_PLAYER', 'Edit Player');
+tz_def('ADMIN_DELETE_PLAYER', 'Delete Player');
+tz_def('ADMIN_COMPOSE_MESSAGE', 'Compose Message');
+tz_def('ADMIN_EDIT_PLUS_RESOURCES', 'Edit Plus &amp; Resources');
+tz_def('ADMIN_EDIT_SITTERS', 'Edit Sitters');
+tz_def('ADMIN_EDIT_PASSWORD', 'Edit Password');
+tz_def('ADMIN_EDIT_PROTECTION', 'Edit Protection');
+tz_def('ADMIN_EDIT_OFF_DEF', 'Edit Off &amp; Def');
+tz_def('ADMIN_EDIT_WEEKLY_OFF_DEF', 'Edit Weekly Off &amp; Def');
+tz_def('ADMIN_USER_LOGINS', 'User Logins');
+tz_def('ADMIN_USER_ILLEGALS_LOG', 'User Illegals Log');
+tz_def('ADMIN_EDIT_HERO', 'Edit Hero');
+tz_def('ADMIN_T4_HERO_CONTROLS', 'T4 Hero Controls');
+tz_def('ADMIN_EDIT_ADDITIONAL_INFO', 'Edit Additional Info');
+tz_def('ADMIN_EDIT_VILLAGE', 'Edit Village');
+tz_def('ADMIN_EDIT_RESOURCES', 'Edit Resources');
+tz_def('ADMIN_EDIT_TROOPS', 'Edit Troops');
+tz_def('ADMIN_UPGRADE_TROOPS', 'Upgrade Troops');
+tz_def('ADMIN_ALLIANCE', 'Alliance');
+tz_def('ADMIN_EDIT_ALLIANCE', 'Edit Alliance');
+tz_def('ADMIN_DELETE_ALLIANCE', 'Delete Alliance');
+tz_def('ADMIN_BUILD_LOG', 'Build Log');
+tz_def('ADMIN_RESEARCH_LOG', 'Research Log');
+tz_def('ADMIN_NO_PLAYER', 'no player');
+tz_def('ADMIN_NO_VILLAGE', 'no village');
+
+// Public interface and manual translations
+tz_def('PUBLIC_WELCOME_TO', 'Welcome to');
+tz_def('PUBLIC_MANUAL', 'Manual');
+tz_def('PUBLIC_REGISTER', 'Register');
+tz_def('PUBLIC_TRIBES', 'The tribes');
+tz_def('PUBLIC_CLOSE', 'Close');
+tz_def('PUBLIC_BACK', 'back');
+tz_def('PUBLIC_FORWARD', 'forward');
+tz_def('PUBLIC_TO_REGISTRATION', 'to the registration');
+tz_def('ANL_ROMANS', 'The Romans');
+tz_def('ANL_GAULS', 'The Gauls');
+tz_def('ANL_TEUTONS', 'The Teutons');
+tz_def('ANL_ROMAN_TROOPS', 'The Roman troops');
+tz_def('ANL_GALLIC_TROOPS', 'The Gallic Troops');
+tz_def('ANL_TEUTONIC_TROOPS', 'The Teutonic Troops');
+tz_def('ANL_SPECIALTIES', 'The specialties');
+tz_def('ANL_ROMAN_DUAL_BUILD', 'Can raise or extend a building and resource field simultaneously');
+tz_def('ANL_ROMAN_WALL_BONUS', 'The City Wall gives a high defence bonus');
+tz_def('ANL_GAUL_SPEED_BONUS', 'Speed bonus: Fastest troops in the game');
+tz_def('ANL_GAUL_PALISADE_BONUS', 'The palisade gives an average defence bonus');
+tz_def('ANL_TEUTON_EARTH_WALL', 'The earth wall is almost indestructible but only gives a minimal defence bonus');
+tz_def('ANL_TEUTON_CHEAP_TROOPS', 'Cheap, fast troops which are excellent plunderers');
+tz_def('ANL_TEUTON_WEAK_DEFENCE', 'Weak defence');
+tz_def('ANL_ROMAN_DESC_1', 'Because of its high level of social and technological development the Romans are masters at building and its coordination. Also, their troops are part of the elite in Travian. They are very balanced and useful in attacking and defending.');
+tz_def('ANL_ROMAN_DESC_2', 'To guarantee this variety the Roman troops are trained for a very long time and their training is expensive. Their infantry is a living legend, but their defence against enemy cavalry isn\'t as good as that of the other tribes. The amount of resources a Roman merchant is able to carry is very low.');
+tz_def('ANL_ROMAN_DESC_3', 'Because they are weak at the beginning of the game, they are a bad choice for beginners.');
+tz_def('ANL_GAUL_DESC_1', 'The Gauls are the most peaceful of all three tribes in Travian. Their troops are trained for an excellent defence, but their ability to attack can still compete with the other two tribes. The Gauls are born riders and their horses are famous for their speed. This means that their riders can hit the enemy exactly where they can cause the most damage and swiftly take care of them.');
+tz_def('ANL_GAUL_DESC_2', 'This tribe is very easy to defend, but an aggressive tactic is possible too. This gives you the opportunity to develop into any possible strategic direction (defensive or aggressive, lone wolf or reliable helper, merchant or plunderer, infantry or cavalry, settler or conqueror), but you need a bit of experience and talent.');
+tz_def('ANL_GAUL_DESC_3', 'For beginners and those players who don\'t know exactly what they want to play, the Gauls are the ideal choice.');
+tz_def('ANL_TEUTON_DESC_1', 'The Teutons are the most aggressive tribe. Their troops are notorious and feared for their rage and frenzy when they attack. They move around as a plundering horde, not even afraid of death.');
+tz_def('ANL_TEUTON_DESC_2', 'However, they lack the military discipline of the Gauls or Romans which causes them to be weak in speed and defence.');
+tz_def('ANL_TEUTON_DESC_3', 'For aggressive and experienced players the Teutons are an excellent choice!');
+tz_def('ANL_TRIBES_INTRO', 'You can choose between three tribes in Travian: Romans, Gauls and Teutons. Each tribe has advantages and disadvantages and their troops are also very different. It is important to choose the tribe that fits you perfectly.');
+tz_def('ANL_ROMAN_MERCHANT', 'Merchants can carry 500 units of resources (speed: 16 fields/hour)');
+tz_def('ANL_GAUL_MERCHANT', 'Merchants can carry 750 units of resources (speed: 24 fields/hour)');
+tz_def('ANL_TEUTON_MERCHANT', 'Merchants can carry 1000 units of resources (speed: 12 fields/hour)');
+tz_def('ANL_TEUTON_PLUNDER_BONUS', 'Plunder bonus: enemy crannies only hides 66% of the normal amount in Travian version 2.5 and 3, and 80% of the normal amount in Travian version 3.5.');
+tz_def('ANL_ATTACK_VALUE', 'Attack value');
+tz_def('ANL_DEF_INFANTRY', 'Defence value against infantry');
+tz_def('ANL_DEF_CAVALRY', 'Defence value against cavalry');
+tz_def('ANL_SPEED', 'Speed');
+tz_def('ANL_BUILDINGS_INTRO_1', 'At the beginning you should try to get a good economic basis. In order to do so you have to extend the 18 resource fields (village overview). There are four different types of resource fields: Woodcutter, Clay pit, Iron mine and Cropland. If you click one of them, you will get more information and the option to extend it.');
+tz_def('ANL_BUILDINGS_INTRO_2', 'Later in the game the buildings in the village become important too. In order to construct a new building you have to click on one of the green ovals. A list with every building that is available will appear.');
+tz_def('ANL_BUILDINGS_INTRO_3', 'Some buildings can only be built if you fulfil the prerequisites which are other buildings.');
+tz_def('ANL_TRIBE_ADVANTAGE', 'Tribe advantage:');
+tz_def('ANL_ROMAN_BUILD_ADVANTAGE', 'Romans: Can build/extend a resource field and a village building at the same time.');
+tz_def('ANL_MAIN_BUILDING_DESC', 'The village\'s master builders live in the main building. The higher its level the faster your master builders complete the construction of new buildings.');
+tz_def('ANL_WAREHOUSE_DESC', 'The resources lumber, clay and iron are stored in your warehouse. By increasing its level you increase your warehouse\'s capacity.');
+tz_def('ANL_GRANARY_DESC', 'The crop produced by your farms is stored in the granary. By increasing its level you increase the granary?s capacity.');
+tz_def('ANL_CRANNY_DESC', 'The cranny is used to hide some of your resources when the village is attacked. These resources cannot be stolen. At level 1 100 resources are hidden.');
+tz_def('ANL_GAUL_CRANNY', 'Gauls: The cranny is twice as big.');
+tz_def('ANL_TEUTON_CRANNY', 'Teutons: Enemy crannies only hides 66% of the normal amount in Travian version 2.5 and 3, and 80% of the normal amount in Travian version 3.5.');
+tz_def('ANL_EMBASSY_DESC', 'In order to join an alliance you need an embassy. With an embassy level 3 you can even found one yourself. With each higher level the maximum size of the alliance increases by 3.');
+tz_def('ANL_RALLY_POINT_DESC', 'At the rally point you can instruct your troops and can see the sender of oncoming troops. The rally point can only be build at the building site right of the village centre. The higher its level the more targets for the catapults become available.');
+tz_def('ANL_MARKETPLACE_DESC', 'At the marketplace you can trade resources with other players. The higher its level, the more resources can be transported at the same time.');
+tz_def('ANL_BARRACKS_DESC', 'Infantry can be trained in the barracks. The higher its level the faster the troops are trained.');
+tz_def('ANL_STABLE_DESC', 'Cavalry is trained in the stable. The higher its level the faster the troops are trained.');
+tz_def('ANL_WORKSHOP_DESC', 'Siege engines like catapults and rams can be built in the workshop. The higher its level the faster the units are produced.');
+tz_def('ANL_ACADEMY_DESC', 'New unit types can be developed in the academy. By increasing its level you can order the research of better units.');
+tz_def('ANL_BLACKSMITH_DESC', 'Your warriors\' weapons are enhanced in the blacksmith?s melting furnaces. By increasing its level you can order the fabrication of even better weapons.');
+tz_def('ANL_ARMOURY_DESC', 'Your warriors\' armour is enhanced in the armoury\'s melting furnaces. By increasing its level you can order the fabrication of even better armour.');
+tz_def('ANL_PALACE_DESC', 'The King or Queen of the empire lives in the palace. The palace can only be built in one village at a time and can be used to make a village the capital. Capitals cannot be conquered.');
+tz_def('ANL_CAPITAL_DESC', 'The Capital is the only place a stonemason\'s lodge can be erected. Also the capital is the only village where resource fields can be extended beyond level 10.');
+tz_def('ANL_RESIDENCE_DESC', 'The residence is a small palace where the king or queen lives when he or she visits the village. The residence protects the village against enemies who want to conquer it as long as it is not destroyed.');
+tz_def('ANL_TRADE_OFFICE_DESC', 'In the trade office the merchants\' carts get improved and equipped with powerful horses. The higher its level the more your merchants are able to carry.');
+tz_def('ANL_TRADE_OFFICE_CAPACITY', 'With each level the capacity increases by 10%. At level 20 your merchants can carry thrice as much as normal.');
+tz_def('ANL_ROMAN_TRADE_OFFICE', 'Romans: In Travian version 3.5 the Roman trade office increases the capacity by 20% per level.');
+tz_def('ANL_TOURNAMENT_SQUARE_DESC', 'Your troops can train to increase their stamina at the tournament square. The further the building is upgraded the faster your troops are beyond a minimum distance of 30 squares.');
+tz_def('ANL_FAQ_RALLY_POINT_LOCATION', 'The rally point can only be built at one location. This location is found to the right of your villages centre on the meadow.');
+tz_def('ANL_FAQ_ALLIANCE', 'To found an alliance you need an embassy at level 3. To be able to join an alliance you just need an embassy at level 1 and, of course, an invitation to join the alliance.');
+tz_def('ANL_FAQ_RENAME_VILLAGE_Q', 'How can I change the name of my village?');
+tz_def('ANL_FAQ_RENAME_VILLAGE_A', 'First select the village you wish to remain by clicking it under <i><?php echo VILLAGES; ?></i>. Next click <i><?php echo PROFILE; ?></i> at the left then <i><?php echo CHANGE_PROFILE; ?></i>. Change the name in the <i><?php echo VILLAGE_NAME; ?></i> box and click OK.');
+tz_def('ANL_FAQ_TRAIN_TROOPS_Q', 'How do I train troops?');
+tz_def('ANL_FAQ_TRAIN_TROOPS_A', 'You need a rally point which is at least level 1 and a main building which is at least level 3. When you have those you can raise Barracks and there you can train infantry.');
+tz_def('ANL_FAQ_DEFEND_VILLAGE_Q', 'How do I defend my village?');
+tz_def('ANL_FAQ_DEFEND_VILLAGE_A', 'As long as there are troops (your own or troops sent to reinforce you) in your village they defend your village automatically.');
+tz_def('ANL_FAQ_LOW_PLUNDER_Q', 'Why do my troops plunder so few resources?');
+tz_def('ANL_FAQ_LOW_PLUNDER_A', 'There are two explanations. Firstly, each troop type can only carry a certain number of resources. Secondly, your victim might have a <i><?php echo CRANNY; ?></i> where his or her villagers automatically hide a certain number of resources that your plundering hordes cannot find.');
+tz_def('ANL_FAQ_LOSE_VILLAGE_Q', 'Can I lose a village?');
+tz_def('ANL_FAQ_LOSE_VILLAGE_A', 'Every village can be catapulted to 0 inhabitants and as long as it is not the last of your account it will disappear after a short time. The only village that cannot be conquered is the capital. Note that destroying the capital is still possible.');
+tz_def('ANL_FAQ_BUILD_RALLY_POINT_Q', 'How can I build a rally point?');
+tz_def('ANL_FAQ_FOUND_ALLIANCE_Q', 'How can I found an alliance?');
+tz_def('ANL_FAQ_FOUND_CONQUER_Q', 'How can I found or conquer new villages?');
+tz_def('PUBLIC_ABOUT_PROJECT', 'About this Project:');
+tz_def('PUBLIC_ADD_TRIBES', '- Add new tribes and mechanics');
+tz_def('PUBLIC_UNOFFICIAL_PROJECT', 'This is an unofficial fan-made project and is not affiliated with Travian Games GmbH.');
+tz_def('PUBLIC_DELETE_COOKIES_NOTICE', 'If other people use this computer too, you should delete your cookies for your own safety:');
+tz_def('PUBLIC_DELETE_COOKIES', 'delete cookies');
+tz_def('ANL_ROMAN_MERCHANT_500', 'Romans: Each merchant can carry 500 resources.');
+tz_def('ANL_TEUTON_MERCHANT_1000', 'Teutons: Each merchant can carry 1000 resources.');
+tz_def('ANL_GAUL_MERCHANT_750', 'Gauls: Each merchant can carry 750 resources.');
+tz_def('ANL_ROMAN_ALT', 'Roman');
+tz_def('ANL_GAUL_ALT', 'The Gauls');
+tz_def('ANL_TEUTON_ALT', 'Teuton');
+tz_def('ANL_CRANNY_DOUBLE', 'Cranny is twice as big');
+tz_def('ANL_POPULATION_EXPLAIN', 'Each building increases the population of your village by a certain number of new inhabitants. How many new inhabitants are produced by raising/extending a building is shown next to the symbol .');
+tz_def('ANL_CROP_EXAMPLE_1', '(e.g. 10) your crop production minus your use of crop because of (e.g. 5) and is shown. Your total crop production is shown in the upper right corner. e.g. 5/15');
+tz_def('ANL_CROP_EXAMPLE_2', 'In the example 8 would be your use of crop, 15 your total crop production, 15 - 8 = 7 units of crop per hour.');
+tz_def('PUBLIC_LOGOUT_SUCCESS_TITLE', 'Logout successful.');
+tz_def('PUBLIC_LOGOUT_THANKS', 'Thank you for your visit.');
+tz_def('ANL_POPULATION_EXPLAIN_HTML', 'Each building increases the population of your village by a certain number of new inhabitants. How many new inhabitants are produced by raising/extending a building is shown next to the symbol.');
+tz_def('ANL_CROP_EXPLAIN_HTML', 'At production, your crop production minus your use of crop because of population and troops is shown. Your total crop production is shown in the upper right corner.');
+tz_def('ANL_CROP_EXAMPLE_HTML', 'In the example 8 would be your use of crop, 15 your total crop production, 15 - 8 = 7 units of crop per hour.');
+tz_def('ANL_USE_OF_CROP', 'Use of crop');
+tz_def('PUBLIC_TERMS_TITLE', 'Terms and Conditions');
+tz_def('PUBLIC_TERMS_GENERAL_RULES', '1. General Rules');
+tz_def('PUBLIC_TERMS_PROJECT', 'This is a fan-made open-source project called TravianZ by Shadow.');
+tz_def('PUBLIC_TERMS_ACCEPTANCE', 'By using this game server you agree to follow all rules stated here.');
+tz_def('PUBLIC_TERMS_ACCOUNT_RESPONSIBILITY', '2. Account Responsibility');
+tz_def('PUBLIC_TERMS_ACCOUNT_FULL_RESPONSIBILITY', 'You are fully responsible for your account.');
+tz_def('PUBLIC_TERMS_ACCOUNT_SHARING', 'Sharing accounts is allowed only if game rules permit it.');
+tz_def('PUBLIC_TERMS_CHEATING', 'Cheating, botting, multi-account abuse or exploiting game mechanics');
+tz_def('PUBLIC_TERMS_SERVER_STATUS', '4. Server Status');
+tz_def('PUBLIC_TERMS_AS_IS', 'This server is provided "as-is" without guarantees of uptime or stability.');
+tz_def('PUBLIC_TERMS_RESET', 'The developer reserves the right to reset or modify the server at any time.');
+tz_def('PUBLIC_TERMS_NO_AFFILIATION', 'This project is not affiliated with Travian Games.');
+tz_def('PUBLIC_TERMS_UPDATES', 'These terms may be updated at any time without prior notice.');
+tz_def('PUBLIC_RULES_TITLE', 'Game Rules');
+tz_def('PUBLIC_RULES_INTRO_1', 'The below set of rules are in addition to the General Terms and Conditions of Travian. You should familiarize yourself with the General Terms and Conditions to verify what is allowed, especially in the case of an account that has been banned for a rule violation.');
+tz_def('PUBLIC_RULES_INTRO_2', 'Inciting, manipulating, encouraging, assisting or conspiring with others to violate any of Travian Rules is impermissible. These rules apply for players that will delete their accounts or are currently deleting their accounts without exception.');
+tz_def('PUBLIC_RULES_SECTION_1', '&sect;1 Password, Registration ownership');
+tz_def('PUBLIC_RULES_ONE_ACCOUNT', 'Each player may only own and play one account per server.');
+tz_def('PUBLIC_RULES_EMAIL_OWNER', 'The e-mail address used for the registration of an account must be under the personal and exclusive control of the person who registered the account. The person owning the e-mail address used to register an account is considered the owner of the account, regardless of any other personal or alliance agreements. The owner of an account is fully responsible for all actions taken with the account.');
+tz_def('PUBLIC_RULES_SECTION_1_2', '&sect;1.2 Password');
+tz_def('PUBLIC_RULES_PASSWORD_SAME_WORLD', 'The owner of an account may not transfer the password of an account to any person playing on the same game world (server). Additionally, knowingly choosing the same password on the same game world as another person is illegal; any of these actions is considered multiaccounting, as defined in these rules.');
+tz_def('PUBLIC_RULES_PASSWORD_OTHER_WORLD', 'However, it is permissible to transfer the password of an account to a person or persons playing on different game world (or not playing at all) in order to play a single account together.');
+tz_def('PUBLIC_RULES_PASSWORD_DAMAGE', 'There is no compensation for damages done by someone knowing the password for an account. The person receiving the password is subject to the rules of Travian as well as the General Terms and Conditions.');
+tz_def('PUBLIC_RULES_SECTION_1_3', '&sect;1.3 Email changes / account transfers');
+tz_def('PUBLIC_RULES_EMAIL_CHANGE', 'In order to change the email address of your account or to transfer your account to another player NOT playing on the same server, go into your account profile (/spieler.php?s=3) and fill out the new email information.');
+tz_def('PUBLIC_RULES_SAME_WORLD_TRANSFER', 'In order to switch an account with a person on the same game world, both persons must send an e-mail message to admin@travian.com from the e-mail address currently registered for the account. The e-mail must contain the following information:');
+tz_def('PUBLIC_RULES_WORLD_NAME', 'The game world on which the account resides');
+tz_def('PUBLIC_RULES_ACCOUNT_NICKNAME', 'The nickname of the account');
+tz_def('PUBLIC_RULES_NEW_OWNER_EMAIL', 'The e-mail address of the new owner.');
+tz_def('PUBLIC_RULES_PASSWORD_REQUEST_AFTER_TRANSFER', 'Afterwards both persons must request the password for their new account via the password retrieval function.');
+tz_def('PUBLIC_RULES_SITTERS', 'Every player has the right to name two sitters who may play the account during an owner\'s absence. Sitters must play the account they are sitting to the account�s full benefit. Abuse of this function is punishable.');
+tz_def('PUBLIC_RULES_SITTER_LOGIN', 'The sitter of an account must sit the account using the account sitting function in game. The sitter of an account may not tend to an account by logging on with the password of the account they are sitting (see &sect;1.2).');
+tz_def('PUBLIC_RULES_SITTER_DAMAGE', 'There is no compensation for damages done by a sitter. Owners of an account are fully responsible for the actions of any sitters for their account. In the event that sitters of an account do not follow these rules and the General Terms and Conditions of Travian, both the account owner and the sitter may be punished.');
+tz_def('PUBLIC_RULES_SHARED_COMPUTER', 'Players using the same computer and wanting to access each other\'s account must use the sitter function.');
+tz_def('PUBLIC_RULES_BROWSER', 'The game must be played with an unmodified internet browser. The use of scripts or bots which automate is against the rules.');
+tz_def('PUBLIC_RULES_BUGS', 'Program errors (also called bugs) may not be used to one\'s benefit. Abuse can lead to a punishment of the account.');
+tz_def('PUBLIC_RULES_REAL_MONEY', 'Any sales or purchases concerning real money regarding accounts, units, villages, resources, services or any other aspect of Travian are impermissible. The sale of Travian accounts as well as any indirect transfer (even as gifts) in connection with auction sites or other money transactions is impermissible.');
+tz_def('PUBLIC_RULES_POLITE_COMMUNICATION', 'Everyone must communicate in a polite, conversational tone. Multihunters may change inappropriate profiles and village names without warning.');
+tz_def('PUBLIC_RULES_BEHAVIOUR_INTRO', 'Following behavior is punishable and applies to all descriptions, the account name, alliance names, village names and messages:');
+tz_def('PUBLIC_RULES_LANGUAGE', 'English is the only official language tolerated.');
+tz_def('PUBLIC_RULES_BLACKMAIL', 'Blackmailing players in a way that violates any of Travian\'s rules respective the general terms and conditions.');
+tz_def('PUBLIC_RULES_ADVERTISING', 'Advertisement of any kind that has not been permitted by the Travian Team is impermissible.');
+tz_def('ANL_FOUND_VILLAGE_Q', 'How can I found a new village?');
+tz_def('ANL_FOUND_VILLAGE_A', 'In order to found a new village you need 3 settlers, an empty spot on the map and enough culture points. You do not have to research settlers as you can directly build them with a palace level 10, 15 or 20 or a residence level 10 or 20. To build the palace you need a main building level 5 and an embassy. To build the residence you only need a level 5 main building. After training the 3 settlers you can choose an empty spot on the map and click "Found new village" (Hint: you need 750 units of each resource!) then your settlers will leave their home village and found the new village for you.');
+tz_def('ANL_CONQUER_VILLAGE_Q', 'How can I conquer a village?');
+tz_def('ANL_CONQUER_VILLAGE_A1', 'For this, too, one needs at least a residence/palace level 10 as well as an enemy village one can conquer. Additionally enough culture points are needed - like for founding a new village. One cannot conquer the last of a player\'s villages and neither their capital.');
+tz_def('ANL_CONQUER_VILLAGE_A2', 'As soon as the steward of a town (senator, chief, chieftain) as been researched in the academy one can train him in the residence/palace like a settler. However, one may not have already trained settlers in order to be able to train a steward. To conquer a village the steward needs to attack the desired village a couple of times after the enemy residence/palace has been demolished. Once the village\'s loyalty reached zero the village will become one\'s own. Once this happened one should build a palace or a residence to raise the loyalty again.');
+tz_def('ANL_CULTURE_POINTS_A', 'One gets culture points (CPs) by constructing and extending buildings. Already produced culture points can be seen in the residence and palace. Additionally information about the required culture points for additional villages is displayed there.');
+tz_def('PUBLIC_RULES_PROGRAM_ERRORS_HEADING', '&sect;4 Program errors');
+tz_def('PUBLIC_RULES_PUNISHMENT', 'If there is an offence against these game rules, the Multihunters and, if necessary, the Administrators will ban the account(s) in question and decide on a proper punishment. Punishments will always exceed the gain of the violation of the rules.');
+tz_def('PUBLIC_RULES_NO_REPLACEMENT', 'Resources, buildings, villages or troops lost during the time of suspension do not count as punishment and will not be replaced by the Travian Team. No player has the right to claim payment or replacement for Plus/Gold time lost due to suspension.');
+tz_def('PUBLIC_RULES_NO_SPECIAL_TREATMENT', 'here is no special treatment for Travian Plus/Gold users regarding the game rules neither in the time needed to deal with the case nor in the punishment.');
+tz_def('PUBLIC_RULES_APPEALS', 'Players may talk to the Multihunter who banned them or an Administrator either via IGM (ingame message) or e-mail. Bans, punishments or deletions are not to be discussed in public (e.g. Chat or Forums). Appeals must be written in English.');
+tz_def('PUBLIC_RULES_OWNER_INFORMATION', 'Additionally, the Travian Team will not provide information to persons other than the account owner.');
+tz_def('PUBLIC_RULES_MULTI_DELETE', 'Multi accounts on the speed server and multi accounts with less than 100 population may be deleted on sight with no warning.');
+tz_def('PUBLIC_RULES_SECTION_8', '&sect;8 Changing of rules');
+tz_def('PUBLIC_RULES_CHANGE_ANY_TIME', 'The Travian Team reserves the right to change the rules at any time.');
+tz_def('PUBLIC_RULES_SEVERABILITY', 'If individual regulations of this set of rules should be ineffective, it does not affect the validity of the remaining regulations of this set of rules. The Administrators commit themselves to replace ineffective regulations with new regulations which replace the ineffective regulations as fast as possible.');
+tz_def('ANL_BUILDINGS', 'Buildings');
+tz_def('ANL_WAREHOUSE', 'Warehouse');
+tz_def('ANL_GRANARY', 'Granary');
+tz_def('ANL_MAIN_BUILDING', 'Main Building');
+tz_def('ANL_MARKETPLACE', 'Marketplace');
+tz_def('ANL_BARRACKS', 'Barracks');
+tz_def('ANL_STABLE', 'Stable');
+tz_def('ANL_ACADEMY', 'Academy');
+tz_def('ANL_CRANNY', 'Cranny');
+tz_def('ANL_RESIDENCE', 'Residence');
+tz_def('ANL_PALACE', 'Palace');
+tz_def('ANL_GREAT_BARRACKS', 'Great Barracks');
+tz_def('ANL_GREAT_STABLE', 'Great Stable');
+tz_def('ANL_CULTURE_POINTS_MORE_VILLAGES', 'The more villages one has, the more culture points are necessary to found or conquer additional villages. One cannot lose culture points, however, one needs more for additional villages.');
+tz_def('ANL_REQ_MAIN_BUILDING_1', 'Main Building Level 1');
+tz_def('ANL_REQ_MB3_WH1_GR1', 'Main Building Level 3, Warehouse Level 1, Granary Level 1');
+tz_def('ANL_REQ_RP1_MB3', 'Rally Point Level 1, Main Building Level 3');
+tz_def('ANL_REQ_BLACKSMITH3_ACADEMY5', 'Blacksmith Level 3, Academy Level 5');
+tz_def('ANL_REQ_ACADEMY10_MB5', 'Academy Level 10, Main Building Level 5');
+tz_def('ANL_REQ_BARRACKS3_MB3', 'Barracks Level 3, Main Building Level 3');
+tz_def('ANL_REQ_MB3_ACADEMY3', 'Main Building Level 3, Academy Level 3');
+tz_def('ANL_REQ_MB3_ACADEMY1', 'Main Building Level 3, Academy Level 1');
+tz_def('ANL_REQ_EMBASSY1_MB5', 'Embassy Level 1, Main Building Level 5,');
+tz_def('ANL_REQ_MB5', 'Main Building Level 5,');
+tz_def('ANL_REQ_MARKET20_STABLE10', 'Marketplace Level 20, Stable Level 10');
+tz_def('ANL_SPEED_LABEL', 'Speed');
+tz_def('ANL_FAQ_FOUND_CONQUER_FULL', 'You need three settlers to found a new village. To conquer a village you need an administrator (senator, chief or chieftain) which can be trained in your palace/residence at level 10. Additionally you need a certain number of .');
+tz_def('ANL_CONSTRUCTION_TIME_LEVEL1', 'construction time for level 1:');
+tz_def('ANL_PALACE_SETTLERS_ADMIN', 'At level 10, 15 and 20 three settlers or one administrator (Senator, Chief or Chieftain) can be trained.');
+tz_def('ANL_RESIDENCE_SETTLERS_ADMIN', 'At level 10 and 20 three settlers or one administrator (Senator, Chief or Chieftain) can be trained.');
+tz_def('ANL_REQ_RALLY_POINT_15', 'Rally Point Level 15');
+tz_def('ANL_FAQ_FOUND_CONQUER_PREFIX', 'You need three settlers to found a new village. To conquer a village you need an administrator (senator, chief or chieftain) which can be trained in your palace/residence at level 10. Additionally you need a certain number of ');
+tz_def('ANL_HOW_GET_CULTURE_POINTS', 'How do I get culture points?');
+tz_def('ANL_LEVEL', 'Level');
+tz_def('ANL_GREAT', 'Great');
+tz_def('ANL_CULTURE_POINTS_NEEDED', 'Culture points needed for additional villages');
+tz_def('PUBLIC_MAIN_GOALS', 'Main Goals:');
+tz_def('PUBLIC_TERMS_SHORT', 'Terms');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// PANOU DE ADMINISTRARE - sabloane (lot 1: home, server_info, online, users,
+// search, ban, notregistered, inactive, report, msg)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ADM_HELLO', 'Hello');
+tz_def('ADM_TOTAL_PLAYERS', 'Total Players');
+tz_def('ADM_ONLINE_NOW', 'Online Now');
+tz_def('ADM_LAST_5_MIN', 'last 5 minutes');
+tz_def('ADM_VILLAGES', 'Villages');
+tz_def('ADM_GOLD_IN_GAME', 'Gold in Game');
+tz_def('ADM_ACTIVE_BANS', 'Active Bans');
+tz_def('ADM_MANAGE', 'manage');
+tz_def('ADM_LAST_REGISTRATION', 'Last Registration');
+tz_def('ADM_SERVER_CLOCK', 'Server Clock');
+tz_def('ADM_SERVER_TIMELINE', 'Server Timeline');
+tz_def('ADM_START_DATE', 'Start Date:');
+tz_def('ADM_NATARS_C', 'Natars:');
+tz_def('ADM_ARTEFACTS_C', 'Artefacts:');
+tz_def('ADM_WW_PLANS_C', 'WW Plans:');
+tz_def('ADM_SERVER_AGE', 'Server Age:');
+tz_def('ADM_NEXT_EVENT', 'Next Event:');
+tz_def('ADM_LAST_5_ACTIONS', 'Last 5 Admin Actions');
+tz_def('ADM_VIEW_FULL_LOG', 'view full log →');
+tz_def('ADM_QUICK_ACTIONS', 'Quick Actions');
+tz_def('ADM_QA_SEARCH', '🔍 Search Player');
+tz_def('ADM_QA_BAN', '🔨 Ban Manager');
+tz_def('ADM_QA_MAP', '🗺 Map');
+tz_def('ADM_QA_NATARS', '🏰 Natars');
+tz_def('ADM_QA_ADD_USER', '👤 Add User');
+tz_def('ADM_QA_SERVER_INFO', '⚙ Server Info');
+tz_def('ADM_WORLD_INFO', '🌍 World Information');
+tz_def('ADM_REGISTERED_PLAYERS', 'Registered players');
+tz_def('ADM_ACTIVE_PLAYERS', 'Active players');
+tz_def('ADM_PLAYERS_ONLINE', 'Players online');
+tz_def('ADM_PLAYERS_BANNED', 'Players banned');
+tz_def('ADM_VILLAGES_SETTLED', 'Villages settled');
+tz_def('ADM_TOTAL_POPULATION', 'Total population');
+tz_def('ADM_PLAYER_DISTRIBUTION', '👥 Player Distribution');
+tz_def('ADM_SERVER_ECONOMY', '💰 Server Economy');
+tz_def('ADM_TOTAL_GOLD', 'Total Gold');
+tz_def('ADM_AVG_GOLD', 'Avg Gold/player');
+tz_def('ADM_SERVER_STARTED', 'Server started');
+tz_def('ADM_UPTIME', 'Uptime');
+tz_def('ADM_TROOPS_ON_SERVER', '⚔️ Troops on Server (villages + reinforcements)');
+tz_def('ADM_ONLINE_USERS_H', '🟢 Online Users');
+tz_def('ADM_NO_ONLINE_USERS', 'No online users in last 5 minutes');
+tz_def('ADM_USERS_H', '👥 Users');
+tz_def('ADM_ALL', 'All');
+tz_def('ADM_ADMINS', 'Admins');
+tz_def('ADM_NORMAL', 'Normal');
+tz_def('ADM_BANNED', 'Banned');
+tz_def('ADM_ONLINE', 'Online');
+tz_def('ADM_ID', 'ID');
+tz_def('ADM_USERNAME', 'Username');
+tz_def('ADM_EMAIL', 'Email');
+tz_def('ADM_ACCESS', 'Access');
+tz_def('ADM_TRIBE', 'Tribe');
+tz_def('ADM_GOLD', 'Gold');
+tz_def('ADM_LAST_ACTIVITY', 'Last Activity');
+tz_def('ADM_PREV', '« Prev');
+tz_def('ADM_NEXT', 'Next »');
+tz_def('ADM_SEARCH_PH', 'Search...');
+tz_def('ADM_ADMIN_SEARCH', 'Admin Search');
+tz_def('ADM_SEARCH_HINT', 'Enter name, ID, email or IP...');
+tz_def('ADM_SEARCH_BTN', 'Search');
+tz_def('ADM_BAN_MANAGEMENT', 'Ban Management');
+tz_def('ADM_ACTIVE_USER_BANS', 'Active User Bans');
+tz_def('ADM_ACTIVE_IP_BANS', 'Active IP Bans');
+tz_def('ADM_HISTORY_50', 'History (last 50)');
+tz_def('ADM_ADD_NEW_BAN', 'Add New Ban');
+tz_def('ADM_FOREVER', 'Forever');
+tz_def('ADM_BAN_USER', 'Ban User');
+tz_def('ADM_BAN_IP_ADDRESS', 'Ban IP Address');
+tz_def('ADM_BAN_IP', 'Ban IP');
+tz_def('ADM_BAN_HISTORY', 'Ban History');
+tz_def('ADM_USER_ID', 'User ID');
+tz_def('ADM_IPV4_OR_IPV6', 'IPv4 or IPv6');
+tz_def('ADM_NOT_ACTIVATED_H', '✉️ Players Not Activated');
+tz_def('ADM_ACTIVATION_CODE', 'Activation Code');
+tz_def('ADM_ACT2', 'Act2');
+tz_def('ADM_TIME', 'Time');
+tz_def('ADM_SEARCH_USER_EMAIL', 'Search username or email...');
+tz_def('ADM_INACTIVE_USERS', 'Inactive Users');
+tz_def('ADM_DELETE_L', 'delete');
+tz_def('ADM_BACK_TO_REPORTS', '← Back to reports');
+tz_def('ADM_REPORT', 'Report');
+tz_def('ADM_VIEW_ARROW', 'view →');
+tz_def('ADM_BACK_TO_MESSAGES', '← Back to messages');
+tz_def('ADM_SENT_TO', 'Sent to');
+tz_def('ADM_MESSAGE', 'Message');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// PANOU DE ADMINISTRARE - sabloane (lot 2: config, editServerSet, editNewFunctions,
+// editCronSet, editPlusSet, editLogSet, editNewsboxSet, editExtraSet)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ADM_CRON_AUTOMATION', 'Cron &amp; Automation');
+tz_def('ADM_AUTOMATION_SOURCE', 'Automation source');
+tz_def('ADM_WHERE_THE_GAME_TICK_BATTLES_MOVEMENTS_TRAINI', 'Where the game tick (battles, movements, training, construction) is processed from. When the cron job is running, players\' page loads no longer carry the processing.');
+tz_def('ADM_LAST_CRON_TICK', 'Last cron tick');
+tz_def('ADM_WRITTEN_BY_CRON_PHP_ON_EVERY_TICK_INTO_GAMEE', 'Written by cron.php on every tick into GameEngine/Prevention/cron_active.txt. Under 90 seconds means the cron is alive.');
+tz_def('ADM_INVOCATION_LENGTH', 'Invocation length');
+tz_def('ADM_CRON_LOOP_SECONDS_HOW_LONG_ONE_CRON_PHP_INVO', 'CRON_LOOP_SECONDS - how long one cron.php invocation keeps running. Hosts that only allow a cron every 5 minutes still get a tick every minute this way. 0 = a single tick per invocation.');
+tz_def('ADM_TICK_INTERVAL', 'Tick interval');
+tz_def('ADM_CRON_TICK_SECONDS_HOW_OFTEN_AUTOMATION_RUNS', 'CRON_TICK_SECONDS - how often Automation runs inside one invocation. Automation itself expects to run about every 60 seconds.');
+tz_def('ADM_HTTP_TRIGGER_KEY', 'HTTP trigger key');
+tz_def('ADM_CRON_KEY_ONLY_NEEDED_TO_CALL_CRON_PHP_OVER_H', 'CRON_KEY - only needed to call cron.php over HTTP (external cron service). Running it from the server\'s own cron job does not use this key. Generated automatically at install.');
+tz_def('ADM_NOT_SET', 'Not set');
+tz_def('ADM_SHOW', 'show');
+tz_def('ADM_HTTP_TRIGGER_URL', 'HTTP trigger URL');
+tz_def('ADM_OPTIONAL_USE_THIS_WITH_AN_EXTERNAL_CRON_SERV', 'Optional. Use this with an external cron service if the host cannot run a local cron job. One HTTP call = one tick.');
+tz_def('ADM_HIDDEN_USE_SHOW_ABOVE', 'hidden &ndash; use "show" above');
+tz_def('ADM_DATABASE_CLEANUP', 'Database cleanup');
+tz_def('ADM_AUTOMATION_TRIMS_TABLES_THAT_WOULD_OTHERWISE', 'Automation trims tables that would otherwise grow forever. Archived reports are never deleted. 0 disables a rule.');
+tz_def('ADM_LAST_CLEANUP_RUN', 'Last cleanup run');
+tz_def('ADM_CLEANUP_RUNS_ONCE_PER_HOUR_FROM_AUTOMATION_A', 'Cleanup runs once per hour from Automation and deletes in batches, so a first run on an old server catches up over several passes.');
+tz_def('ADM_CRON_JOB_COMMAND', 'Cron job command');
+tz_def('ADM_ADD_THIS_IN_CPANEL_CRON_JOBS_THE_PATH_IS_DET', 'Add this in cPanel &rarr; Cron Jobs. The path is detected from this installation.');
+tz_def('ADM_CURRENT_STATUS', 'Current status');
+tz_def('ADM_WHEN_THE_CRON_JOB_IS_NOT_RUNNING_THE_GAME_ST', 'When the cron job is not running, the game still works: players\' page loads process the tick, exactly as before the cron was introduced.');
+tz_def('ADM_ADD_THIS_IN_CPANEL_CRON_JOBS_WRITING_TO_CRON', 'Add this in cPanel &rarr; Cron Jobs. Writing to cron.log instead of /dev/null lets you see errors if it fails to start.');
+tz_def('ADM_SETTINGS', 'Settings');
+tz_def('ADM_INVOCATION_LENGTH_SECONDS', 'Invocation length (seconds)');
+tz_def('ADM_0_A_SINGLE_TICK_PER_INVOCATION_MAXIMUM_3300', '0 = a single tick per invocation. Maximum 3300 (55 minutes).');
+tz_def('ADM_TICK_INTERVAL_SECONDS', 'Tick interval (seconds)');
+tz_def('ADM_HOW_OFTEN_AUTOMATION_RUNS_INSIDE_ONE_INVOCAT', 'How often Automation runs inside one invocation. Automation\'s own guard expects roughly 60 seconds; going lower mostly adds load without processing anything new.');
+tz_def('ADM_RECOMMENDED_60_ALLOWED_RANGE_15_900', 'Recommended: 60. Allowed range 15&ndash;900.');
+tz_def('ADM_ONLY_NEEDED_WHEN_CALLING_CRON_PHP_OVER_HTTP', 'Only needed when calling cron.php over HTTP (for example from an external cron service). The server\'s own cron job does not use it. Regenerating invalidates any URL you configured elsewhere.');
+tz_def('ADM_GENERATE_A_NEW_KEY_ON_SAVE', 'Generate a new key on save');
+tz_def('ADM_RUNS_FROM_AUTOMATION_ONCE_PER_HOUR_ROWS_ARE', 'Runs from Automation once per hour. Rows are removed in batches, so the first run on an old server catches up over several passes.');
+tz_def('ADM_BATTLE_REPORTS_DAYS', 'Battle reports (days)');
+tz_def('ADM_UNARCHIVED_REPORTS_OLDER_THAN_THIS_ARE_DELET', 'Unarchived reports older than this are deleted. Reports a player archived are never touched. 0 disables the rule.');
+tz_def('ADM_0_KEEP_FOREVER', '0 = keep forever.');
+tz_def('ADM_CHAT_MESSAGES_DAYS', 'Chat messages (days)');
+tz_def('ADM_THE_CHAT_WINDOW_ONLY_EVER_SHOWS_THE_LAST_13', 'The chat window only ever shows the last 13 messages per alliance, so older history is not used anywhere in the game.');
+tz_def('ADM_DELETED_MESSAGES_DAYS', 'Deleted messages (days)');
+tz_def('ADM_ONLY_MESSAGES_DELETED_BY_BOTH_THE_SENDER_AND', 'Only messages deleted by BOTH the sender and the recipient are removed &mdash; they are no longer visible to anyone in the game. Disabled by default.');
+tz_def('ADM_0_DISABLED_DEFAULT', '0 = disabled (default).');
+tz_def('ADM_NEW_MECHANICS_AND_FUNCTIONS', 'New Mechanics and Functions');
+tz_def('ADM_HERO_BASE_REGENERATION', 'Hero base regeneration');
+tz_def('ADM_HIT_POINTS_THE_HERO_RECOVERS_PER_DAY_INDEPEN', 'Hit points the hero recovers per day, independent of the regeneration attribute and of equipped items. 0 disables it.');
+tz_def('ADM_HP_DAY', 'HP / day');
+tz_def('ADM_HERO_EXCHANGE_RATES', 'Hero exchange rates');
+tz_def('ADM_RATES_OF_THE_EXCHANGE_OFFICE_IN_THE_AUCTION', 'Rates of the exchange office in the auction house. The difference between the two directions is the house margin, so trading back and forth loses value instead of creating it.');
+tz_def('ADM_EXCHANGE_OFFICE_IN_THE_AUCTION_HOUSE_KEEP_TH', 'Exchange office in the auction house. Keep the second value higher than the first, otherwise players could trade back and forth to create gold out of nothing.');
+tz_def('ADM_1_GOLD', '1 gold &rarr;');
+tz_def('ADM_SILVER_1_GOLD', 'silver &rarr; 1 gold');
+tz_def('ADM_HERO_RESOURCE_PRODUCTION', 'Hero resource production');
+tz_def('ADM_OF_ONE_TYPE', 'of one type');
+tz_def('ADM_DISPLAY_OASIS_IN_PROFILE', 'Display oasis in profile');
+tz_def('ADM_ENABLE_DISABLE_THE_DISPLAY_OF_OASES_OF_EACH', 'Enable (Disable) the display of oases of each village in the player profile');
+tz_def('ADM_ALLIANCE_INVITATION_MESSAGE', 'Alliance invitation message');
+tz_def('ADM_ENABLE_DISABLE_SENDING_AN_IN_GAME_MESSAGE_TO', 'Enable (Disable) sending an in-game message to the player, if he was invited to the alliance');
+tz_def('ADM_NEW_ALLIANCE_EMBASSY_MECHANICS', 'New Alliance & Embassy Mechanics');
+tz_def('ADM_NEW_FORUM_POST_MESSAGE', 'New forum post message');
+tz_def('ADM_ENABLE_DISABLE_FORUM_SUBSCRIPTION_MESSAGES', 'Enable (Disable) forum subscription messages');
+tz_def('ADM_TRIBES_IMAGES_IN_PROFILE', 'Tribes images in profile');
+tz_def('ADM_ENABLE_DISABLE_DISPLAYING_IMAGES_OF_TRIBES', 'Enable (Disable) displaying images of tribes');
+tz_def('ADM_ENABLE_DISABLE_DISPLAYING_IMAGES_OF_TRIBES_W', 'Enable (Disable) displaying images of tribes with a description in the players profile');
+tz_def('ADM_NEW_TRIBE_HUNS', 'New Tribe: Huns');
+tz_def('ADM_ENABLE_DISABLE_THE_HUNS_TRIBE', 'Enable (Disable) the Huns tribe');
+tz_def('ADM_ENABLE_DISABLE_TRIBE_HUNS', 'Enable (Disable) tribe Huns');
+tz_def('ADM_NEW_TRIBE_EGYPTIANS', 'New Tribe: Egyptians');
+tz_def('ADM_ENABLE_DISABLE_THE_EGYPTIANS_TRIBE', 'Enable (Disable) the Egyptians tribe');
+tz_def('ADM_ENABLE_DISABLE_TRIBE_EGYPTIANS', 'Enable (Disable) tribe Egyptians');
+tz_def('ADM_NEW_TRIBE_SPARTANS', 'New Tribe: Spartans');
+tz_def('ADM_ENABLE_DISABLE_THE_SPARTANS_TRIBE', 'Enable (Disable) the Spartans tribe');
+tz_def('ADM_ENABLE_DISABLE_TRIBE_SPARTANS', 'Enable (Disable) tribe Spartans');
+tz_def('ADM_NEW_TRIBE_VIKINGS', 'New Tribe: Vikings');
+tz_def('ADM_ENABLE_DISABLE_THE_VIKINGS_TRIBE', 'Enable (Disable) the Vikings tribe');
+tz_def('ADM_ENABLE_DISABLE_TRIBE_VIKINGS', 'Enable (Disable) tribe Vikings');
+tz_def('ADM_MHS_IMAGES_IN_PROFILE', 'MHs images in profile');
+tz_def('ADM_ENABLE_DISABLE_DISPLAYING_IMAGES_OF_MULTIHUN', 'Enable (Disable) displaying images of Multihunters');
+tz_def('ADM_ENABLE_DISABLE_DISPLAYING_IMAGES_OF_MULTIHUN_2', 'Enable (Disable) displaying images of Multihunters with a description in the MHs profile');
+tz_def('ADM_DISPLAY_ARTIFACT_IN_PROFILE', 'Display artifact in profile');
+tz_def('ADM_ENABLE_DISABLE_THE_DISPLAY_OF_THE_ARTIFACT', 'Enable (Disable) the display of the artifact');
+tz_def('ADM_ENABLE_DISABLE_THE_DISPLAY_OF_THE_ARTIFACT_I', 'Enable (Disable) the display of the artifact in the player profile, opposite the corresponding village in which it is located');
+tz_def('ADM_DISPLAY_WOW_IN_PROFILE', 'Display WoW in profile');
+tz_def('ADM_ENABLE_DISABLE_THE_DISPLAY_OF_THE_WONDER', 'Enable (Disable) the display of the wonder');
+tz_def('ADM_ENABLE_DISABLE_THE_DISPLAY_OF_THE_WONDER_IN', 'Enable (Disable) the display of the wonder in the player profile, opposite the corresponding village in which it is located');
+tz_def('ADM_VACATION_MODE', 'Vacation Mode');
+tz_def('ADM_ENABLE_DISABLE_VACATION_MODE', 'Enable (Disable) vacation mode');
+tz_def('ADM_ENABLE_DISABLE_VACATION_MODE_WILL_BE_DISPLAY', 'Enable (Disable) vacation mode, will be displayed or hidden in the player profile menu');
+tz_def('ADM_CATAPULT_TARGETS', 'Catapult targets');
+tz_def('ADM_ENABLE_DISABLE_THE_DISPLAY_OF_CATAPULT_TARGE', 'Enable (Disable) the display of catapult targets');
+tz_def('ADM_ENABLE_DISABLE_THE_DISPLAY_OF_THE_TARGETS_OF', 'Enable (Disable) the display of the targets of the catapults in the rally point that were sent by you');
+tz_def('ADM_MANUAL_ON_NATURE_AND_NATARS', 'Manual on Nature and Natars');
+tz_def('ADM_ENABLE_DISABLE_MANUAL_INFO', 'Enable (Disable) manual info');
+tz_def('ADM_ENABLE_DISABLE_DISPLAYING_INFORMATION_IN_THE', 'Enable (Disable) displaying information in the Manual about the troops of Nature and Natars');
+tz_def('ADM_DIRECT_LINKS_PLACEMENT', 'Direct links placement');
+tz_def('ADM_LEFT_MENU_VS_RIGHT_MENU', 'Left menu vs right menu');
+tz_def('ADM_IF_ENABLED_THEN_THE_DIRECT_LINKS_WILL_BE_PLA', 'If Enabled, then the Direct links will be placed in the left menu, if Disabled then Direct links will be placed in the right menu as in the original Travian');
+tz_def('ADM_MEDAL_VETERAN_PLAYER', 'Medal Veteran Player');
+tz_def('ADM_3_YEARS', '3 years');
+tz_def('ADM_ENABLE_DISABLE_MEDAL_ACHIEVED_FOR_PLAYING_3', 'Enable (Disable) medal achieved for playing 3 years of Travian');
+tz_def('ADM_MEDAL_VETERAN_PLAYER_5A', 'Medal Veteran Player 5a');
+tz_def('ADM_5_YEARS', '5 years');
+tz_def('ADM_ENABLE_DISABLE_MEDAL_ACHIEVED_FOR_PLAYING_5', 'Enable (Disable) medal achieved for playing 5 years of Travian');
+tz_def('ADM_MEDAL_VETERAN_PLAYER_10A', 'Medal Veteran Player 10a');
+tz_def('ADM_10_YEARS', '10 years');
+tz_def('ADM_ENABLE_DISABLE_MEDAL_ACHIEVED_FOR_PLAYING_10', 'Enable (Disable) medal achieved for playing 10 years of Travian');
+tz_def('ADM_SPECIAL_MEDALS', 'Special Medals');
+tz_def('ADM_ENABLE_DISABLE_SPECIAL_MEDALS_ARTIFACT_HERO', 'Enable (Disable) special medals (artifact, hero, ww, wall, great store, etc.)');
+tz_def('ADM_SERVER_MILESTONES', 'Server Milestones');
+tz_def('ADM_NOT_PRESENT_IN_CONFIG_PHP_YET_SAVING_THIS_FO', 'Not present in config.php yet &mdash; saving this form once will add it (defaults to False until then).');
+tz_def('ADM_SERVER_MEDAL_RESET_TIMER', 'Server Medal Reset Timer');
+tz_def('ADM_ENABLE_DISABLE_THE_SERVER_MEDAL_RESET_TIMER', 'Enable (Disable) the "Server Medal Reset Timer" widget in Player Top 10 and Alliance Top 10');
+tz_def('ADM_T4_HERO_ITEMS_ADVENTURES_AUCTION', 'T4 Hero (items, adventures, auction)');
+tz_def('ADM_ENABLE_DISABLE_THE_T4_HERO_ITEMS_ADVENTURES', 'Enable (Disable) the "T4 Hero (items, adventures, auction)" System');
+tz_def('ADM_REGISTRATION_BONUS_GOLD', 'Registration Bonus Gold');
+tz_def('ADM_GIVE_EVERY_NEWLY_REGISTERED_PLAYER_A_ONE_TIM', 'Give every newly registered player a one-time gold bonus at account creation');
+tz_def('ADM_REGISTRATION_BONUS_GOLD_AMOUNT', 'Registration Bonus Gold &ndash; amount');
+tz_def('ADM_HOW_MUCH_GOLD_EACH_NEW_PLAYER_RECEIVES_WHEN', 'How much gold each new player receives when the bonus is enabled');
+tz_def('ADM_ENABLE_DISABLE_A_ONE_TIME_GOLD_BONUS_GRANTED', 'Enable (Disable) a one-time gold bonus granted to every newly registered player at account creation (system accounts id&le;3 are skipped). The amount is set in the field below.');
+tz_def('ADM_HOW_MUCH_GOLD_EACH_NEW_PLAYER_RECEIVES_WHEN_2', 'How much gold each new player receives when the toggle above is True. Default: 200.');
+tz_def('ADM_FOR_THIS_SETTING_YOU_CAN_FIND_MORE_INFORMATI', 'For this setting, you can find more information on the link:');
+tz_def('ADM_EDIT_CRON_AUTOMATION', 'Edit Cron &amp; Automation');
+tz_def('ADM_EDIT_NEW_MECHANICS_AND_FUNCTIONS', 'Edit New Mechanics and Functions');
+tz_def('ADM_ENGLISH', 'English');
+tz_def('ADM_FRENCH', 'French');
+tz_def('ADM_ITALIAN', 'Italian');
+tz_def('ADM_ROMANIAN', 'Romanian');
+tz_def('ADM_SPANISH', 'Spanish');
+tz_def('ADM_CHINESE', 'Chinese');
+tz_def('ADM_SLOW', 'Slow');
+tz_def('ADM_FAST', 'Fast');
+tz_def('ADM_2_HOURS', '2 hours');
+tz_def('ADM_3_HOURS', '3 hours');
+tz_def('ADM_5_HOURS', '5 hours');
+tz_def('ADM_8_HOURS', '8 hours');
+tz_def('ADM_10_HOURS', '10 hours');
+tz_def('ADM_12_HOURS', '12 hours');
+tz_def('ADM_16_HOURS', '16 hours');
+tz_def('ADM_20_HOURS', '20 hours');
+tz_def('ADM_24_HOURS_1_DAY', '24 hours (1 day)');
+tz_def('ADM_48_HOURS_2_DAYS', '48 hours (2 days)');
+tz_def('ADM_72_HOURS_3_DAYS', '72 hours (3 days)');
+tz_def('ADM_120_HOURS_5_DAYS', '120 hours (5 days)');
+tz_def('ADM_TRUE', 'True');
+tz_def('ADM_FALSE', 'False');
+tz_def('ADM_YES', 'Yes');
+tz_def('ADM_NO', 'No');
+tz_def('ADM_TRAVIAN_OFFICIAL', 'Travian Official');
+tz_def('ADM_TRAVIANZ_EXTENDED', 'TravianZ Extended');
+tz_def('ADM_10_DEFAULT', '10 - Default');
+tz_def('ADM_NONE', 'none');
+tz_def('ADM_1_DAY', '1 day');
+tz_def('ADM_2_DAYS', '2 days');
+tz_def('ADM_3_DAYS', '3 days');
+tz_def('ADM_4_DAYS', '4 days');
+tz_def('ADM_5_DAYS', '5 days');
+tz_def('ADM_6_DAYS', '6 days');
+tz_def('ADM_7_DAYS', '7 days');
+tz_def('ADM_NONE_2', 'None');
+tz_def('ADM_CHRISTMAS', 'Christmas');
+tz_def('ADM_NEW_YEAR', 'New Year');
+tz_def('ADM_EASTER', 'Easter');
+tz_def('ADM_ENABLE', 'Enable');
+tz_def('ADM_DISABLE', 'Disable');
+tz_def('ADM_SAVE', 'SAVE');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// PANOU DE ADMINISTRARE - sabloane (lot 3: player, editHero, editHeroT4,
+// playerheroinfo, village, troops, editVillage, editUser, deletion, editSitter)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ADM_START', 'Start');
+tz_def('ADM_END', 'End');
+tz_def('ADM_DURATION', 'Duration');
+tz_def('ADM_REASON', 'Reason');
+tz_def('ADM_PLAYER', 'Player:');
+tz_def('ADM_BASIC_INFO', '📝 Basic Info');
+tz_def('ADM_HERO_NAME', 'Hero Name');
+tz_def('ADM_HERO_UNIT', 'Hero Unit');
+tz_def('ADM_HEALTH', '❤ Health');
+tz_def('ADM_EXPERIENCE', '✨ Experience');
+tz_def('ADM_CURRENT_STATS', '📈 Current Stats');
+tz_def('ADM_LEVEL', 'Level:');
+tz_def('ADM_OF', 'of');
+tz_def('ADM_FREE', '(free:');
+tz_def('ADM_OFFENCE', 'Offence:');
+tz_def('ADM_DEFENCE', 'Defence:');
+tz_def('ADM_OFF_BONUS', 'Off-Bonus:');
+tz_def('ADM_DEF_BONUS', '| Def-Bonus:');
+tz_def('ADM_REGEN', 'Regen:');
+tz_def('ADM_RESOURCES', 'Resources:');
+tz_def('ADM_ADD_POINTS', '⚔ Add Points');
+tz_def('ADM_ATTRIBUTE', 'Attribute');
+tz_def('ADM_CURRENT', 'Current');
+tz_def('ADM_ADD', 'Add');
+tz_def('ADM_NEW', 'New');
+tz_def('ADM_PRODUCED_RESOURCE', 'Produced resource');
+tz_def('ADM_LEVEL_NOU', 'Level nou:');
+tz_def('ADM_BACK', '← Back');
+tz_def('ADM_SAVE_HERO', '💾 Save Hero');
+tz_def('ADM_CLASSIC_HERO_EDITOR', '&laquo; classic hero editor');
+tz_def('ADM_ACTION_COMPLETED', 'Action completed.');
+tz_def('ADM_ACTION_FAILED_CHECK_THE_VALUES_AND_TRY_AGAIN', 'Action failed (check the values and try again).');
+tz_def('ADM_SILVER', 'Silver');
+tz_def('ADM_SET_BALANCE', 'Set balance');
+tz_def('ADM_GRANT_ITEM', 'Grant item');
+tz_def('ADM_QTY', 'Qty:');
+tz_def('ADM_GRANT', 'Grant');
+tz_def('ADM_ROW', 'Row');
+tz_def('ADM_ITEM', 'Item');
+tz_def('ADM_SLOT', 'Slot');
+tz_def('ADM_QTY_2', 'Qty');
+tz_def('ADM_EQUIPPED', 'Equipped');
+tz_def('ADM_DELETE', 'Delete');
+tz_def('ADM_AUCTION', 'Auction');
+tz_def('ADM_ROLE', 'Role');
+tz_def('ADM_PRICE', 'Price');
+tz_def('ADM_ENDS', 'Ends');
+tz_def('ADM_CANCEL', 'Cancel');
+tz_def('ADM_ADVENTURES', 'Adventures');
+tz_def('ADM_RUNNING', 'Running:');
+tz_def('ADM_OFFER', 'Offer');
+tz_def('ADM_DIFFICULTY', 'Difficulty');
+tz_def('ADM_EXPIRES', 'Expires');
+tz_def('ADM_REMOVE', 'Remove');
+tz_def('ADM_PLAYER_HEROES', 'Player Heroes');
+tz_def('ADM_NONE_3', 'None &nbsp;&nbsp;');
+tz_def('ADM_ADD_HERO', 'Add Hero');
+tz_def('ADM_HERO_LEVEL', 'Hero Level');
+tz_def('ADM_STATUS', 'Status');
+tz_def('ADM_ALIVE', 'Alive');
+tz_def('ADM_DEAD', 'Dead');
+tz_def('ADM_DETAILS', 'Details');
+tz_def('ADM_POINT', 'Point');
+tz_def('ADM_LEVEL_2', 'Level');
+tz_def('ADM_OFFENCE_2', 'Offence');
+tz_def('ADM_DEFENCE_2', 'Defence');
+tz_def('ADM_OFF_BONUS_2', 'Off-Bonus');
+tz_def('ADM_DEF_BONUS_2', 'Def-Bonus');
+tz_def('ADM_REGENERATION', 'Regeneration');
+tz_def('ADM_RESOURCES_2', 'Resources');
+tz_def('ADM_HEALTH_2', 'Health');
+tz_def('ADM_EDIT', 'Edit');
+tz_def('ADM_T4_ITEMS_SILVER_AUCTIONS', 'T4 items / silver / auctions');
+tz_def('ADM_KILL', 'Kill');
+tz_def('ADM_REVIVE', 'Revive');
+tz_def('ADM_VILLAGE_INFORMATION', 'Village Information');
+tz_def('ADM_OWNER', 'Owner');
+tz_def('ADM_NAME', 'Name');
+tz_def('ADM_POPULATION', 'Population');
+tz_def('ADM_COORDS', 'Coords');
+tz_def('ADM_FIELD', 'Field');
+tz_def('ADM_RES', 'Res');
+tz_def('ADM_AMT', 'Amt');
+tz_def('ADM_CAP', 'Cap');
+tz_def('ADM_PROD', 'Prod');
+tz_def('ADM_WOOD', 'Wood');
+tz_def('ADM_CLAY', 'Clay');
+tz_def('ADM_IRON', 'Iron');
+tz_def('ADM_CROP', 'Crop');
+tz_def('ADM_EXPANSION', 'Expansion');
+tz_def('ADM_VILLAGE', 'Village');
+tz_def('ADM_POP', 'Pop');
+tz_def('ADM_CP', 'CP');
+tz_def('ADM_OASIS', 'Oasis');
+tz_def('ADM_LOY', 'Loy');
+tz_def('ADM_BONUS', 'Bonus');
+tz_def('ADM_TROOPS', 'Troops');
+tz_def('ADM_UPGRADES', 'Upgrades');
+tz_def('ADM_ARTIFACT', 'Artifact');
+tz_def('ADM_RESOURCE_FIELDS', 'Resource Fields');
+tz_def('ADM_BUILDINGS', 'Buildings');
+tz_def('ADM_GID', 'GID');
+tz_def('ADM_LVL', 'Lvl');
+tz_def('ADM_VILLAGE_BUILD_LOG', 'Village Build Log →');
+tz_def('ADM_CHANGE', 'Change');
+tz_def('ADM_RENAME', 'Rename');
+tz_def('ADM_SHOW_INSTRUCTIONS', 'Show Instructions');
+tz_def('ADM_RESOURCE_FIELDS_1_18', 'Resource Fields (1-18)');
+tz_def('ADM_VILLAGE_CENTER_19_38', 'Village Center (19-38)');
+tz_def('ADM_MODIFY_BUILDINGS', 'Modify Buildings');
+tz_def('ADM_SAVE_CHANGES', 'Save Changes');
+tz_def('ADM_CURRENT_LAYOUT_PREVIEW', 'Current Layout Preview');
+tz_def('ADM_VILLAGE_CENTER', 'Village Center');
+tz_def('ADM_EDIT_PLAYER', '✏️ Edit Player:');
+tz_def('ADM_ACCOUNT_DETAILS', '👤 Account Details');
+tz_def('ADM_USERNAME_2', '👤 Username');
+tz_def('ADM_SAVE_2', '💾 Save');
+tz_def('ADM_TRIBE_2', '⚔️ Tribe');
+tz_def('ADM_1_ROMAN', '1. Roman');
+tz_def('ADM_2_TEUTON', '2. Teuton');
+tz_def('ADM_3_GAUL', '3. Gaul');
+tz_def('ADM_4_NATURE', '4. Nature');
+tz_def('ADM_5_NATARS', '5. Natars');
+tz_def('ADM_6_HUN', '6. Hun');
+tz_def('ADM_7_EGYPTIAN', '7. Egyptian');
+tz_def('ADM_8_SPARTAN', '8. Spartan');
+tz_def('ADM_9_VIKING', '9. Viking');
+tz_def('ADM_LOCATION', '📍 Location');
+tz_def('ADM_E_MAIL', '✉️ E-mail');
+tz_def('ADM_QUEST', '🎯 Quest');
+tz_def('ADM_PROFILE_DESCRIPTION_LEFT', '📝 Profile Description (left)');
+tz_def('ADM_PROFILE_DESCRIPTION_RIGHT', '📄 Profile Description (right)');
+tz_def('ADM_SUPORT_BBCODE_FOLOSE_TE_ENTER_PENTRU_LINII_N', 'Suport BBCode. Folosește Enter pentru linii noi.');
+tz_def('ADM_MEDALS', '🏅 Medals');
+tz_def('ADM_CATEGORY', 'Category');
+tz_def('ADM_RANK', 'Rank');
+tz_def('ADM_WEEK', 'Week');
+tz_def('ADM_BB_CODE', 'BB-Code');
+tz_def('ADM_BEGINNERS_PROTECTION', 'Beginners Protection');
+tz_def('ADM_SAVE_CHANGES_2', '💾 Save Changes');
+tz_def('ADM_GO_BACK_TO_PLAYER', '« Go back to player');
+tz_def('ADM_CHANGE_USERNAME', 'Change Username');
+tz_def('ADM_DELETE_PLAYER_PERMANENTLY', 'DELETE PLAYER PERMANENTLY');
+tz_def('ADM_THIS_ACTION_CANNOT_BE_UNDONE', 'This action cannot be undone!');
+tz_def('ADM_PLAYER_TO_DELETE', '🗑️ Player to delete');
+tz_def('ADM_PLUS_ENDS', 'Plus ends');
+tz_def('ADM_WARNING', 'WARNING:');
+tz_def('ADM_PERMANENTLY', 'permanently');
+tz_def('ADM_DELETED_THERE_IS_NO_RECOVERY', 'deleted. There is no recovery!');
+tz_def('ADM_CONFIRM_WITH_YOUR_ADMIN_PASSWORD', 'Confirm with your admin password:');
+tz_def('ADM_CANCEL_2', '← Cancel');
+tz_def('ADM_DELETE_PLAYER', '🗑️ DELETE PLAYER');
+tz_def('ADM_EDIT_SITTERS', 'Edit Sitters:');
+tz_def('ADM_SITTER_SETTINGS', '⚙️ Sitter Settings');
+tz_def('ADM_USE_THE_PLAYER_S_UID_ENTER', '💡 Use the player\'s UID. Enter');
+tz_def('ADM_TO_DELETE_THE_SITTER_YOU_CAN_FIND_THE_UID_IN', 'to delete the sitter. You can find the UID in Search.');
+tz_def('ADM_SITTER_1', '👤 Sitter 1');
+tz_def('ADM_SITTER_2', '👤 Sitter 2');
+tz_def('ADM_SAVE_SITTERS', '💾 Save Sitters');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// PANOU DE ADMINISTRARE - sabloane (lot 4: gold, usergold, givePlus, givePlusRes,
+// punish, maintenance, resetServer, cleanban, massmessage, sysmessage)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ADM_GOLD_MANAGEMENT', 'Gold Management');
+tz_def('ADM_GIVE_EVERYONE_FREE_GOLD', 'Give Everyone Free Gold');
+tz_def('ADM_THIS_GOLD_WILL_BE_ADDED_TO_ALL_ACTIVE_PLAYER', 'This gold will be added to ALL active players on the server.');
+tz_def('ADM_GIVE_GOLD', 'Give Gold');
+tz_def('ADM_GOLD_HAS_BEEN_SUCCESSFULLY_ADDED_TO_ALL_PLAY', '✓ Gold has been successfully added to all players!');
+tz_def('ADM_USER_GOLD', 'User Gold');
+tz_def('ADM_GIVE_GOLD_TO_SPECIFIC_PLAYER', 'Give Gold to Specific Player');
+tz_def('ADM_ADD_GOLD_ONLY_FOR_SINGLE_ACCOUNT_AFTER_ID', 'Add gold only for single account (after ID).');
+tz_def('ADM_AMOUNT_GOLD', 'Amount Gold');
+tz_def('ADM_GOLD_SUCCESSFULLY_ADDED_FOR_USER', '✓ Gold successfully added for user!');
+tz_def('ADM_PLUS_MANAGEMENT', 'Plus Management');
+tz_def('ADM_GIVE_EVERYONE_FREE_PLUS', 'Give Everyone Free Plus');
+tz_def('ADM_ACTIVATE_TRAVIAN_PLUS_FOR_ALL_PLAYERS_ON_THE', 'Activate Travian Plus for ALL players on the server.');
+tz_def('ADM_DAYS', 'Days');
+tz_def('ADM_GIVE_PLUS', 'Give Plus');
+tz_def('ADM_PLUS_HAS_BEEN_SUCCESSFULLY_ACTIVATED_FOR_ALL', '✓ Plus has been successfully activated for all players!');
+tz_def('ADM_RESOURCE_BONUS', 'Resource Bonus');
+tz_def('ADM_GIVE_EVERYONE_RESOURCE_BONUS', 'Give Everyone Resource Bonus');
+tz_def('ADM_ACTIVATE_A_25_BONUS_FOR_ALL_RESOURCES_FOR_AL', 'Activate a 25% bonus for all resources for ALL players.');
+tz_def('ADM_DAYS_2', 'days');
+tz_def('ADM_GIVE_RESOURCE_BONUS', 'Give Resource Bonus');
+tz_def('ADM_RESOURCE_BONUSES_HAVE_BEEN_ACTIVATED_FOR_ALL', '✓ Resource bonuses have been activated for all players!');
+tz_def('ADM_PUNISH_PLAYER', 'Punish Player');
+tz_def('ADM_OK', 'OK');
+tz_def('ADM_DELETE_TROOPS', 'Delete Troops');
+tz_def('ADM_EMPTY_WAREHOUSES', 'Empty Warehouses');
+tz_def('ADM_STARTED_BY', 'Started by:');
+tz_def('ADM_UID', '(UID:');
+tz_def('ADM_ENABLE_MAINTENANCE', 'Enable maintenance');
+tz_def('ADM_DISABLE_MAINTENANCE', 'Disable maintenance');
+tz_def('ADM_STOP', 'Stop');
+tz_def('ADM_SERVER_RESETTING', '⚠️ Server Resetting');
+tz_def('ADM_WARNING_IRREVERSIBLE_ACTION', 'WARNING! Irreversible action');
+tz_def('ADM_THIS_OPERATION_WILL_DELETE_ALL_DATA_PLAYERS', 'This operation will delete ALL data: players, watches, allies, reports. The server will be reset for a new game.');
+tz_def('ADM_THIS_SERVER_WILL_BE_RESET_TO_CREATE_NEW_GAME', 'This server will be reset to create new game server.');
+tz_def('ADM_CLICK_BUTTON', 'Click button');
+tz_def('ADM_RESET', 'Reset');
+tz_def('ADM_TO_PROCEED', 'to proceed.');
+tz_def('ADM_PLEASE_WAIT_WHILE_THE_SERVER_IS_BEING_RESET', 'Please wait... while the server is being reset');
+tz_def('ADM_BACK_2', '« Back');
+tz_def('ADM_RESET_SERVER', 'Reset Server');
+tz_def('ADM_CLEAR_BANLIST_DATA', 'Clear – Banlist - Data');
+tz_def('ADM_TRUNCATE', '(TRUNCATE)');
+tz_def('ADM_CLEAN', 'Clean');
+tz_def('ADM_SEND_MESSAGE_TO_ALL_PLAYERS', 'Send Message to All Players');
+tz_def('ADM_CONFIRM', 'Confirm:');
+tz_def('ADM_ARE_YOU_SURE_YOU_WANT_TO_SEND', 'Are you sure you want to send?');
+tz_def('ADM_SUBJECT', 'Subject:');
+tz_def('ADM_YES_SEND', '✓ Yes, Send');
+tz_def('ADM_SENDING_MESSAGES', 'Sending messages...');
+tz_def('ADM_SUBJECT_2', 'Subject');
+tz_def('ADM_MESSAGE_COLOR', 'Message Color');
+tz_def('ADM_MESSAGE_CONTENT', 'Message Content');
+tz_def('ADM_CONTINUA', 'Continua');
+tz_def('ADM_MASS_MESSAGE_SUCCESSFULLY_SENT_TO_ALL_PLAYER', '✓ Mass message successfully sent to all players!');
+tz_def('ADM_EX_MAINTENANCE', 'ex: Maintenance');
+tz_def('ADM_BLACK_SAU_E67E22', 'black sau #e67e22');
+tz_def('ADM_WRITE_THE_MESSAGE_YOU_CAN_USE_URL_IMG', 'Write the message... you can use [url][img]');
+tz_def('ADM_CONFIRMARE_SYSTEM_MESSAGE', 'Confirmare system message');
+tz_def('ADM_COLOR', 'Color:');
+tz_def('ADM_SEND_SYSTEM_MESSAGE', '✓ Send System Message');
+tz_def('ADM_SENDING_SYSTEM_MESSAGE', 'Sending system message...');
+tz_def('ADM_COLOR_2', 'Color');
+tz_def('ADM_CONTINUE', 'Continue');
+tz_def('ADM_SYSTEM_MESSAGE_SENT_SUCCESSFULLY', '✓ System message sent successfully');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// PANOU DE ADMINISTRARE - sabloane (lot 5: alliance, editAli, delAli, allymedals,
+// delallymedal, playermedals, delmedal, admin_log, debug_log, techlog)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ADM_FOUNDER', '👑 Founder:');
+tz_def('ADM_MEMBERS', '👥 Members:');
+tz_def('ADM_POINTS', '🏆 Points:');
+tz_def('ADM_ALLIANCE_DETAILS', '📋 Alliance Details');
+tz_def('ADM_TAG', 'Tag');
+tz_def('ADM_POINTS_2', 'Points');
+tz_def('ADM_CAPACITY', 'Capacity');
+tz_def('ADM_ALLIANCE_POSITIONS', '🛡 Alliance Positions');
+tz_def('ADM_EDIT_ALLIANCE', '✏ Edit Alliance');
+tz_def('ADM_DELETE_2', '🗑 Delete');
+tz_def('ADM_ALLIANCE_DESCRIPTION', '📖 Alliance Description');
+tz_def('ADM_ALLIANCE_NOTICE', '📢 Alliance Notice');
+tz_def('ADM_PLAYER_2', 'Player');
+tz_def('ADM_ALLIANCE_NEWS', '📰 Alliance News');
+tz_def('ADM_EVENT', 'Event');
+tz_def('ADM_DIPLOMACY', '🤝 Diplomacy');
+tz_def('ADM_TYPE', 'Type');
+tz_def('ADM_EDIT_ALLIANCE_2', '✏️ Edit Alliance:');
+tz_def('ADM_BASIC_SETTINGS', '⚙️ Basic Settings');
+tz_def('ADM_ALLIANCE_TAG_MAX_8', 'Alliance Tag (max 8)');
+tz_def('ADM_ALLIANCE_NAME', 'Alliance Name');
+tz_def('ADM_LEADER_FOUNDER', '👑 Leader (Founder)');
+tz_def('ADM_SCHIMB_FONDATORUL_ALIAN_EI', 'Schimbă fondatorul alianței');
+tz_def('ADM_MAX_MEMBERS', '👥 Max Members');
+tz_def('ADM_ALLIANCE_NOTICE_APARE_SUS', '📢 Alliance Notice (apare sus)');
+tz_def('ADM_ALLIANCE_DESCRIPTION_PAGINA_PUBLIC', '📖 Alliance Description (pagina publică)');
+tz_def('ADM_SAVE_ALLIANCE', '💾 Save Alliance');
+tz_def('ADM_MESAJ_SCURT_PENTRU_MEMBRI', 'Mesaj scurt pentru membri...');
+tz_def('ADM_DESCRIERE_LUNG_BBCODE_PERMIS', 'Descriere lungă, BBCode permis...');
+tz_def('ADM_DELETE_ALLIANCE', '🗑 Delete Alliance');
+tz_def('ADM_ARE_YOU_SURE_YOU_WANT_TO_PERMANENTLY_DELETE', 'Are you sure you want to permanently delete?:');
+tz_def('ADM_MEMBERS_2', 'Members:');
+tz_def('ADM_POINTS_3', '| Points:');
+tz_def('ADM_ALL_MEMBERS_WILL_BE_REMOVED_FROM_THE_ALLIANC', '⚠ All members will be removed from the alliance, permissions, diplomacy, logs and the alliance forum will be deleted. The action is irreversible!');
+tz_def('ADM_YES_DELETE', 'YES, DELETE');
+tz_def('ADM_MEDAL', 'Medal');
+tz_def('ADM_THIS_ALLIANCE_HAS_NO_MEDALS_YET', 'This alliance has no medals yet');
+tz_def('ADM_AVERAGE_RANK', 'Average Rank');
+tz_def('ADM_DELETE_ALL', 'Delete All');
+tz_def('ADM_MEDAL_INFORMATION', 'Medal Information');
+tz_def('ADM_MEDALS_2', 'Medals');
+tz_def('ADM_MEDAL_WEEK_BY_WEEK', 'Medal Week by Week');
+tz_def('ADM_CATEGORY_2', 'CATEGORY');
+tz_def('ADM_RANK_2', 'RANK');
+tz_def('ADM_WEEK_2', 'WEEK');
+tz_def('ADM_POINTS_4', 'POINTS');
+tz_def('ADM_MEDAL_2', 'MEDAL');
+tz_def('ADM_THIS_PLAYER_HAS_NO_MEDALS_YET', 'This player has no medals yet');
+tz_def('ADM_UNIFIED_ADMIN_LOG_LAST_300_ACTIONS', '📋 Unified Admin Log – last 300 actions');
+tz_def('ADM_CATEGORIE', 'Categorie');
+tz_def('ADM_DETALII', 'Detalii');
+tz_def('ADM_DATA', 'Data');
+tz_def('ADM_DEBUG_ERROR_LOG', '🐞 Debug Error Log');
+tz_def('ADM_CAPTURE_IS', 'Capture is');
+tz_def('ADM_AUTO_OFF', 'Auto-off:');
+tz_def('ADM_LOG_SIZE', 'Log size:');
+tz_def('ADM_TRANSPARENT_TO_PLAYERS_ERRORS_ARE_ONLY_WRITT', 'Transparent to players: errors are only written to the log file, never shown in-game and gameplay is unaffected.');
+tz_def('ADM_CAPTURE_SETTINGS', 'Capture settings');
+tz_def('ADM_WARNINGS', 'Warnings');
+tz_def('ADM_NOTICES', 'Notices');
+tz_def('ADM_DEPRECATED', 'Deprecated');
+tz_def('ADM_FATAL_ERRORS', 'Fatal errors');
+tz_def('ADM_MAX_FILE_SIZE_MB', 'Max file size (MB):');
+tz_def('ADM_AUTO_OFF_AFTER_HOURS_0_NEVER', 'Auto-off after (hours, 0 = never):');
+tz_def('ADM_SAVE_SETTINGS', 'Save settings');
+tz_def('ADM_BEYOND_THE_SIZE_CAP_THE_FILE_IS_ROTATED_TO_A', 'Beyond the size cap the file is rotated to a single');
+tz_def('ADM_BACKUP_SO_THE_TOTAL_VOLUME_STAYS_BOUNDED', 'backup, so the total volume stays bounded.');
+tz_def('ADM_DOWNLOAD_FULL_LOG', '⬇ Download full log');
+tz_def('ADM_CLEAR_LOG', '🗑 Clear log');
+tz_def('ADM_REFRESH', '↻ Refresh');
+tz_def('ADM_BACK_TO_VILLAGE', '← Back to Village');
+tz_def('ADM_RESEARCH_LOG', '— Research Log');
+tz_def('ADM_LATEST_200_SEARCHES', 'Latest 200 searches');
+tz_def('ADM_NO_REGISTERED_SEARCHES', 'No registered searches.');
+tz_def('ADM_TECH', 'TECH');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// PANOU DE ADMINISTRARE - sabloane (lot 6: editAccess, editPassword, editProtection,
+// editPlus, editWeek, editOverall, editAdditional, results_player/alliances/villages)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ADM_CHANGE_ACCESS', 'Change Access');
+tz_def('ADM_NORMAL_USER', 'Normal User');
+tz_def('ADM_MULTIHUNTER', 'Multihunter');
+tz_def('ADM_GIVE_PLAYERS_FREE_GOLD', 'Give Players Free Gold');
+tz_def('ADM_CHANGE_PASSWORD', 'Change Password:');
+tz_def('ADM_THE_PASSWORD_IS_CHANGED_INSTANTLY_THE_PLAYER', 'The password is changed instantly. The player will be logged out. No automatic email is sent.');
+tz_def('ADM_NEW_PASSWORD', 'New Password');
+tz_def('ADM_GENERATE_SECURE_PASSWORD', '🎲 Generate secure password');
+tz_def('ADM_CHANGE_PASSWORD_2', '🔐 Change Password');
+tz_def('ADM_INTRODU_PAROLA_NOU', 'Introdu parola nouă');
+tz_def('ADM_SHOW_HIDE', 'Show/Hide');
+tz_def('ADM_PROTECTION', 'Protection:');
+tz_def('ADM_CURRENT_STATUS_2', 'Current Status');
+tz_def('ADM_1_DAY_2', '+1 day');
+tz_def('ADM_3_DAYS_2', '+3 days');
+tz_def('ADM_7_DAYS_2', '+7 days');
+tz_def('ADM_SET_TO_0_TO_REMOVE_PROTECTION_PROTECTION_IS', '💡 Set to 0 to remove protection. Protection is added from the time of saving.');
+tz_def('ADM_SAVE_PROTECTION', '💾 Save Protection');
+tz_def('ADM_PLUS_BONUSES', '⭐ Plus & Bonuses:');
+tz_def('ADM_THE_VALUES_ADD_UP_PUT_5_TO_ADD_5_DAYS_5_TO_R', 'ℹ️ The values ​​add up. Put 5 to add 5 days, -5 to remove 5 days.');
+tz_def('ADM_CURRENT_ACTIVE_BONUSES', '📊 Current Active Bonuses');
+tz_def('ADM_ADD_REMOVE_DAYS', '➕ Add / Remove Days');
+tz_def('ADM_APPLY_BONUSES', '💾 Apply Bonuses');
+tz_def('ADM_WEEKLY_STATS', 'Weekly Stats:');
+tz_def('ADM_ACESTEA_SUNT_PUNCTELE', '📊 Acestea sunt punctele');
+tz_def('ADM_DIN_S_PT_M_NA_CURENT', 'din săptămâna curentă');
+tz_def('ADM_PENTRU_TOP_10_SE_RESETEAZ_AUTOMAT', 'pentru top 10. Se resetează automat.');
+tz_def('ADM_ATTACK', 'Attack');
+tz_def('ADM_RAID', 'Raid');
+tz_def('ADM_SAVE_WEEK', '💾 Save Week');
+tz_def('ADM_OVERALL_POINTS', 'Overall Points:');
+tz_def('ADM_ACESTEA_SUNT_PUNCTELE_2', '🛡️ Acestea sunt punctele');
+tz_def('ADM_TOTALE', 'totale');
+tz_def('ADM_DIN_STATISTICI_NU_CELE_S_PT_M_NALE_SE_ADUN_D', 'din statistici (nu cele săptămânale). Se adună din toate atacurile.');
+tz_def('ADM_ATTACK_POINTS', 'Attack Points');
+tz_def('ADM_DEFENCE_POINTS', 'Defence Points');
+tz_def('ADM_SAVE_POINTS', '💾 Save Points');
+tz_def('ADM_EDIT_ADDITIONAL', '⚙️ Edit Additional:');
+tz_def('ADM_ACCOUNT_CONTROL', '🔐 Account Control');
+tz_def('ADM_ACCESS_LEVEL', 'Access Level');
+tz_def('ADM_0_BANNED', '0 - Banned');
+tz_def('ADM_2_NORMAL_USER', '2 - Normal User');
+tz_def('ADM_8_MULTIHUNTER', '8 - Multihunter');
+tz_def('ADM_9_ADMIN', '9 - Admin');
+tz_def('ADM_VACATION_MODE_2', '🏖 Vacation Mode');
+tz_def('ADM_0_DISABLED', '0 - Disabled');
+tz_def('ADM_1_ENABLED', '1 - Enabled');
+tz_def('ADM_PROTECTION_2', '🛡️ Protection');
+tz_def('ADM_ZILE', 'zile');
+tz_def('ADM_SITTERS', '👥 Sitters');
+tz_def('ADM_SITTER_1_UID', 'Sitter 1 (UID)');
+tz_def('ADM_SITTER_2_UID', 'Sitter 2 (UID)');
+tz_def('ADM_STATISTICS_POINTS', '📊 Statistics & Points');
+tz_def('ADM_CULTURE_POINTS', '🏛️ Culture Points');
+tz_def('ADM_ATTACK_POINTS_2', '⚔️ Attack Points');
+tz_def('ADM_DEFENCE_POINTS_2', '🛡️ Defence Points');
+tz_def('ADM_RESOURCES_RAIDED', '💎 Resources Raided');
+tz_def('ADM_TOTAL_ATTACK', '⚔️ Total Attack');
+tz_def('ADM_TOTAL_DEFENCE', '🛡️ Total Defence');
+tz_def('ADM_GOLD_2', 'gold');
+tz_def('ADM_UID_2', 'UID');
+tz_def('ADM_PLAYER_3', 'PLAYER');
+tz_def('ADM_VILLAGES_2', 'VILLAGES');
+tz_def('ADM_POP_2', 'POP');
+tz_def('ADM_AID', 'AID');
+tz_def('ADM_NAME_2', 'NAME');
+tz_def('ADM_TAG_2', 'TAG');
+tz_def('ADM_FOUNDER_2', 'FOUNDER');
+tz_def('ADM_VILLAGE_NAME', 'VILLAGE NAME');
+tz_def('ADM_OWNER_2', 'OWNER');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// PANOU DE ADMINISTRARE - sabloane (lot 7: natars, map, map_tile, artifact,
+// goldShop, questEditor, multiacc, pushprot, blockReg, heatmap)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ADM_WW_VILLAGES', '🏰 WW Villages');
+tz_def('ADM_NUMBER', 'Number');
+tz_def('ADM_PLAYER_ID', 'Player ID');
+tz_def('ADM_ADD_ARTIFACTS', '✨ Add Artifacts');
+tz_def('ADM_ICON', 'Icon');
+tz_def('ADM_DELETED_ARTIFACTS', '🗑️ Deleted Artifacts');
+tz_def('ADM_EFFECT', 'Effect');
+tz_def('ADM_OLD_OWNER', 'Old Owner');
+tz_def('ADM_OLD_VILLAGE', 'Old Village');
+tz_def('ADM_ARTIFACTS_OVERVIEW', '📊 Artifacts Overview');
+tz_def('ADM_RESTORE', 'Restore');
+tz_def('ADM_INTERACTIVE_WORLD_MAP_SEARCH_PLAYERS_VILLAGE', 'Interactive world map – search players, villages and artifacts');
+tz_def('ADM_PLAYERS', 'Players');
+tz_def('ADM_ARTIFACTS', 'Artifacts');
+tz_def('ADM_APPLY_FILTERS', 'Apply Filters');
+tz_def('ADM_TRIBES', 'Tribes');
+tz_def('ADM_MULTIHUNTERS', 'Multihunters');
+tz_def('ADM_CHECK_EDIT_MAP_TILE', 'Check & Edit Map Tile');
+tz_def('ADM_CHECK_TILE', 'Check Tile');
+tz_def('ADM_AREA_OF_EFFECT', 'Area of effect');
+tz_def('ADM_TIME_OF_CONQUER', 'Time of conquer');
+tz_def('ADM_TIME_OF_ACTIVATION', 'Time of activation');
+tz_def('ADM_RETURN_TO_NATARS', 'Return to Natars');
+tz_def('ADM_SHOP_PROMO_CODES', 'Shop &amp; Promo Codes');
+tz_def('ADM_DIRECTLY', 'directly.');
+tz_def('ADM_CREATE_A_CODE', 'Create a code');
+tz_def('ADM_CODE', 'Code');
+tz_def('ADM_MAX_USES_0', 'Max uses (0 = &infin;)');
+tz_def('ADM_EXPIRES_IN_DAYS_0_NEVER', 'Expires in (days, 0 = never)');
+tz_def('ADM_ONCE_PER_PLAYER', 'once per player');
+tz_def('ADM_NOTE_OPTIONAL', 'Note (optional)');
+tz_def('ADM_CREATE', 'Create');
+tz_def('ADM_CODES_ARE_CASE_INSENSITIVE_ALLOWED_CHARACTER', 'Codes are case-insensitive; allowed characters: A-Z 0-9 . _ &ndash;');
+tz_def('ADM_NO_PROMO_CODES_YET', 'No promo codes yet.');
+tz_def('ADM_USES', 'Uses');
+tz_def('ADM_SCOPE', 'Scope');
+tz_def('ADM_NOTE', 'Note');
+tz_def('ADM_RECENT_REDEMPTIONS', 'Recent redemptions');
+tz_def('ADM_NO_REDEMPTIONS_YET', 'No redemptions yet.');
+tz_def('ADM_WHEN', 'When');
+tz_def('ADM_REASON_CAMPAIGN', 'reason / campaign');
+tz_def('ADM_QUEST_2', 'Quest');
+tz_def('ADM_EDITOR', 'Editor');
+tz_def('ADM_QTYP_37', 'qtyp&nbsp;37');
+tz_def('ADM_GET', 'get');
+tz_def('ADM_EXTENDED', 'extended');
+tz_def('ADM_EVERYONE_ELSE', ', everyone else');
+tz_def('ADM_STANDARD', 'standard');
+tz_def('ADM_REWARD_VALUES_ARE_LIVE_VIA', 'Reward values are live via');
+tz_def('ADM_FIXED', 'fixed');
+tz_def('ADM_STANDARD_QUEST_CORE25', 'Standard (quest_core25)');
+tz_def('ADM_EXTENDED_QUEST_CORE', 'Extended (quest_core)');
+tz_def('ADM_ON', 'On');
+tz_def('ADM_PLUS_DAYS', 'Plus (days)');
+tz_def('ADM_REQ_LEVEL', 'Req.&nbsp;level');
+tz_def('ADM_QUEST_HOVER', 'Quest (hover)');
+tz_def('ADM_SAVE_ALL_CHANGES', 'Save all changes');
+tz_def('ADM_SAVES_EVERY_ROW_FOR_THE', 'Saves every row for the');
+tz_def('ADM_VARIANT', 'variant.');
+tz_def('ADM_RESET_THIS_VARIANT_TO_DEFAULTS', 'Reset this variant to defaults');
+tz_def('ADM_MULTI_ACCOUNT', 'Multi-Account');
+tz_def('ADM_DETECTION', 'Detection');
+tz_def('ADM_RISK_SCORE_NOT_PROOF', 'risk score, not proof');
+tz_def('ADM_WINDOW_DAYS', 'Window (days)');
+tz_def('ADM_MIN_SCORE', 'Min score');
+tz_def('ADM_FOCUS_ON_UID_OPTIONAL', 'Focus on UID (optional)');
+tz_def('ADM_ANALYSE', 'Analyse');
+tz_def('ADM_NO_ACCOUNT_PAIRS_AT_OR_ABOVE_THE_CURRENT_SCO', 'No account pairs at or above the current score threshold.');
+tz_def('ADM_RISK', 'Risk');
+tz_def('ADM_ACCOUNT_A', 'Account A');
+tz_def('ADM_ACCOUNT_B', 'Account B');
+tz_def('ADM_WHY', 'Why');
+tz_def('ADM_LOGIN_LOG', 'login log');
+tz_def('ADM_FOCUS', 'focus');
+tz_def('ADM_RESET_2', 'reset');
+tz_def('ADM_DASHBOARD', 'Dashboard');
+tz_def('ADM_PER_PLAYER', 'Per-player');
+tz_def('ADM_7_DAY_RESOURCE_BALANCE', '7-day resource balance');
+tz_def('ADM_HOURS_OF_PROD_ALLOWED', 'Hours of prod. allowed');
+tz_def('ADM_SHOW_2', 'Show');
+tz_def('ADM_ALL_WITH_ACTIVITY', 'All with activity');
+tz_def('ADM_OVER_LIMIT_ONLY', 'Over limit only');
+tz_def('ADM_WW_ARTEFACT_OVERRIDDEN', 'WW / artefact / overridden');
+tz_def('ADM_REFRESH_2', 'Refresh');
+tz_def('ADM_NO_INTER_PLAYER_TRANSFERS_RECORDED_IN_THIS_W', 'No inter-player transfers recorded in this window yet.');
+tz_def('ADM_VILLAGES_POP', 'Villages / Pop');
+tz_def('ADM_PROD_H', 'Prod/h');
+tz_def('ADM_RECEIVED_7D', 'Received (7d)');
+tz_def('ADM_LIMIT', 'Limit');
+tz_def('ADM_USAGE', 'Usage');
+tz_def('ADM_OVERRIDE', 'Override');
+tz_def('ADM_AUTO', 'Auto');
+tz_def('ADM_CUSTOM_CAP', 'Custom cap');
+tz_def('ADM_SAVE_3', 'Save');
+tz_def('ADM_REGISTRATION', 'Registration');
+tz_def('ADM_BLOCKLIST', 'Blocklist');
+tz_def('ADM_BLOCK_NEW_REGISTRATIONS_BY_A_SPECIFIC', 'Block new registrations by a specific');
+tz_def('ADM_USERNAME_3', 'username');
+tz_def('ADM_A_SPECIFIC', ', a specific');
+tz_def('ADM_OR_A_WHOLE', ', or a whole');
+tz_def('ADM_E_MAIL_DOMAIN', 'e-mail domain');
+tz_def('ADM_ADD_A_BLOCK', 'Add a block');
+tz_def('ADM_E_MAIL_ADDRESS', 'E-mail address');
+tz_def('ADM_E_MAIL_DOMAIN_2', 'E-mail domain');
+tz_def('ADM_VALUE', 'Value');
+tz_def('ADM_ADD_BLOCK', 'Add block');
+tz_def('ADM_DOMAIN_ENTER_JUST_THE_DOMAIN', 'Domain: enter just the domain (');
+tz_def('ADM_NO_REGISTRATION_BLOCKS_YET', 'No registration blocks yet.');
+tz_def('ADM_ADDED', 'Added');
+tz_def('ADM_REASON_2', 'reason');
+tz_def('ADM_REMOVE_2', 'remove');
+tz_def('ADM_WORLD_MAP', 'World Map');
+tz_def('ADM_HEATMAP', 'Heatmap');
+tz_def('ADM_GRID_RESOLUTION', 'Grid resolution');
+tz_def('ADM_INACTIVE_AFTER_DAYS', 'Inactive after (days)');
+tz_def('ADM_REBUILD', 'Rebuild');
+tz_def('ADM_VILLAGE_DENSITY', 'Village density');
+tz_def('ADM_TRIBE_DENSITY', 'Tribe density');
+tz_def('ADM_INACTIVITY', 'Inactivity');
+tz_def('ADM_ATTACKS', 'Attacks');
+tz_def('ADM_SUMMARY', 'Summary');
+tz_def('ADM_PLAYER_VILLAGES', 'Player villages');
+tz_def('ADM_INACTIVE_VILLAGES', 'Inactive villages');
+tz_def('ADM_ATTACKS_IN_FLIGHT', 'Attacks in flight');
+tz_def('ADM_LEGEND', 'Legend');
+tz_def('ADM_TRIBE_TOTALS', 'Tribe totals');
+tz_def('ADM_NO_PLAYER_VILLAGES_FOUND', 'No player villages found.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// PANOU DE ADMINISTRARE - sabloane (lot 8, final: restul de 26 de sabloane)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ADM_404_FILE_NOT_FOUND', '404 - File not found');
+tz_def('ADM_WE_LOOKED_404_TIMES_ALREADY_BUT_CAN_T_FIND_A', 'We looked 404 times already but can\'t find anything, Not even an X marking the spot.');
+tz_def('ADM_THIS_SYSTEM_IS_NOT_COMPLETE_YET_SO_THE_PAGE', 'This system is not complete yet. So the page probably does not exist.');
+tz_def('ADM_NOT_FOUND', 'Not Found');
+tz_def('ADM_NEW_MESSAGE', 'New Message');
+tz_def('ADM_TO', 'to');
+tz_def('ADM_RECIPIENT', 'Recipient');
+tz_def('ADM_SEND_MESSAGE', 'Send Message');
+tz_def('ADM_PLAYER_NOT_FOUND', 'Player not found.');
+tz_def('ADM_GO_BACK', 'Go Back');
+tz_def('ADM_MESSAGE_FROM_ADMIN', 'Message From Admin');
+tz_def('ADM_WRITE_YOUR_MESSAGE_HERE', 'Write your message here...');
+tz_def('ADM_TROOP', 'Troop');
+tz_def('ADM_ARMOURY', 'Armoury');
+tz_def('ADM_BLACKSMITH', 'Blacksmith');
+tz_def('ADM_BACK_3', 'Back');
+tz_def('ADM_NOW', 'Now:');
+tz_def('ADM_CREATE_USERS', '👤 Create Users');
+tz_def('ADM_SUBMITTING_THIS_FORM_WILL_CREATE_NEW_USERS_A', 'Submitting this form will create new Users and/or Villages on your server!');
+tz_def('ADM_MANY_ACCOUNTS_1_VILLAGE', 'Many accounts (1 village)');
+tz_def('ADM_1_ACCOUNT_MANY_VILLAGES', '1 account (many villages)');
+tz_def('ADM_BASE_NAME', 'Base Name');
+tz_def('ADM_4_20_CHARACTERS_EX_FARM_5_FARM1_FARM5_SINGLE', '4-20 characters. Ex: Farm | 5 → Farm1..Farm5. Single ex: FarmLord | 5 villages.');
+tz_def('ADM_WARNING_2', 'Warning:');
+tz_def('ADM_LARGE_VALUES_MAY_FREEZE_THE_SERVER', 'large values may freeze the server!');
+tz_def('ADM_HOW_MANY_ACCOUNTS', 'How many accounts');
+tz_def('ADM_HOW_MANY_VILLAGES', 'How many villages');
+tz_def('ADM_1_200_SINGLE_ONLY', '1 - 200 (single only)');
+tz_def('ADM_ENABLE_BEGINNER_PROTECTION', 'Enable beginner protection');
+tz_def('ADM_CREATE_2', '+ Create');
+tz_def('ADM_ADD_VILLAGE', 'Add Village');
+tz_def('ADM_COORDINATES_X_Y', 'Coordinates (X|Y)');
+tz_def('ADM_ADD_VILLAGE_2', 'ADD VILLAGE');
+tz_def('ADM_TO_ENSURE_THAT_YOU_WON_T_GET_BANNED_AGAIN_IN', 'To ensure that you won\'t get banned again in the future, you should read the rules carefully:');
+tz_def('ADM_GAME_RULES', '» Game rules');
+tz_def('ADM_TO_CONTINUE_PLAYING_CONTACT_THE_MULTIHUNTER', 'To continue playing contact the Multihunter and put things straight with him/her');
+tz_def('ADM_WRITE_MESSAGE', '» Write Message');
+tz_def('ADM_HEED_THE_FOLLOWING_ADVICE_WHEN_WRITING_YOUR', 'Heed the following advice when writing your message:');
+tz_def('ADM_THERE_IS_ALWAYS_A_REASON_FOR_A_BAN', '● There is always a reason for a ban.');
+tz_def('ADM_TRY_TO_THINK_ABOUT_POSSIBLE_REASONS_FOR_THIS', 'Try to think about possible reasons for this ban');
+tz_def('ADM_AND_PUT_THINGS_STRAIGHT_WITH_THE_MULTIHUNTER', 'and put things straight with the Multihunter.');
+tz_def('ADM_MULTIHUNTERS_CAN_REVIEW_ENORMOUS_AMOUNTS_OF', '● Multihunters can review enormous amounts of information about accounts.');
+tz_def('ADM_STICK_TO_THE_TRUTH', 'Stick to the truth');
+tz_def('ADM_AND_DO_NOT_MAKE_EXCUSES_TO_JUSTIFY_YOUR_VIOL', 'and do not make excuses to justify your violation of the rules.');
+tz_def('ADM_BE_COOPERATIVE_AND_INSIGHTFUL_THIS_MIGHT_RED', '● Be cooperative and insightful, this might reduce the punishment.');
+tz_def('ADM_CALM_AND_POLITE', 'calm and polite');
+tz_def('ADM_WHILE_TALKING_TO_THE_MULTIHUNTER_AND_TELLING', 'while talking to the Multihunter and telling him/her about your point of view.');
+tz_def('ADM_INCLUDES_RESOURCES_MAIN_BUILDING_RALLY_POINT', 'Includes resources, main building, rally point, warehouse, granary, wall, market, residence, troops (for hero level-up), and one cranny.');
+tz_def('ADM_IF_THE_MULTIHUNTER_DOES_NOT_ANSWER_IMMEDIATE', '● If the Multihunter does not answer immediately, then he/she is probably not online. The issue will not be resolved any faster by sending multiple messages, especially if he/she did not even read the first one yet.');
+tz_def('ADM_IF_YOU_HAVE_REALLY_BEEN_BANNED_UNJUSTLY_TRY', '● If you have really been banned unjustly, try to stay');
+tz_def('ADM_RESOURCE', 'Resource');
+tz_def('ADM_AMOUNT', 'Amount');
+tz_def('ADM_MAXIMUM_CAPACITY', 'Maximum Capacity');
+tz_def('ADM_BACK_TO_VILLAGE_2', '← Back to village');
+tz_def('ADM_ADMIN_CONTROL', 'Admin Control');
+tz_def('ADM_SERVER_ADMINISTRATION', 'Server Administration');
+tz_def('ADM_SECURE_ACCESS_TO_TRAVIANZ_PANEL', 'Secure access to TravianZ panel');
+tz_def('ADM_PASSWORD', 'Password');
+tz_def('ADM_ACCESS_PANEL', 'Access Panel');
+tz_def('ADM_ENTER_ADMIN_USERNAME', 'Enter admin username');
+tz_def('ADM_ROMANS', 'Romans');
+tz_def('ADM_TEUTONS', 'Teutons');
+tz_def('ADM_GAULS', 'Gauls');
+tz_def('ADM_RESET_GOLD_FOR_ALL_PLAYERS', 'Reset Gold for all players');
+tz_def('ADM_RESET_ALL_PLAYERS_GOLD', 'Reset All Players Gold');
+tz_def('ADM_THIS_ACTION_WILL_SET_THE_GOLD_TO', 'This action will set the gold to');
+tz_def('ADM_FOR_ALL_PLAYERS_FROM_THE_SERVER', 'for ALL players from the server.');
+tz_def('ADM_WARNING_THE_ACTION_IS_IRREVERSIBLE_MAKE_SURE', '⚠️ WARNING: The action is irreversible! Make sure you have backup first.');
+tz_def('ADM_RESET_GOLD_NOW', 'RESET GOLD NOW');
+tz_def('ADM_ALL_PLAYERS_GOLD_HAS_BEEN_RESET', '✓ All players gold has been reset!');
+tz_def('ADM_RESET_ALL_PLAYERS_PLUS', 'Reset All Players Plus');
+tz_def('ADM_THIS_ACTION_WILL_DISABLE_TRAVIAN_PLUS_FOR_AL', 'This action will disable Travian Plus for ALL players.');
+tz_def('ADM_PLUS_IT_WILL_BE_SET_TO_0_DAYS_FOR_EVERYONE', '⚠️ Plus it will be set to 0 days for everyone.');
+tz_def('ADM_RESET_PLUS_NOW', 'RESET PLUS NOW');
+tz_def('ADM_PLUS_ALL_THE_PLAYERS_HAVE_BEEN_RESET', '✓ Plus all the players have been reset!');
+tz_def('ADM_RESET_ALL_RESOURCE_BONUSES', 'Reset All Resource Bonuses');
+tz_def('ADM_THIS_ACTION_WILL_DISABLE_THE_25_BONUS_FOR_AL', 'This action will disable the 25% bonus for ALL resources at all players.');
+tz_def('ADM_ALL_RESOURCE_BONUSES_WILL_BE_SET_TO_0_DAYS', '⚠️ All resource bonuses will be set to 0 days.');
+tz_def('ADM_RESET_RESOURCE_BONUS', 'RESET RESOURCE BONUS');
+tz_def('ADM_RESOURCE_BONUSES_HAVE_BEEN_RESET_FOR_ALL_PLA', '✓ Resource bonuses have been reset for all players!');
+tz_def('ADM_IGM_REPORTS_LOOKUP', 'IGM / Reports Lookup');
+tz_def('ADM_IGM_BY_ID', 'IGM by ID');
+tz_def('ADM_GO', 'Go');
+tz_def('ADM_REPORT_BY_ID', 'Report by ID');
+tz_def('ADM_ENTER_MESSAGE_ID', 'Enter message ID...');
+tz_def('ADM_ENTER_REPORT_ID', 'Enter report ID...');
+tz_def('ADM_SITTER_1_2', 'Sitter 1');
+tz_def('ADM_SITTER_2_2', 'Sitter 2');
+tz_def('ADM_CULTURE_POINTS_2', 'Culture Points');
+tz_def('ADM_ATTACK_POINTS_THIS_WEEK', 'Attack Points (This Week)');
+tz_def('ADM_DEFENCE_POINTS_THIS_WEEK', 'Defence Points (This Week)');
+tz_def('ADM_RESOURCES_RAIDED_THIS_WEEK', 'Resources Raided (This Week)');
+tz_def('ADM_TOTAL_ATTACK_POINTS', 'Total Attack Points');
+tz_def('ADM_TOTAL_DEFENCE_POINTS', 'Total Defence Points');
+tz_def('ADM_EDIT_PLAYER_ADDITIONAL_INFO', 'Edit Player Additional Info');
+tz_def('ADM_THE_ACCOUNT_WILL_BE_DELETED_IN', 'The account will be deleted in');
+tz_def('ADM_CANCEL_3', '✖ Cancel');
+tz_def('ADM_CANCEL_DELETION', 'Cancel deletion');
+tz_def('ADM_DESCRIPTION', 'Description');
+tz_def('ADM_AGE', 'Age');
+tz_def('ADM_GENDER', 'Gender');
+tz_def('ADM_LOCATION_2', 'Location');
+tz_def('ADM_LAST_IP', 'Last IP');
+tz_def('ADM_LANGUAGE', 'Language');
+tz_def('ADM_BAN_USER_2', '&raquo; Ban User');
+tz_def('ADM_SEND_MESSAGE_2', '&raquo; Send Message');
+tz_def('ADM_EDIT_PLUS_RES_BONUS', '&raquo; Edit Plus & Res Bonus');
+tz_def('ADM_EDIT_SITTERS_2', '&raquo; Edit Sitters');
+tz_def('ADM_EDIT_PROTECTION', '&raquo; Edit Protection');
+tz_def('ADM_EDIT_PASSWORD', '&raquo; Edit Password');
+tz_def('ADM_EDIT_OVERALL_OFF_DEF', '&raquo; Edit Overall Off & Def');
+tz_def('ADM_EDIT_WEEKLY_OFF_DEF_RAID', '&raquo; Edit Weekly Off, Def, Raid');
+tz_def('ADM_USER_LOGIN_LOG', '&raquo; User Login Log');
+tz_def('ADM_USER_ILLEGAL_LOG', '&raquo; User Illegal Log');
+tz_def('ADM_RECOUNT_POPULATION', 'Recount population');
+tz_def('ADM_EMAIL_2', 'EMAIL');
+tz_def('ADM_IP', 'IP');
+tz_def('ADM_TRIBE_3', 'Tribe:');
+tz_def('ADM_VILLAGES_3', 'Villages:');
+tz_def('ADM_POP_3', 'Pop:');
+tz_def('ADM_COORDS_2', 'Coords:');
+tz_def('ADM_ILLEGALS_LOG', '🚨 Illegals Log:');
+tz_def('ADM_DETECTED_OFFENCES', 'Detected Offences');
+tz_def('ADM_BACK_TO_PLAYER', '← Back to player');
+tz_def('ADM_LOGIN_LOG_2', '🔐 Login Log:');
+tz_def('ADM_RECENT_LOGIN_ATTEMPTS', 'Recent Login Attempts');
+tz_def('ADM_LOG_ID', 'Log ID');
+tz_def('ADM_IP_ADDRESS', 'IP Address');
+tz_def('ADM_INFO', 'Info');
+tz_def('ADM_BUILD_LOG', '— Build Log');
+tz_def('ADM_LATEST_200_ACTION', 'Latest 200 action');
+tz_def('ADM_NO_ACTION_RECORDED_YET', 'No action recorded yet.');
+tz_def('ADM_POPULATION_2', 'POPULATION');
+tz_def('ADM_COORDINATES', 'COORDINATES');
+tz_def('ADM_TROOPS_2', 'TROOPS');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// PANOU DE ADMINISTRARE - texte lungi si pe mai multe randuri (curatare finala)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ADM_E_MAIL_ADDRESS_2', 'e-mail address');
+tz_def('ADM_E_G_AN_OBSCENE_USERNAME_OR_THE_ENTIRE', '(e.g. an obscene username, or the entire');
+tz_def('ADM_DOMAIN_MATCHING_IS_EXACT_AND_CASE_INSENSITIV', 'domain). Matching is exact and case-insensitive. Existing accounts are not affected &mdash; only new sign-ups.');
+tz_def('ADM_WITH_OR_WITHOUT_THE_LEADING_E_MAIL_THE_FULL', '), with or without the leading &ldquo;@&rdquo;. E-mail: the full address. Username: the exact name.');
+tz_def('ADM_SILVER_2', 'silver &nbsp;|&nbsp;');
+tz_def('ADM_OF_EACH', 'of each &nbsp;|&nbsp;');
+tz_def('ADM_HOURLY_RESOURCES_PRODUCED_BY_EACH_POINT_THE', 'Hourly resources produced by each point the hero invested in the Resources attribute, in the village where the hero is. Players choose freely between spreading it over all four resources or concentrating it on one.');
+tz_def('ADM_HOURLY_RESOURCES_PER_POINT_INVESTED_IN_THE_H', 'Hourly resources per point invested in the hero\'s Resources attribute. The first value applies when the player spreads the bonus over all four resources, the second when it is concentrated on a single one. Both scale with server speed.');
+tz_def('ADM_HIT_POINTS_THE_HERO_RECOVERS_PER_DAY_ON_TOP', 'Hit points the hero recovers per day on top of the points invested in the regeneration attribute and any equipped items. Without it, a hero with no regeneration points would never heal and would eventually die on adventures. Scales with server speed. 0 disables it.');
+tz_def('ADM_HOW_LONG_ONE_CRON_PHP_INVOCATION_KEEPS_WORKI', 'How long one cron.php invocation keeps working. Most shared hosts only allow a cron every 5 minutes, while Automation expects to run about every minute &mdash; so one invocation runs several ticks in a row. Use 300 for a "*/5" cron. Set 0 only if your host allows a cron every minute.');
+tz_def('ADM_ENABLE_DISABLE_IF_A_PLAYER_LEAVES_AT_LEAST_O', 'Enable (Disable) if a player leaves at least one message in the thread on the forum, he will receive in-game messages about the fact that new messages have appeared in the same thread (i.e. is technically "subscribed to")');
+tz_def('ADM_ENABLE_DISABLE_THE_SERVER_MILESTONES_WIDGET', 'Enable (Disable) the "Server Milestones" widget (first player to settle a 2nd village, reach 1000 population, capture an artefact, conquer a WW, conquer a WW building plan, found an alliance, or conquer a village from another player) shown at the top of Statistics &raquo; General');
+tz_def('ADM_CREATE_PROMO_VOUCHER_CODES_PLAYERS_REDEEM_FO', 'Create promo / voucher codes players redeem for gold on the Plus page. Set a fixed gold amount, an optional total use-limit, whether each player may redeem it once, and an optional expiry. For a one-off bug-hunter reward, create a code with max-uses&nbsp;1 &mdash; or use');
+tz_def('ADM_DENSITY_OVERLAYS_ON_THE_WORLD_GRID_TO_HELP_W', 'Density overlays on the world grid to help with starting balance: where villages cluster, which tribes dominate a region, where inactive players sit (dead zones / good spawn spots), and where attacks are currently landing. North (+y) is up.');
+tz_def('ADM_HEURISTIC_CORRELATION_OF_ACCOUNT_PAIRS_BY_SH', 'Heuristic correlation of account pairs by shared IP, subnet, device/browser fingerprint (User-Agent), overlapping login times, and resource-transfer flow. This is a');
+tz_def('ADM_USE_IT_TO_PRIORITISE_WHICH_PAIRS_A_HUMAN_SHO', '&mdash; use it to prioritise which pairs a human should investigate. Nothing is banned automatically.');
+tz_def('ADM_ROW_CAP_REACHED_WHILE_SCANNING_LOGIN_HISTORY', 'Row cap reached while scanning login history (window is large / very busy server). Results still valid but may be incomplete &mdash; narrow the window for full coverage.');
+tz_def('ADM_RECEIVED_FROM_OTHER_PLAYERS_VERSUS_AN_AUTOMA', '(received from other players) versus an automatic limit derived from the player\'s hourly production (');
+tz_def('ADM_OF_PRODUCTION_PER_WINDOW_WW_VILLAGES_AND_ART', 'of production per window). WW villages and artefact villages are flagged as supply exceptions. Set a manual override to exempt a player (WW / trusted) or give a custom cap. Nothing is blocked automatically &mdash; this is visibility &amp; control for a human moderator.');
+tz_def('ADM_THE_7_DAY_BALANCE_FILLS_IN_AS_MERCHANT_DELIV', 'The 7-day balance fills in as merchant deliveries between different players are processed after this feature is deployed.');
+tz_def('ADM_EDIT_THE_REWARD_EACH_QUEST_GRANTS_WOOD_CLAY', 'Edit the reward each quest grants (wood / clay / iron / crop / gold / Plus days) and the requirement level (e.g. main-building level for building quests). Values are seeded from the shipped defaults, so nothing changes until you edit. The two quest variants have different quests and rewards &mdash; pick the one your server uses (players on');
+tz_def('ADM_IN_THE_QUEST_TEMPLATES_QUESTS_MARKED', 'in the quest templates. Quests marked');
+tz_def('ADM_KEEP_THEIR_ORIGINAL_HARDCODED_LOGIC_CONDITIO', 'keep their original hardcoded logic (conditional rewards, atomic milestone claims, special mechanics) and are not affected by edits here. The reward numbers shown inside each quest\'s on-screen text are separate template strings &mdash; edits here change what is actually granted; update the quest language strings if you want the preview to match.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// BONUSURI DE ALIANTA (port T4)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ALLYBONUS_TAB', 'Bonuses');
+tz_def('ALLYBONUS_RECRUITMENT', 'Recruitment');
+tz_def('ALLYBONUS_PHILOSOPHY', 'Philosophy');
+tz_def('ALLYBONUS_METALLURGY', 'Metallurgy');
+tz_def('ALLYBONUS_COMMERCE', 'Commerce');
+tz_def('ALLYBONUS_LEVEL', 'Level');
+tz_def('ALLYBONUS_NEXT', 'next');
+tz_def('ALLYBONUS_MAXED', 'Fully unlocked');
+tz_def('ALLYBONUS_UNLOCKING', 'Unlocking level');
+tz_def('ALLYBONUS_DONATE', 'Donate');
+tz_def('ALLYBONUS_TRIPLE', 'Triple this donation');
+tz_def('ALLYBONUS_DAILY_LEFT', 'Your donation allowance left today');
+tz_def('ALLYBONUS_CONTRIBUTORS', 'Contributions');
+tz_def('ALLYBONUS_MEMBER', 'Member');
+tz_def('ALLYBONUS_TOTAL', 'Donated');
+tz_def('ALLYBONUS_MSG_OK', 'Resources donated.');
+tz_def('ALLYBONUS_MSG_UPGRADING', 'This bonus is currently being unlocked; donations are paused.');
+tz_def('ALLYBONUS_MSG_LIMIT', 'That would exceed your daily donation limit.');
+tz_def('ALLYBONUS_MSG_RESOURCES', 'Not enough resources in this village.');
+tz_def('ALLYBONUS_MSG_NOGOLD', 'Not enough gold to triple this donation.');
+tz_def('ALLYBONUS_MSG_NOALLY', 'You are not in an alliance.');
+tz_def('ALLYBONUS_MSG_INVALID', 'Invalid donation.');
+tz_def('ALLYBONUS_HINT', 'The resource type does not matter, only the total amount. While a level is unlocking, that bonus cannot receive donations.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// PANOU DE ADMINISTRARE - pachet grafic si bonusuri de alianta
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ADM_SERVER_GRAPHIC_PACK', 'Server graphic pack');
+tz_def('ADM_SERVER_GRAPHIC_PACK_TIP', 'The graphic pack every player sees by default, read from the gpack/ folder.');
+tz_def('ADM_PLAYER_GRAPHIC_PACKS', 'Player graphic packs');
+tz_def('ADM_PLAYER_GRAPHIC_PACKS_TIP', 'When enabled, players can point their profile at their own graphic pack (Profile &rarr; Graphics). When disabled, everyone sees the server pack.');
+tz_def('ADM_ALLIANCE_BONUSES', 'Alliance bonuses');
+tz_def('ADM_ALLIANCE_BONUSES_TIP', 'T4 alliance bonuses: members donate resources to unlock Recruitment, Philosophy, Metallurgy and Commerce.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// BONUSURI DE ALIANTA - descrierile fiecarui bonus
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ALLYBONUS_RECRUITMENT_DESC', 'Speeds up troop training in every troop-producing building. Multiplies with hero helmets.');
+tz_def('ALLYBONUS_PHILOSOPHY_DESC', 'Increases culture point production from buildings and hero helmets. Town hall celebrations are not affected.');
+tz_def('ALLYBONUS_METALLURGY_DESC', 'Increases the offensive and defensive strength of your troops, on top of your smithy upgrades.');
+tz_def('ALLYBONUS_COMMERCE_DESC', 'Increases how much each merchant can carry. Multiplies with the trade office.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// STATISTICI GRAFICE (Travian Plus)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('PLUSSTATS_TITLE', 'Graphical statistics');
+tz_def('PLUSSTATS_INTRO', 'The development of your account over time.');
+tz_def('PLUSSTATS_RANK', 'Ranking');
+tz_def('PLUSSTATS_POP', 'Population');
+tz_def('PLUSSTATS_ARMY', 'Army strength (crop upkeep per hour)');
+tz_def('PLUSSTATS_VILLAGES', 'Villages');
+tz_def('PLUSSTATS_TROOPS', 'Troops');
+tz_def('PLUSSTATS_UPKEEP', 'Crop upkeep per hour');
+tz_def('PLUSSTATS_METRIC', 'Metric');
+tz_def('PLUSSTATS_NOW', 'Now');
+tz_def('PLUSSTATS_CHANGE', 'Change');
+tz_def('PLUSSTATS_NODATA', 'Not enough data yet');
+tz_def('PLUSSTATS_WAIT', 'Your account is being recorded. The graphs appear once at least two snapshots exist.');
+tz_def('PLUSSTATS_NEEDPLUS', 'Graphical statistics are a Travian Plus feature. Activate Plus to see the development of your account.');
+tz_def('PLUSSTATS_DISABLED', 'Graphical statistics are not enabled on this server.');
+tz_def('PLUSSTATS_FOOT', 'Army strength is measured by crop upkeep, which is the game\'s own weighting: it counts a strong unit for more than a weak one. Troops reinforcing other players still count as yours.');
+tz_def('ADM_PLUS_STATISTICS', 'Plus graphical statistics');
+tz_def('ADM_PLUS_STATISTICS_TIP', 'Records rank, population, villages and army for every player, so Plus players can see how their account developed. The tab is only visible with an active Plus account.');
+tz_def('ADM_PLUS_STATISTICS_INTERVAL', 'Statistics snapshot interval (hours)');
+tz_def('ADM_PLUS_STATISTICS_INTERVAL_TIP', 'How often a snapshot is taken. On a fast server a day is a lot of play, so a few hours gives a readable curve.');
+tz_def('ADM_PLUS_STATISTICS_KEEP', 'Statistics history kept (days)');
+tz_def('ADM_PLUS_STATISTICS_KEEP_TIP', '0 keeps everything, so players see the full history of their account since recording began.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// BONUSURI DE ALIANTA - disponibilitate pentru membrii noi
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ALLYBONUS_YOURLEVEL', 'Your level');
+tz_def('ALLYBONUS_UNLOCKS_IN', 'next unlocks in');
+tz_def('ALLYBONUS_NEWMEMBER', 'New members gain access to higher levels gradually: level 2 after 24 hours in the alliance, level 3 after 48 hours, and so on.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// RAPOARTE - filtru dupa rezultatul luptei
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('TZ_RPT_ALL_RESULTS', 'All results');
+tz_def('TZ_RPT_F_WON_NOLOSS', 'Won without losses');
+tz_def('TZ_RPT_F_WON_LOSS', 'Won with losses');
+tz_def('TZ_RPT_F_LOST', 'Lost');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// EROU - regenerarea totala (baza + iteme)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('TZ_HERO_REGEN_TOTAL', 'Health regeneration');
+tz_def('TZ_HERO_REGEN_BASE', 'base');
+tz_def('TZ_HERO_REGEN_ITEMS', 'from items');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// MINUNEA LUMII A NATARILOR
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('TZ_WW_NATARS', 'Natars');
+tz_def('CONF_SERV_NATARS_WW_START_DELAY', 'Natars\' World Wonder start');
+tz_def('CONF_SERV_NATARS_WW_START_DELAY_TOOLTIP', 'How many days after the construction plans appear the Natars start building their own World Wonder. Scaled by server speed. 0 disables it.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// SIMULATOR - bonusuri proprii incluse automat
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('TZ_WS_ATTACK_TYPE', 'Type of attack');
+tz_def('TZ_WS_NORMAL_ATTACK', 'Normal attack');
+tz_def('TZ_WS_RAM_HINT', 'Rams do not damage walls during raids.');
+tz_def('TZ_WS_CATAPULT_HINT', 'Catapults do not fire during raids.');
+tz_def('TZ_WS_RAM_DAMAGE', 'Wall level after ram attack: <b>%1$d</b> → <b>%2$d</b>');
+tz_def('TZ_WS_CATAPULT_DAMAGE', 'Building level after catapult attack: <b>%1$d</b> → <b>%2$d</b>');
+tz_def('TZ_WS_APPLIED', 'Automatically included in this simulation:');
+tz_def('TZ_WS_ITEM_STRENGTH', 'Equipment strength');
+tz_def('TZ_WS_ITEM_UNIT', 'Weapon bonus');
+tz_def('TZ_WS_VS_NATARS', 'Against Natars');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// MESAJ DE SISTEM - previzualizare
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ADM_PREVIEW', 'Previzualizare');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// REGULI DE INREGISTRARE (Server Configuration)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('CONF_SERV_USRNM_MIN', 'Minimum username length');
+tz_def('CONF_SERV_USRNM_MAX', 'Maximum username length');
+tz_def('CONF_SERV_PW_MIN', 'Minimum password length');
+tz_def('CONF_SERV_USRNM_SPECIAL', 'Allow . - _ in usernames');
+tz_def('CONF_SERV_USRNM_SPECIAL_TOOLTIP', 'With True, usernames may contain a dot, hyphen or underscore, and single spaces between words. With False, only letters and digits are accepted.');
+tz_def('CONF_SERV_REGRULES_TOOLTIP', 'Rules checked when a player registers. Changing them does not affect existing accounts.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// STATISTICI - sectiunea de alianta
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('PLUSSTATS_ALLIANCE', 'Your alliance');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// EROU - capetele de coloana din pagina de iteme
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('HERO_COL_TYPE', 'Type');
+tz_def('HERO_COL_IMAGE', 'Image');
+tz_def('HERO_COL_NAME', 'Item name');
+tz_def('HERO_COL_TIER', 'Tier (bonus)');
+tz_def('HERO_COL_ACTION', 'Action');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// MINUNEA LUMII - stil pe trib
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ADM_WW_IMAGE', 'Per-tribe World Wonder');
+tz_def('ADM_WW_IMAGE_TIP', 'Each tribe sees its own World Wonder artwork, both on the village map and on the construction page. Tribes without artwork on disk keep the original image regardless of this setting.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// MINUNEA LUMII - satul nu poate fi capitala
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('TZ_WW_NO_CAPITAL', 'The World Wonder village cannot become your capital.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// BONUSURI DE ALIANTA - donatie peste necesarul ultimului nivel
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ALLYBONUS_MSG_OVERMAX', 'This is the final level: you can donate at most %s more resources.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// JUCATORI PROTEJATI IMPOTRIVA ATACURILOR
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('ADM_PROTECTED_PLAYERS', 'Protected players');
+tz_def('ADM_PROTECTED_PLAYERS_TIP', 'Comma-separated player names that cannot be attacked or raided by anyone. Reinforcements are still allowed. Leave empty to disable.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// COMPONENTA HERO DIN BARA DE SUS
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('HERO_HEADER_AT_HOME',   'Hero at home');
+tz_def('HERO_HEADER_DEAD',      'Hero is dead');
+tz_def('HERO_HEADER_TRAINING',  'Hero in training');
+tz_def('HERO_HEADER_NOHERO',    'No hero yet');
+tz_def('HERO_HEADER_ADVENTURE', 'Hero on adventure');
+tz_def('HERO_HEADER_ATTACK',    'Hero is with the army');
+tz_def('HERO_HEADER_REINFORCE', 'Hero is reinforcing');
+tz_def('HERO_HEADER_IN',        'in');
+tz_def('HERO_HEADER_RETURN_ADV',  'Hero returning from adventure');
+tz_def('HERO_HEADER_RETURN_HOME', 'Hero returning home');
+tz_def('HERO_HEADER_PER_HOUR',    'per hour');
+tz_def('TZ_HEALTH',             'Health');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// PERMISIUNI SITTER
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('SITTER_P_ATTACK', 'send attacks');
+tz_def('SITTER_P_RAID',   'send raids');
+tz_def('SITTER_P_REINF',  'send reinforcements');
+tz_def('SITTER_P_RES',    'send resources to other players');
+tz_def('SITTER_P_GOLD',   'spend Gold');
+tz_def('SITTER_P_DENIED', 'Your sitter permissions do not allow this action.');
+tz_def('SITTER_P_HINT',        'Permissions for the new sitter:');
+tz_def('SITTER_P_NOT_SITTING', 'You are not a sitter on any account.');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// REDUCERI TIMP INSTRUIRE (cazarma / grajd)
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('TRAIN_BONUS_ARTIFACT', 'Artifact bonus');
+tz_def('TRAIN_BONUS_HERO',     'Hero bonus');
+tz_def('TRAIN_BONUS_ALLIANCE', 'Alliance bonus');
+tz_def('TRAIN_BONUS_FINAL',    'Training time');
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+// GENERAL (SERVER-WIDE) CHAT - floating widget, footer.tpl + Templates/GlobalChat/widget.tpl
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('GCHAT_TITLE',         'World Chat');
+tz_def('GCHAT_PLACEHOLDER',   'Message...');
+tz_def('GCHAT_SEND',          'Send');
+tz_def('GCHAT_EMPTY',         'No messages yet.');
+tz_def('GCHAT_MUTED',         'You are muted from chat.');
+tz_def('GCHAT_RATELIMIT',     'You are sending messages too fast.');
+tz_def('GCHAT_CONFIRM_BLOCK', 'Block this player from chat permanently?');
+tz_def('GCHAT_MUTE_5M',       'Mute 5m');
+tz_def('GCHAT_MUTE_30M',      'Mute 30m');
+tz_def('GCHAT_MUTE_1H',       'Mute 1h');
+tz_def('GCHAT_MUTE_24H',      'Mute 24h');
+tz_def('GCHAT_BLOCK',         'Block');
+tz_def('GCHAT_UNMUTE',        'Unmute');
+tz_def('GCHAT_ADMIN_BADGE',   'Admin');
+tz_def('GCHAT_MH_BADGE',      'MH');
+// Phase 2 (09.09.2026): edit/delete message, polls, emoji
+tz_def('GCHAT_EDIT',          'Edit');
+tz_def('GCHAT_SAVE',          'Save');
+tz_def('GCHAT_CANCEL',        'Cancel');
+tz_def('GCHAT_EDITED_TAG',    '(edited)');
+tz_def('GCHAT_DELETE',        'Delete');
+tz_def('GCHAT_CONFIRM_DELETE', 'Delete this message?');
+tz_def('GCHAT_DELETED_PLACEHOLDER', 'Message removed by a moderator.');
+tz_def('GCHAT_POLL_TITLE',    'Create a poll');
+tz_def('GCHAT_POLL_QUESTION_PLACEHOLDER', 'Question...');
+tz_def('GCHAT_POLL_OPTION_PLACEHOLDER', 'Option');
+tz_def('GCHAT_POLL_ADD_OPTION', '+ Option');
+tz_def('GCHAT_POLL_CREATE',   'Create poll');
+tz_def('GCHAT_POLL_VOTES_WORD', 'votes');
+tz_def('GCHAT_EMOJI_TITLE',   'Emoji');
+tz_def('GCHAT_ERROR_GENERIC', 'Something went wrong.');
+// Phase 3 (09.09.2026): @username mentions, share battle reports
+tz_def('GCHAT_SHARE_REPORT',    'Share to chat');
+tz_def('GCHAT_SHARE_REPORT_OK', 'Shared to chat!');
+tz_def('GCHAT_REPORT_FALLBACK', 'Battle report');
+
+// GC/PKG keys (Gold Club detail + gold shop) - 2026-12-03
+tz_def('BUY', 'buy');
+tz_def('GC_FREE', 'Free Gold club features:');
+tz_def('GC_FREE_1', 'Raid list');
+tz_def('GC_FREE_2', 'Raid statistics');
+tz_def('GC_FREE_3', 'Let merchants go thrice');
+tz_def('GC_FREE_4', 'Search for 9 and 15 croppers including oases');
+tz_def('GC_INTRO', 'You will only be charged once for entry into Gold club. Afterwards you have access to various exclusive features. Some of the exclusive features are free, others cost a defined amount of gold per use.');
+tz_def('GC_PAID', 'Priced Gold club features:');
+tz_def('GC_PAID_1', 'Assign master builder up to 3 construction orders');
+tz_def('GC_PAID_2', 'Automated trade routes between your own villages');
+tz_def('GC_PAID_3', 'Hide troops from attacks in the forest');
+tz_def('GC_PAID_3N', '(only possible if in the last <strong>10</strong> seconds no troops came home)');
+tz_def('GOLD_UNIT', 'Gold');
+tz_def('PKG_LABEL', 'Package');
+
+// PF/GF keys (Plus advantages page) - 2026-12-03
+tz_def('GF_01', 'Production bonus for lumber');
+tz_def('GF_01_T', 'With this Gold advantage all your villages\' lumber production will be increased by 25%.<br><br>The bonus will not be added to the single resource fields but to the sum of the production.');
+tz_def('GF_02', 'Production bonus for clay');
+tz_def('GF_02_T', 'With this Gold advantage all your villages\' clay production will be increased by 25%.<br><br>The bonus will not be added to the single resource fields but to the sum of the production.');
+tz_def('GF_03', 'Production bonus for iron');
+tz_def('GF_03_T', 'With this Gold advantage all your villages\' iron production will be increased by 25%.<br><br>The bonus will not be added to the single resource fields but to the sum of the production.');
+tz_def('GF_04', 'Production bonus for crop');
+tz_def('GF_04_T', 'With this Gold advantage all your villages\' crop production will be increased by 25%.<br><br>The bonus will not be added to the single resource fields but to the sum of the production.');
+tz_def('GF_05', 'Complete construction orders & research immediately.');
+tz_def('GF_05_T', 'In the current village all construction orders and research in the academy as well as the blacksmith and armoury will be completed immediately.<br><br>However, the <i>buildings</i> Residence and Palace and <i>\'.VILLAGES.\'</i> with a wonder of the world inside them are excluded.');
+tz_def('GF_06', 'NPC Merchant');
+tz_def('GF_06_T', 'The NPC Merchant will exchange any desired amount of resources in a village with other resources at a ratio of 1:1.');
+tz_def('PF_01', 'Waiting loop for constructions');
+tz_def('PF_01_T', 'The waiting loop enables you to give your builders another order to raise or extend a second building. After completing their first task and a short break (60s), they will start to take care of this second job.');
+tz_def('PF_02', 'Larger map');
+tz_def('PF_02_T', 'You can enlarge the map to get a better overview. Instead of 7x7 fields you can have a map of 13x13 fields. Other alliances which are allied or have a non-aggression pact (NAP) with you are shown in special colours.');
+tz_def('PF_03', 'Archive function for reports and messages');
+tz_def('PF_03_T', 'Important reports and messages can be archived and thereby be looked up faster. Additionally, you can choose several messages or reports and archive or delete them at once.');
+tz_def('PF_04', 'Sorting function for reports and messages');
+tz_def('PF_04_T', 'By clicking the table heading "Sent" you can reverse the sorting of reports and messages. If you get many messages a day and need to look up older ones you are able to do so very fast with this function. It can also be used in the archives.');
+tz_def('PF_05', 'Sorting for the marketplace');
+tz_def('PF_05_T', 'To use the marketplace more efficiently, you can filter the offers for certain resources only. Additionally you can use a ratio filter to only see 1:1 offers.');
+tz_def('PF_06', 'Auto-completion');
+tz_def('PF_06_T', 'By using the auto-completion you can easily "write" a whole village name by using very few figures. Depending on your preferences you can use this function in any combination for own villages, villages of alliance members or villages of your surroundings.');
+tz_def('PF_07', 'Report filter');
+tz_def('PF_07_T', 'Thanks to the report filter unwanted reports concerning marketplace transactions are a problem of the past. Depending on your personal preferences you can easily switch off reports concerning trades from/to other villages or between your own villages.');
+tz_def('PF_08', 'Freely definable direct links');
+tz_def('PF_08_T', 'Thanks to these links, you can reach every page you want with just one click. Just create a link to every destination you want and get directly to your alliance\'s overview, to your barracks or to the tempting 1:1 biddings at the marketplace.');
+tz_def('PF_09', 'Graphical statistics');
+tz_def('PF_09_T', 'These statistics show you the chronological development of your account, e.g. the ranking, your army\'s strength or your population\'s development.');
+tz_def('PF_10', 'Central account overview');
+tz_def('PF_10_T', 'Anyone who reigns over several villages might easily miss something going on within his realm: where are those troops I built, are all my workers at work or are some of them lazy, do I lose resources because one of my warehouses isn\'t big enough? Just take a look at your central village overview and you can check out all your villages at once.');
+tz_def('PF_11', 'Notepad');
+tz_def('PF_11_T', 'Paper and pencil aren\'t always at hand. In order to make you don\'t forget important things or if you simply want to make a few notes, use your notebook.');
+
+// STMT keys (account statement page) - 2026-12-03
+tz_def('STMT_ACTION', 'Action');
+tz_def('STMT_BALANCE', 'Current balance:');
+tz_def('STMT_BALANCE_COL', 'Balance');
+tz_def('STMT_BAL_NEW', 'Account Balance (new)');
+tz_def('STMT_BAL_OLD', 'Account Balance (old)');
+tz_def('STMT_BILLING', 'our billing address');
+tz_def('STMT_CURRENT', 'Here you can see your current account statement.');
+tz_def('STMT_DATE', 'Date');
+tz_def('STMT_DATE_TIME', 'Date & Time');
+tz_def('STMT_DESC', 'Description');
+tz_def('STMT_DETAILS', 'Details');
+tz_def('STMT_F_ALL', 'All');
+tz_def('STMT_F_GIFT', 'Gifts');
+tz_def('STMT_F_IN', 'Incoming');
+tz_def('STMT_F_OUT', 'Outgoing');
+tz_def('STMT_GOLD', 'Gold');
+tz_def('STMT_GOLD_HISTORY', 'Gold history');
+tz_def('STMT_MAIL', 'Please mail your username, package, order time and email used to ');
+tz_def('STMT_NO_TX', 'No transactions yet.');
+tz_def('STMT_PACKAGE', 'Package');
+tz_def('STMT_PAGE', 'Page ');
+tz_def('STMT_PAGE_OF', ' / ');
+tz_def('STMT_RECEIVED', 'Total received:');
+tz_def('STMT_RECORD_DESC', 'Below you see the entry record. Out of it, you can observe your old as well as your new account balance.');
+tz_def('STMT_RECORD_OF', 'Record of ');
+tz_def('STMT_SPENT', 'Total spent:');
+tz_def('STMT_THANKS', 'Thank you for your purchase here at ');
+tz_def('STMT_TITLE', 'Account transactions');
+tz_def('STMT_VERIFY', 'Please verify the information.<br>It will let us know if the data is incorrect.');
+tz_def('STMT_VILLAGE', 'Village');
+
+// STMT_PAGE_END
+tz_def('STMT_PAGE_END', '');
+
+// PLUS popup keys (manual 60-68) - 2026-12-03
+tz_def('GOLD_ADV_PREFIX', 'With this Gold advantage all your villages&#39; ');
+tz_def('NOT_IN_GOLD_CLUB', 'This feature is NOT included in the gold club!');
+tz_def('PLUS_ACCOUNT_INTRO', 'The plus account offers you the following improvements:');
+tz_def('PLUS_ACCOUNT_TITLE', 'Plus account');
+tz_def('PROD_BONUS_SUFFIX', 'production will be increased by 25%.<br><br>The bonus will not be added to the single resource fields but to the sum of the production.');
+
+// GET_PLUS
+tz_def('GET_PLUS', 'get PLUS');
+
+// ACT/DET keys (gold ledger) - 2026-12-03
+tz_def('ACT_ADMIN_ADD', 'Admin added Gold');
+tz_def('ACT_ADMIN_GIFT', 'Admin Gift');
+tz_def('ACT_ADMIN_GIFT_ALL', 'Admin Gift (All)');
+tz_def('ACT_EXTEND_ROUTE', 'Extend trade route');
+tz_def('ACT_FINISH_ALL', 'Finish all constructions');
+tz_def('ACT_GOLD_CLUB', 'Use 100 gold for Gold Club');
+tz_def('ACT_NPC', 'NPC merchant');
+tz_def('ACT_PROD_CLAY', 'Use 5 gold for +25% Clay');
+tz_def('ACT_PROD_CROP', 'Use 5 gold for +25% Crop');
+tz_def('ACT_PROD_IRON', 'Use 5 gold for +25% Iron');
+tz_def('ACT_PROD_LUMBER', 'Use 5 gold for +25% Lumber');
+tz_def('ACT_REG_BONUS', 'Registration bonus Gold');
+tz_def('ACT_TRIPLE_DONATE', 'Alliance bonus triple donation');
+tz_def('DET_FINISH', 'Finish construction and research with gold');
+tz_def('DET_GOLD_CLUB', 'Gold Club activated');
+tz_def('DET_MASS_GIFT', 'Mass gift by ');
+tz_def('DET_PROD_CLAY', '+25% Production: Clay');
+tz_def('DET_PROD_CROP', '+25% Production: Crop');
+tz_def('DET_PROD_IRON', '+25% Production: Iron');
+tz_def('DET_PROD_LUMBER', '+25% Production: Lumber');
+tz_def('DET_REG_BONUS', 'Registration bonus');

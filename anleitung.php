@@ -1,22 +1,31 @@
 <?php
+
 #################################################################################
 ##              -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-                 ##
 ## --------------------------------------------------------------------------- ##
-##  Project:       TravianZ                                                    ##
-##  Filename       anleitung.php                                               ##
-##  Developed by:  Dzoki                                                       ##
-##  License:       TravianZ Project                                            ##
-##  Copyright:     TravianZ (c) 2010-2026. All rights reserved.                ##
-##  URLs:          http://travian.shadowss.ro                		           ##
-##  Source code:   https://github.com/Shadowss/TravianZ		                   ##
-##                                                                             ##
+##  Filename       : anleitung.php                      	                   ##
+##  Type           : In Game Part of Main Page                                 ##
+## --------------------------------------------------------------------------- ##
+##  Developed by   : Dzoki & Advocaite & Donnchadh                             ##
+##  Refactored by  : Shadow                                                    ##
+##  Redesign by    : Shadow                                                    ##
+## --------------------------------------------------------------------------- ##
+##  Contact        : cata7007@gmail.com                                        ##
+##  Project        : TravianZ                                                  ##
+##  URLs:          : https://travianz.org                                      ##
+##  GitHub         : https://github.com/Shadowss/TravianZ                      ##
+## --------------------------------------------------------------------------- ##
+##  License        : TravianZ Project                                          ##
+##  Copyright      : TravianZ (c) 2010-2026. All rights reserved.              ##
+## --------------------------------------------------------------------------- ##
 #################################################################################
 
 use App\Utils\AccessLogger;
 
 include_once("GameEngine/config.php");
 include_once("GameEngine/Database.php");
-include_once("GameEngine/Lang/".LANG.".php");
+require_once __DIR__ . "/GameEngine/Lang/loader.php";
+tz_load_language(LANG);
 AccessLogger::logRequest();
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -39,7 +48,7 @@ AccessLogger::logRequest();
 
 </div>
 <div id="header">
-	<h1>Welcome to <?php echo SERVER_NAME; ?></h1>
+	<h1><?php echo PUBLIC_WELCOME_TO; ?> <?php echo SERVER_NAME; ?></h1>
 </div>
 
 <div id="navigation">
@@ -50,19 +59,19 @@ AccessLogger::logRequest();
 
 	<tr>
 
-		<td><a href="tutorial.php"><span>Tutorial</span></a></td>
+		<td><a href="tutorial.php"><span><?php echo TUTORIAL; ?></span></a></td>
 
-		<td><a href="anleitung.php"><span>Manual</span></a></td>
+		<td><a href="anleitung.php"><span><?php echo PUBLIC_MANUAL; ?></span></a></td>
 
-		<td><a href="https://github.com/Shadowss/TravianZ/discussions" target="_blank"><span>Forum</span></a></td>
-
-
+		<td><a href="https://github.com/Shadowss/TravianZ/discussions" target="_blank"><span><?php echo FORUM; ?></span></a></td>
 
 
 
-		<td><a href="index.php?signup"><span>Register</span></a></td>
 
-		<td><a href="index.php?login"><span>Login</span></a></td>
+
+		<td><a href="index.php?signup"><span><?php echo PUBLIC_REGISTER; ?></span></a></td>
+
+		<td><a href="index.php?login"><span><?php echo LOGIN; ?></span></a></td>
 
 </tr>
 
@@ -80,17 +89,17 @@ AccessLogger::logRequest();
 	<div class="grit">
 
 
-<h1>Manual</h1>
+<h1><?php echo PUBLIC_MANUAL; ?></h1>
 
 
 
 <p class="submenu">
 
-<a href="anleitung.php">The tribes</a> |
+<a href="anleitung.php"><?php echo PUBLIC_TRIBES; ?></a> |
 
-<a href="anleitung.php?s=1">The buildings</a> |
+<a href="anleitung.php?s=1"><?php echo BUILDINGS; ?></a> |
 
-<a href="anleitung.php?s=3">FAQ</a>
+<a href="anleitung.php?s=3"><?php echo MANUAL_FAQ; ?></a>
 
 </p>
 
@@ -133,7 +142,7 @@ include("Templates/Anleitung/4.tpl"); }
 
 <div class="overlay_content">
 
-<a href="index.php" class="closer"><img class="dynamic_img" alt="Close" src="img/un/x.gif" /></a>
+<a href="index.php" class="closer"><img class="dynamic_img" alt="<?php echo PUBLIC_CLOSE; ?>" src="img/un/x.gif" /></a>
 
 <h2>Anleitung</h2>
 

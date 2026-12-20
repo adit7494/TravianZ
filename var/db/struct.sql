@@ -124,22 +124,6 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%activate` (
 
 -- --------------------------------------------------------
 
---
--- Table structure for table `%PREFIX%active`
---
-
-CREATE TABLE IF NOT EXISTS `%PREFIX%active` (
- `username` varchar(100) NOT NULL,
- `timestamp` int(11) NULL,
- PRIMARY KEY (`username`),
- KEY `timestamp` (`timestamp`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `%PREFIX%active`
---
-
-
 -- --------------------------------------------------------
 
 --
@@ -343,6 +327,102 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%ali_permission` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `%PREFIX%alliance_bonus` (T4 alliance bonuses)
+-- One row per (alliance, bonus type). btype: 1 = Recruitment,
+-- 2 = Philosophy, 3 = Metallurgy, 4 = Commerce.
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%alliance_bonus` (
+ `aid` int(11) NOT NULL,
+ `btype` tinyint(1) NOT NULL,
+ `level` tinyint(2) NOT NULL DEFAULT '0',
+ `pool` bigint(20) NOT NULL DEFAULT '0',
+ `upgrade_end` int(11) NOT NULL DEFAULT '0',
+ PRIMARY KEY (`aid`, `btype`),
+ KEY `upgrade_end` (`upgrade_end`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `%PREFIX%alliance_bonus`
+--
+
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `%PREFIX%alliance_donation` (T4 alliance bonuses)
+-- Per-player daily donation total. `day` is floor(timestamp / 86400).
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%alliance_donation` (
+ `uid` int(11) NOT NULL,
+ `day` int(11) NOT NULL,
+ `amount` bigint(20) NOT NULL DEFAULT '0',
+ PRIMARY KEY (`uid`, `day`),
+ KEY `day` (`day`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `%PREFIX%alliance_donation`
+--
+
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `%PREFIX%alliance_donation_log` (T4 alliance bonuses)
+-- Donation history, used for the per-member contribution list.
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%alliance_donation_log` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `aid` int(11) NOT NULL,
+ `uid` int(11) NOT NULL,
+ `btype` tinyint(1) NOT NULL,
+ `amount` bigint(20) NOT NULL,
+ `time` int(11) NOT NULL,
+ PRIMARY KEY (`id`),
+ KEY `aid_time` (`aid`, `time`),
+ KEY `aid_uid` (`aid`, `uid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `%PREFIX%alliance_donation_log`
+--
+
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `%PREFIX%player_statistics_history`
+-- Periodic snapshots used by the Travian Plus graphical statistics page.
+-- Recorded for every player; only Plus accounts may view the graphs.
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%player_statistics_history` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `uid` int(11) NOT NULL,
+ `recorded_at` int(11) NOT NULL,
+ `rank` int(11) NOT NULL DEFAULT '0',
+ `population` int(11) NOT NULL DEFAULT '0',
+ `villages` smallint(6) NOT NULL DEFAULT '0',
+ `troop_count` int(11) NOT NULL DEFAULT '0',
+ `troop_upkeep` int(11) NOT NULL DEFAULT '0',
+ `attack_points` bigint(20) NOT NULL DEFAULT '0',
+ `defence_points` bigint(20) NOT NULL DEFAULT '0',
+ PRIMARY KEY (`id`),
+ UNIQUE KEY `uid_time` (`uid`, `recorded_at`),
+ KEY `recorded_at` (`recorded_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `%PREFIX%player_statistics_history`
+--
+
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `%PREFIX%attacks`
 --
 
@@ -486,12 +566,116 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%chat` (
  `alli` varchar(255) NULL,
  `date` varchar(255) NULL,
  `msg` varchar(255) NULL,
- PRIMARY KEY (`id`)
+ PRIMARY KEY (`id`),
+ KEY `alli` (`alli`(32)),
+ KEY `id_user` (`id_user`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Dumping data for table `%prefix%chat`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Chat general (server-wide), cerut de Catalin 07.09.2026 - separat de
+-- chat-ul de alianta de mai sus (acela e filtrat pe `alli`, asta e vazut
+-- de toti jucatorii de pe server, indiferent de alianta)
+--
+
+-- NOTA (Faza 2, 09.09.2026): tabela + coloanele noi de mai jos folosesc
+-- utf8mb4 (nu utf8 ca restul proiectului) - utf8 clasic din MySQL e de fapt
+-- utf8mb3 (max 3 octeti/caracter) si NU poate stoca emoji moderne (necesita
+-- 4 octeti). utf8mb4 e superset, deci JOIN-urile pe id-uri numerice cu
+-- `users`/`alidata` (ramase utf8) raman perfect functionale.
+CREATE TABLE IF NOT EXISTS `%PREFIX%chat_global` (
+ `id` int(20) NOT NULL AUTO_INCREMENT,
+ `id_user` int(11) NOT NULL,
+ `date` int(11) NOT NULL,
+ `msg` varchar(250) NOT NULL,
+ `type` varchar(10) NOT NULL DEFAULT 'text',
+ `poll_id` int(20) NULL DEFAULT NULL,
+ `report_id` int(20) NULL DEFAULT NULL,
+ `deleted` tinyint(1) NOT NULL DEFAULT 0,
+ `edited` tinyint(1) NOT NULL DEFAULT 0,
+ `updated_at` int(11) NULL DEFAULT NULL,
+ PRIMARY KEY (`id`),
+ KEY `id_user_date` (`id_user`,`date`),
+ KEY `updated_at` (`updated_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Stare activa de mute/block pe chat-ul general - un singur rand per user
+-- (id_user e PRIMARY KEY, deci un nou mute suprascrie direct pe cel vechi
+-- via ON DUPLICATE KEY UPDATE, fara sa acumuleze istoric).
+-- muted_until in viitorul indepartat (~100 ani) = block permanent.
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%chat_mutes` (
+ `id_user` int(11) NOT NULL,
+ `muted_until` int(11) NOT NULL,
+ `muted_by` int(11) NOT NULL,
+ `reason` varchar(255) NULL,
+ `created` int(11) NOT NULL,
+ PRIMARY KEY (`id_user`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Sondaje in chat-ul general (Faza 2, 09.09.2026). `chat_id` leaga sondajul
+-- de randul-ancora din chat_global (type='poll'), care ii pastreaza pozitia
+-- cronologica in fluxul de mesaje. `options` = array JSON de string-uri
+-- (2-6 optiuni, validat in PHP la creare).
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%chat_global_polls` (
+ `id` int(20) NOT NULL AUTO_INCREMENT,
+ `chat_id` int(20) NOT NULL,
+ `id_user` int(11) NOT NULL,
+ `question` varchar(200) NOT NULL,
+ `options` text NOT NULL,
+ `created` int(11) NOT NULL,
+ PRIMARY KEY (`id`),
+ KEY `chat_id` (`chat_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Voturi pe sondaje - un singur vot per user per sondaj (id_user in PRIMARY
+-- KEY alaturi de poll_id); un vot nou suprascrie vechiul vot al aceluiasi
+-- user via ON DUPLICATE KEY UPDATE (userul isi poate schimba optiunea).
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%chat_global_poll_votes` (
+ `poll_id` int(20) NOT NULL,
+ `id_user` int(11) NOT NULL,
+ `option_index` tinyint(3) NOT NULL,
+ `voted_at` int(11) NOT NULL,
+ PRIMARY KEY (`poll_id`,`id_user`),
+ KEY `poll_id` (`poll_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Faza 3 (09.09.2026): allowlist de rapoarte distribuite in chat-ul general.
+-- NU atingem tabela `ndata` (folosita de tot sistemul de mesaje/rapoarte) -
+-- in loc, un raport prezent aici e vizibil oricui e logat, indiferent de
+-- alianta (vezi berichte.php, verificarea de acces). notice_id e PRIMARY
+-- KEY: un raport se distribuie o singura data in allowlist (re-distribuirea
+-- doar posteaza un mesaj nou in chat, vezi Database::shareGlobalChatReport).
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%chat_global_shared_reports` (
+ `notice_id` int(11) NOT NULL,
+ `shared_by` int(11) NOT NULL,
+ `created` int(11) NOT NULL,
+ PRIMARY KEY (`notice_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 
 -- --------------------------------------------------------
@@ -628,6 +812,46 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%enforcement` (
  `u48` int(11) NULL DEFAULT '0',
  `u49` int(11) NULL DEFAULT '0',
  `u50` int(11) NULL DEFAULT '0',
+ `u51` int(11) NULL DEFAULT '0',
+ `u52` int(11) NULL DEFAULT '0',
+ `u53` int(11) NULL DEFAULT '0',
+ `u54` int(11) NULL DEFAULT '0',
+ `u55` int(11) NULL DEFAULT '0',
+ `u56` int(11) NULL DEFAULT '0',
+ `u57` int(11) NULL DEFAULT '0',
+ `u58` int(11) NULL DEFAULT '0',
+ `u59` int(11) NULL DEFAULT '0',
+ `u60` int(11) NULL DEFAULT '0',
+ `u61` int(11) NULL DEFAULT '0',
+ `u62` int(11) NULL DEFAULT '0',
+ `u63` int(11) NULL DEFAULT '0',
+ `u64` int(11) NULL DEFAULT '0',
+ `u65` int(11) NULL DEFAULT '0',
+ `u66` int(11) NULL DEFAULT '0',
+ `u67` int(11) NULL DEFAULT '0',
+ `u68` int(11) NULL DEFAULT '0',
+ `u69` int(11) NULL DEFAULT '0',
+ `u70` int(11) NULL DEFAULT '0',
+ `u71` int(11) NULL DEFAULT '0',
+ `u72` int(11) NULL DEFAULT '0',
+ `u73` int(11) NULL DEFAULT '0',
+ `u74` int(11) NULL DEFAULT '0',
+ `u75` int(11) NULL DEFAULT '0',
+ `u76` int(11) NULL DEFAULT '0',
+ `u77` int(11) NULL DEFAULT '0',
+ `u78` int(11) NULL DEFAULT '0',
+ `u79` int(11) NULL DEFAULT '0',
+ `u80` int(11) NULL DEFAULT '0',
+ `u81` int(11) NULL DEFAULT '0',
+ `u82` int(11) NULL DEFAULT '0',
+ `u83` int(11) NULL DEFAULT '0',
+ `u84` int(11) NULL DEFAULT '0',
+ `u85` int(11) NULL DEFAULT '0',
+ `u86` int(11) NULL DEFAULT '0',
+ `u87` int(11) NULL DEFAULT '0',
+ `u88` int(11) NULL DEFAULT '0',
+ `u89` int(11) NULL DEFAULT '0',
+ `u90` int(11) NULL DEFAULT '0',
  `hero` tinyint(1) NULL DEFAULT '0',
  `from` int(11) NULL DEFAULT '0',
  `vref` int(11) NULL DEFAULT '0',
@@ -951,6 +1175,8 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%hero` (
  `level` tinyint(3) NULL,
  `points` int(3) NULL,
  `experience` int(11) NULL,
+ `silver` int(11) NOT NULL DEFAULT 0,
+ `production` tinyint(1) NOT NULL DEFAULT 0,
  `dead` tinyint(1) NULL,
  `health` float(12,9) NULL,
  `attack` tinyint(3) NULL,
@@ -958,6 +1184,8 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%hero` (
  `attackbonus` tinyint(3) NULL,
  `defencebonus` tinyint(3) NULL,
  `regeneration` tinyint(3) NULL,
+ `resources` tinyint(3) NOT NULL DEFAULT 0,
+ `res_type` tinyint(1) NOT NULL DEFAULT 0,
  `autoregen` int(2) NULL,
  `lastupdate` int(11) NULL,
  `trainingtime` int(11) NULL,
@@ -975,6 +1203,76 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%hero` (
 --
 
 
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `%prefix%hero_items` (T4 hero port)
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%hero_items` (
+ `id`         int(11)     NOT NULL AUTO_INCREMENT,
+ `uid`        int(11)     NOT NULL,
+ `heroid`     int(11)     NOT NULL DEFAULT 0,
+ `itemid`     smallint(5) NOT NULL,
+ `slot`       tinyint(2)  NOT NULL DEFAULT 0,
+ `stat_value` int(11)     NOT NULL DEFAULT 0,
+ `quantity`   int(11)     NOT NULL DEFAULT 1,
+ `equipped`   tinyint(1)  NOT NULL DEFAULT 0,
+ `tstamp`     int(11)     NOT NULL DEFAULT 0,
+ PRIMARY KEY (`id`),
+ KEY `uid_equipped` (`uid`,`equipped`),
+ KEY `uid_slot` (`uid`,`slot`),
+ KEY `itemid` (`itemid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `%prefix%hero_adventure` (T4 hero port)
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%hero_adventure` (
+ `id`         int(11)    NOT NULL AUTO_INCREMENT,
+ `uid`        int(11)    NOT NULL,
+ `wref`       int(11)    NOT NULL DEFAULT 0,
+ `difficulty` tinyint(1) NOT NULL DEFAULT 0,
+ `duration`   int(11)    NOT NULL DEFAULT 0,
+ `created`    int(11)    NOT NULL DEFAULT 0,
+ `expire`     int(11)    NOT NULL DEFAULT 0,
+ `status`     tinyint(1) NOT NULL DEFAULT 0,
+ `moveid`     int(11)    NOT NULL DEFAULT 0,
+ PRIMARY KEY (`id`),
+ KEY `uid_status` (`uid`,`status`),
+ KEY `expire` (`expire`),
+ KEY `moveid` (`moveid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `%prefix%auction` (T4 hero port)
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%auction` (
+ `id`             int(11)     NOT NULL AUTO_INCREMENT,
+ `seller`         int(11)     NOT NULL DEFAULT 0,
+ `itemid`         smallint(5) NOT NULL,
+ `slot`           tinyint(2)  NOT NULL DEFAULT 0,
+ `stat_value`     int(11)     NOT NULL DEFAULT 0,
+ `quantity`       int(11)     NOT NULL DEFAULT 1,
+ `silver_start`   int(11)     NOT NULL DEFAULT 0,
+ `silver_current` int(11)     NOT NULL DEFAULT 0,
+ `bidder`         int(11)     NOT NULL DEFAULT 0,
+ `bid_max`        int(11)     NOT NULL DEFAULT 0,
+ `created`        int(11)     NOT NULL DEFAULT 0,
+ `time_end`       int(11)     NOT NULL DEFAULT 0,
+ `status`         tinyint(1)  NOT NULL DEFAULT 0,
+ PRIMARY KEY (`id`),
+ KEY `status_end` (`status`,`time_end`),
+ KEY `bidder` (`bidder`),
+ KEY `seller` (`seller`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
 
@@ -1007,6 +1305,150 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%login_log` (
  `ip` varchar(15) NULL,
  `date` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `%prefix%mad_session`
+-- (Multi-Account Detection: per-login fingerprint - IP + User-Agent)
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%mad_session` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `uid` int(11) NOT NULL,
+ `ip` varbinary(16) DEFAULT NULL,
+ `ip_text` varchar(45) NOT NULL DEFAULT '',
+ `ua_hash` char(32) NOT NULL DEFAULT '',
+ `ua_text` varchar(255) NOT NULL DEFAULT '',
+ `login_time` int(11) NOT NULL DEFAULT 0,
+ PRIMARY KEY (`id`),
+ KEY `uid` (`uid`),
+ KEY `ip` (`ip`),
+ KEY `ua_hash` (`ua_hash`),
+ KEY `login_time` (`login_time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `%prefix%resource_transfer_log`
+-- (Push Protection: completed cross-player marketplace deliveries)
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%resource_transfer_log` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `from_vref` int(11) NOT NULL DEFAULT 0,
+ `to_vref` int(11) NOT NULL DEFAULT 0,
+ `from_uid` int(11) NOT NULL DEFAULT 0,
+ `to_uid` int(11) NOT NULL DEFAULT 0,
+ `wood` int(11) NOT NULL DEFAULT 0,
+ `clay` int(11) NOT NULL DEFAULT 0,
+ `iron` int(11) NOT NULL DEFAULT 0,
+ `crop` int(11) NOT NULL DEFAULT 0,
+ `time` int(11) NOT NULL DEFAULT 0,
+ PRIMARY KEY (`id`),
+ KEY `to_uid_time` (`to_uid`,`time`),
+ KEY `from_uid_time` (`from_uid`,`time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `%prefix%push_override`
+-- (Push Protection: manual per-player exemptions / custom caps)
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%push_override` (
+ `uid` int(11) NOT NULL,
+ `mode` tinyint(2) NOT NULL DEFAULT 0,
+ `custom_limit` bigint(20) NOT NULL DEFAULT 0,
+ `note` varchar(255) NOT NULL DEFAULT '',
+ `set_by` int(11) NOT NULL DEFAULT 0,
+ `time` int(11) NOT NULL DEFAULT 0,
+ PRIMARY KEY (`uid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `%prefix%reg_block`
+-- (Registration blocklist: blocked usernames / e-mails / e-mail domains)
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%reg_block` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `type` varchar(16) NOT NULL DEFAULT 'username',
+ `value` varchar(255) NOT NULL DEFAULT '',
+ `note` varchar(255) NOT NULL DEFAULT '',
+ `added_by` int(11) NOT NULL DEFAULT 0,
+ `time` int(11) NOT NULL DEFAULT 0,
+ PRIMARY KEY (`id`),
+ UNIQUE KEY `type_value` (`type`,`value`),
+ KEY `type` (`type`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `%prefix%gold_promo`
+-- (Gold shop: redeemable promo / voucher codes)
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%gold_promo` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `code` varchar(64) NOT NULL,
+ `gold` int(11) NOT NULL DEFAULT 0,
+ `max_uses` int(11) NOT NULL DEFAULT 0,
+ `uses` int(11) NOT NULL DEFAULT 0,
+ `per_user` tinyint(1) NOT NULL DEFAULT 1,
+ `expires` int(11) NOT NULL DEFAULT 0,
+ `active` tinyint(1) NOT NULL DEFAULT 1,
+ `note` varchar(255) NOT NULL DEFAULT '',
+ `created_by` int(11) NOT NULL DEFAULT 0,
+ `time` int(11) NOT NULL DEFAULT 0,
+ PRIMARY KEY (`id`),
+ UNIQUE KEY `code` (`code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `%prefix%gold_promo_redeem`
+-- (Gold shop: per-player redemption log)
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%gold_promo_redeem` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `promo_id` int(11) NOT NULL DEFAULT 0,
+ `uid` int(11) NOT NULL DEFAULT 0,
+ `gold` int(11) NOT NULL DEFAULT 0,
+ `time` int(11) NOT NULL DEFAULT 0,
+ PRIMARY KEY (`id`),
+ KEY `promo_uid` (`promo_id`,`uid`),
+ KEY `uid` (`uid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `%prefix%quest_config`
+-- (Quest editor: editable per-variant quest rewards / requirements)
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%quest_config` (
+ `variant` varchar(16) NOT NULL DEFAULT 'standard',
+ `quest_id` int(11) NOT NULL,
+ `enabled` tinyint(1) NOT NULL DEFAULT 1,
+ `wood` int(11) NOT NULL DEFAULT 0,
+ `clay` int(11) NOT NULL DEFAULT 0,
+ `iron` int(11) NOT NULL DEFAULT 0,
+ `crop` int(11) NOT NULL DEFAULT 0,
+ `gold` int(11) NOT NULL DEFAULT 0,
+ `plus_days` float NOT NULL DEFAULT 0,
+ `req_level` int(11) NOT NULL DEFAULT 0,
+ `note` varchar(255) NOT NULL DEFAULT '',
+ PRIMARY KEY (`variant`,`quest_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
@@ -1427,6 +1869,47 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%tdata` (
  `t47` tinyint(1) NULL DEFAULT '0',
  `t48` tinyint(1) NULL DEFAULT '0',
  `t49` tinyint(1) NULL DEFAULT '0',
+ `t50` tinyint(1) NULL DEFAULT '0',
+ `t51` tinyint(1) NULL DEFAULT '0',
+ `t52` tinyint(1) NULL DEFAULT '0',
+ `t53` tinyint(1) NULL DEFAULT '0',
+ `t54` tinyint(1) NULL DEFAULT '0',
+ `t55` tinyint(1) NULL DEFAULT '0',
+ `t56` tinyint(1) NULL DEFAULT '0',
+ `t57` tinyint(1) NULL DEFAULT '0',
+ `t58` tinyint(1) NULL DEFAULT '0',
+ `t59` tinyint(1) NULL DEFAULT '0',
+ `t60` tinyint(1) NULL DEFAULT '0',
+ `t61` tinyint(1) NULL DEFAULT '0',
+ `t62` tinyint(1) NULL DEFAULT '0',
+ `t63` tinyint(1) NULL DEFAULT '0',
+ `t64` tinyint(1) NULL DEFAULT '0',
+ `t65` tinyint(1) NULL DEFAULT '0',
+ `t66` tinyint(1) NULL DEFAULT '0',
+ `t67` tinyint(1) NULL DEFAULT '0',
+ `t68` tinyint(1) NULL DEFAULT '0',
+ `t69` tinyint(1) NULL DEFAULT '0',
+ `t70` tinyint(1) NULL DEFAULT '0',
+ `t71` tinyint(1) NULL DEFAULT '0',
+ `t72` tinyint(1) NULL DEFAULT '0',
+ `t73` tinyint(1) NULL DEFAULT '0',
+ `t74` tinyint(1) NULL DEFAULT '0',
+ `t75` tinyint(1) NULL DEFAULT '0',
+ `t76` tinyint(1) NULL DEFAULT '0',
+ `t77` tinyint(1) NULL DEFAULT '0',
+ `t78` tinyint(1) NULL DEFAULT '0',
+ `t79` tinyint(1) NULL DEFAULT '0',
+ `t80` tinyint(1) NULL DEFAULT '0',
+ `t81` tinyint(1) NULL DEFAULT '0',
+ `t82` tinyint(1) NULL DEFAULT '0',
+ `t83` tinyint(1) NULL DEFAULT '0',
+ `t84` tinyint(1) NULL DEFAULT '0',
+ `t85` tinyint(1) NULL DEFAULT '0',
+ `t86` tinyint(1) NULL DEFAULT '0',
+ `t87` tinyint(1) NULL DEFAULT '0',
+ `t88` tinyint(1) NULL DEFAULT '0',
+ `t89` tinyint(1) NULL DEFAULT '0',
+ `t90` tinyint(1) NULL DEFAULT '0',
  PRIMARY KEY (`vref`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -1463,7 +1946,7 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%tech_log` (
 CREATE TABLE IF NOT EXISTS `%PREFIX%training` (
  `id` int(11) NOT NULL AUTO_INCREMENT,
  `vref` int(11) NULL,
- `unit` tinyint(2) NULL,
+ `unit` smallint(6) NULL,
  `amt` int(11) NULL,
  `pop` int(11) NULL,
  `timestamp` int(11) NULL,
@@ -1536,6 +2019,46 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%units` (
  `u48` int(11) NULL DEFAULT '0',
  `u49` int(11) NULL DEFAULT '0',
  `u50` int(11) NULL DEFAULT '0',
+ `u51` int(11) NULL DEFAULT '0',
+ `u52` int(11) NULL DEFAULT '0',
+ `u53` int(11) NULL DEFAULT '0',
+ `u54` int(11) NULL DEFAULT '0',
+ `u55` int(11) NULL DEFAULT '0',
+ `u56` int(11) NULL DEFAULT '0',
+ `u57` int(11) NULL DEFAULT '0',
+ `u58` int(11) NULL DEFAULT '0',
+ `u59` int(11) NULL DEFAULT '0',
+ `u60` int(11) NULL DEFAULT '0',
+ `u61` int(11) NULL DEFAULT '0',
+ `u62` int(11) NULL DEFAULT '0',
+ `u63` int(11) NULL DEFAULT '0',
+ `u64` int(11) NULL DEFAULT '0',
+ `u65` int(11) NULL DEFAULT '0',
+ `u66` int(11) NULL DEFAULT '0',
+ `u67` int(11) NULL DEFAULT '0',
+ `u68` int(11) NULL DEFAULT '0',
+ `u69` int(11) NULL DEFAULT '0',
+ `u70` int(11) NULL DEFAULT '0',
+ `u71` int(11) NULL DEFAULT '0',
+ `u72` int(11) NULL DEFAULT '0',
+ `u73` int(11) NULL DEFAULT '0',
+ `u74` int(11) NULL DEFAULT '0',
+ `u75` int(11) NULL DEFAULT '0',
+ `u76` int(11) NULL DEFAULT '0',
+ `u77` int(11) NULL DEFAULT '0',
+ `u78` int(11) NULL DEFAULT '0',
+ `u79` int(11) NULL DEFAULT '0',
+ `u80` int(11) NULL DEFAULT '0',
+ `u81` int(11) NULL DEFAULT '0',
+ `u82` int(11) NULL DEFAULT '0',
+ `u83` int(11) NULL DEFAULT '0',
+ `u84` int(11) NULL DEFAULT '0',
+ `u85` int(11) NULL DEFAULT '0',
+ `u86` int(11) NULL DEFAULT '0',
+ `u87` int(11) NULL DEFAULT '0',
+ `u88` int(11) NULL DEFAULT '0',
+ `u89` int(11) NULL DEFAULT '0',
+ `u90` int(11) NULL DEFAULT '0',
  `u99` int(11) NULL DEFAULT '0',
  `u99o` int(11) NULL DEFAULT '0',
  `hero` int(11) NULL DEFAULT '0',
@@ -1574,8 +2097,11 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%users` (
   `b3` int(11) DEFAULT '0',
   `b4` int(11) DEFAULT '0',
   `sit1` int(11) DEFAULT '0',
+  `sit1_perm` int(11) NOT NULL DEFAULT '31',
   `sit2` int(11) DEFAULT '0',
+  `sit2_perm` int(11) NOT NULL DEFAULT '31',
   `alliance` int(11) DEFAULT '0',
+  `alliance_joined` int(11) NOT NULL DEFAULT '0',
   `sessid` varchar(100) DEFAULT NULL,
   `act` varchar(10) DEFAULT NULL,
   `timestamp` int(11) DEFAULT '0',
@@ -1692,6 +2218,7 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%vdata` (
 `cp` int(11) NULL,
 `celebration` int(11) NULL DEFAULT '0',
 `type` int(11) NULL DEFAULT '0',
+`festival` int(11) NULL DEFAULT '0',
 `wood` float(12,2) NULL,
 `clay` float(12,2) NULL,
 `iron` float(12,2) NULL,
@@ -1711,10 +2238,11 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%vdata` (
 `evasion` tinyint(1) NULL DEFAULT '0',
 PRIMARY KEY (`wref`),
 KEY `owner-capital-pop` (`owner`,`capital`,`pop`),
-  KEY `owner_pop` (`owner`,`pop`),
+KEY `owner_pop` (`owner`,`pop`),
 KEY `maxstore` (`maxstore`),
 KEY `maxcrop` (`maxcrop`),
 KEY `celebration` (`celebration`),
+KEY `festival` (`festival`),
 KEY `wood` (`wood`),
 KEY `clay` (`clay`),
 KEY `iron` (`iron`),
@@ -1723,7 +2251,8 @@ KEY `starv` (`starv`),
 KEY `loyalty` (`loyalty`),
 KEY `exp1` (`exp1`),
 KEY `exp2` (`exp2`),
-KEY `exp3` (`exp3`)
+KEY `exp3` (`exp3`),
+KEY `idx_owner_wref` (`owner`, `wref`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
@@ -1854,3 +2383,131 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%debug_log` (
 --
 INSERT INTO `%PREFIX%debug_log` (`id`, `active`, `lvl_warning`, `lvl_notice`, `lvl_deprecated`, `lvl_fatal`, `max_size_mb`, `auto_off_hours`, `started_by`, `started_at`) VALUES
 (1, 0, 1, 1, 1, 1, 5, 6, NULL, NULL);
+
+--
+-- Table structure for `%PREFIX%milestones`
+--
+-- Records server "first player to..." achievements (NEW_FUNCTIONS_MILESTONES).
+-- One row per milestone_key, EVER: the UNIQUE KEY makes the very first
+-- INSERT for a given key the permanent, race-condition-safe winner — any
+-- later attempt to insert the same key is silently ignored by the DB itself.
+--
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%milestones` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `milestone_key` varchar(50) NOT NULL,
+  `uid` int(11) NULL,
+  `vref` int(11) NULL DEFAULT '0',
+  `extra` varchar(100) NULL DEFAULT '',
+  `achieved_time` int(11) NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `milestone_key` (`milestone_key`),
+  KEY `uid` (`uid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%hospital` (
+ `vref` int(11) NOT NULL,
+ `u1` int(11) NULL DEFAULT '0',
+ `u2` int(11) NULL DEFAULT '0',
+ `u3` int(11) NULL DEFAULT '0',
+ `u4` int(11) NULL DEFAULT '0',
+ `u5` int(11) NULL DEFAULT '0',
+ `u6` int(11) NULL DEFAULT '0',
+ `u7` int(11) NULL DEFAULT '0',
+ `u8` int(11) NULL DEFAULT '0',
+ `u9` int(11) NULL DEFAULT '0',
+ `u10` int(11) NULL DEFAULT '0',
+ `u11` int(11) NULL DEFAULT '0',
+ `u12` int(11) NULL DEFAULT '0',
+ `u13` int(11) NULL DEFAULT '0',
+ `u14` int(11) NULL DEFAULT '0',
+ `u15` int(11) NULL DEFAULT '0',
+ `u16` int(11) NULL DEFAULT '0',
+ `u17` int(11) NULL DEFAULT '0',
+ `u18` int(11) NULL DEFAULT '0',
+ `u19` int(11) NULL DEFAULT '0',
+ `u20` int(11) NULL DEFAULT '0',
+ `u21` int(11) NULL DEFAULT '0',
+ `u22` int(11) NULL DEFAULT '0',
+ `u23` int(11) NULL DEFAULT '0',
+ `u24` int(11) NULL DEFAULT '0',
+ `u25` int(11) NULL DEFAULT '0',
+ `u26` int(11) NULL DEFAULT '0',
+ `u27` int(11) NULL DEFAULT '0',
+ `u28` int(11) NULL DEFAULT '0',
+ `u29` int(11) NULL DEFAULT '0',
+ `u30` int(11) NULL DEFAULT '0',
+ `u31` int(11) NULL DEFAULT '0',
+ `u32` int(11) NULL DEFAULT '0',
+ `u33` int(11) NULL DEFAULT '0',
+ `u34` int(11) NULL DEFAULT '0',
+ `u35` int(11) NULL DEFAULT '0',
+ `u36` int(11) NULL DEFAULT '0',
+ `u37` int(11) NULL DEFAULT '0',
+ `u38` int(11) NULL DEFAULT '0',
+ `u39` int(11) NULL DEFAULT '0',
+ `u40` int(11) NULL DEFAULT '0',
+ `u41` int(11) NULL DEFAULT '0',
+ `u42` int(11) NULL DEFAULT '0',
+ `u43` int(11) NULL DEFAULT '0',
+ `u44` int(11) NULL DEFAULT '0',
+ `u45` int(11) NULL DEFAULT '0',
+ `u46` int(11) NULL DEFAULT '0',
+ `u47` int(11) NULL DEFAULT '0',
+ `u48` int(11) NULL DEFAULT '0',
+ `u49` int(11) NULL DEFAULT '0',
+ `u50` int(11) NULL DEFAULT '0',
+ `u51` int(11) NULL DEFAULT '0',
+ `u52` int(11) NULL DEFAULT '0',
+ `u53` int(11) NULL DEFAULT '0',
+ `u54` int(11) NULL DEFAULT '0',
+ `u55` int(11) NULL DEFAULT '0',
+ `u56` int(11) NULL DEFAULT '0',
+ `u57` int(11) NULL DEFAULT '0',
+ `u58` int(11) NULL DEFAULT '0',
+ `u59` int(11) NULL DEFAULT '0',
+ `u60` int(11) NULL DEFAULT '0',
+ `u61` int(11) NULL DEFAULT '0',
+ `u62` int(11) NULL DEFAULT '0',
+ `u63` int(11) NULL DEFAULT '0',
+ `u64` int(11) NULL DEFAULT '0',
+ `u65` int(11) NULL DEFAULT '0',
+ `u66` int(11) NULL DEFAULT '0',
+ `u67` int(11) NULL DEFAULT '0',
+ `u68` int(11) NULL DEFAULT '0',
+ `u69` int(11) NULL DEFAULT '0',
+ `u70` int(11) NULL DEFAULT '0',
+ `u71` int(11) NULL DEFAULT '0',
+ `u72` int(11) NULL DEFAULT '0',
+ `u73` int(11) NULL DEFAULT '0',
+ `u74` int(11) NULL DEFAULT '0',
+ `u75` int(11) NULL DEFAULT '0',
+ `u76` int(11) NULL DEFAULT '0',
+ `u77` int(11) NULL DEFAULT '0',
+ `u78` int(11) NULL DEFAULT '0',
+ `u79` int(11) NULL DEFAULT '0',
+ `u80` int(11) NULL DEFAULT '0',
+ `u81` int(11) NULL DEFAULT '0',
+ `u82` int(11) NULL DEFAULT '0',
+ `u83` int(11) NULL DEFAULT '0',
+ `u84` int(11) NULL DEFAULT '0',
+ `u85` int(11) NULL DEFAULT '0',
+ `u86` int(11) NULL DEFAULT '0',
+ `u87` int(11) NULL DEFAULT '0',
+ `u88` int(11) NULL DEFAULT '0',
+ `u89` int(11) NULL DEFAULT '0',
+ `u90` int(11) NULL DEFAULT '0',
+ PRIMARY KEY (`vref`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%healing` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `vref` int(11) NULL,
+ `unit` smallint(6) NULL,
+ `amt` int(11) NULL,
+ `timestamp` int(11) NULL,
+ `eachtime` int(11) NULL,
+ `timestamp2` int(11) NULL,
+ PRIMARY KEY (`id`),
+ KEY `vref` (`vref`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;

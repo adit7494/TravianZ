@@ -102,7 +102,14 @@ if(isset($_GET['aid']) || isset($_GET['fid']) || isset($_GET['fid2']) ||
 				break;
 		}
 	}
-	else echo $alliance->allianceArray['tag'].' - '.$alliance->allianceArray['name'];
+	else {
+		// Jucator fara alianta: allianceArray e gol, deci nu avem ce afisa.
+		echo isset($alliance->allianceArray['tag'], $alliance->allianceArray['name'])
+			? htmlspecialchars($alliance->allianceArray['tag'], ENT_QUOTES, 'UTF-8')
+			  . ' - '
+			  . htmlspecialchars($alliance->allianceArray['name'], ENT_QUOTES, 'UTF-8')
+			: '';
+	}
 
 ?></title>
 	<link rel="shortcut icon" href="favicon.ico"/>
@@ -126,15 +133,11 @@ if(isset($_GET['aid']) || isset($_GET['fid']) || isset($_GET['fid2']) ||
 ?>lang/en/compact.css?f4b7i" rel="stylesheet" type="text/css" />
 	<?php
 
-	   if($session->gpack == null || GP_ENABLE == false) {
-		echo "
+	   // GP_LOCATE contine deja pachetul efectiv: alegerea jucatorului cand
+	// e permisa si valida, altfel pachetul serverului (vezi config.php).
+	echo "
 	<link href='".GP_LOCATE."travian.css?e21d2' rel='stylesheet' type='text/css' />
 	<link href='".GP_LOCATE."lang/en/lang.css?e21d2' rel='stylesheet' type='text/css' />";
-	   } else {
-		echo "
-	<link href='".$session->gpack."travian.css?e21d2' rel='stylesheet' type='text/css' />
-	<link href='".$session->gpack."lang/en/lang.css?e21d2' rel='stylesheet' type='text/css' />";
-	   }
 
 ?>
 	<script type="text/javascript">
@@ -223,6 +226,15 @@ $userPermissions = $database->getAlliPermissions($session->uid, $session->allian
 					break;
 				case 6:
 					include("Templates/Alliance/chat.tpl");
+					break;
+				case 7:
+					// Bonusuri de alianta (port T4). Cu functia oprita tabul nu apare
+					// in meniu, dar cineva ar putea ajunge aici direct pe URL.
+					if (defined('NEW_FUNCTIONS_ALLIANCE_BONUSES') && NEW_FUNCTIONS_ALLIANCE_BONUSES) {
+						include("Templates/Alliance/bonuses.tpl");
+					} else {
+						include("Templates/Alliance/overview.tpl");
+					}
 					break;
 				case 1:
 				default:

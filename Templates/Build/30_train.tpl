@@ -21,14 +21,19 @@
 
 global $session, $technology, $village, $database, $building, $bid30, $bid41, $generator, $id;
 
-$start = ($session->tribe - 1) * 10 + 3;
-$end = ($session->tribe - 1) * 10 + 6;
+global $unitsbytype;
+$start = ($session->tribe - 1) * 10 + 1;
+$end = $session->tribe * 10;
 $level = (int)$village->resarray['f'.$id];
 $horseDrinking = $building->getTypeLevel(41);
 $success = 0;
 
 for ($i = $start; $i <= $end; $i++):
-    if ($i == 3 || $i == 13 || $i == 14) continue;
+    // FIX (triburi noi): Great Stable antreneaza DOAR cavaleria tribului, la fel
+    // ca Stable-ul normal (20_train.tpl). Filtrul generic $unitsbytype['cavalry']
+    // acopera si triburile 6-9; vechea excludere 3/13/14 lasa sa treaca toate
+    // unitatile (infanterie, berbeci, catapulte).
+    if (!in_array($i, $unitsbytype['cavalry'])) continue;
     if (!$technology->getTech($i)) continue;
     $success++;
 
@@ -44,7 +49,8 @@ for ($i = $start; $i <= $end; $i++):
 
     $speedMod = $bid30[$level]['attri'] / 100;
     if ($horseDrinking >= 1) $speedMod *= (1 / $bid41[$horseDrinking]['attri']);
-    $time = $database->getArtifactsValueInfluence($session->uid, $village->wid, 5, round($unit['time'] * $speedMod / SPEED));
+    // timpul de baza, fara artefacte: acestea apar ca reducere in train_bonus.tpl
+    $time = (int) round($unit['time'] * $speedMod / SPEED);
 
     $totalRequired = (int)($unit['wood'] + $unit['clay'] + $unit['iron'] + $unit['crop']);
     $showNpc = $session->userinfo['gold'] >= 3 && $building->getTypeLevel(17) >= 1 && $village->atotal >= $totalRequired;
@@ -67,6 +73,12 @@ for ($i = $start; $i <= $end; $i++):
             |<a href="build.php?gid=17&t=3&r1=<?php echo $unit['wood']*$maxPlus;?>&r2=<?php echo $unit['clay']*$maxPlus;?>&r3=<?php echo $unit['iron']*$maxPlus;?>&r4=<?php echo $unit['crop']*$maxPlus;?>" title="<?php echo NPC_TRADE; ?>"><img class="npc" src="img/x.gif" alt="<?php echo NPC_TRADE; ?>" /></a>
             <?php endif;?>
         </div>
+
+        <?php
+        // reducerile de timp (coif erou + bonus alianta), sub timpul normal
+        $tbUnit = $i; $tbTime = $time;
+        include("train_bonus.tpl");
+        ?>
     </td>
     <td class="val"><input type="text" class="text" name="t<?php echo $i;?>" value="0" maxlength="10"></td>
     <td class="max"><a href="#" onClick="document.snd.t<?php echo $i;?>.value=<?php echo $max;?>; return false;">(<?php echo $max;?>)</a></td>

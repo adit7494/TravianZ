@@ -9,9 +9,11 @@
 ##  Copyright:     TravianZ (c) 2010-2025. All rights reserved.                 ##
 #################################################################################
 
+// #299: load CSRF helpers + admin_deny() before the access check below.
+require_once(__DIR__ . '/../csrf.php');
 if (!isset($_SESSION)) { session_start(); }
 if (empty($_SESSION['access']) || $_SESSION['access'] < 9) {
-    die("Access Denied: You are not Admin!");
+    admin_deny('You must be signed in as an administrator to view this page. Your session may have expired — please return to the admin panel and sign in again.');
 }
 
 // Issue #139: this Mod is POSTed to directly, so it must verify the CSRF token
@@ -48,7 +50,7 @@ if ($uid <= 0 || $admid <= 0) {
 // ---------------------------------------------------------------------------
 $admin = $database->getUserArray($admid, 1);
 if (!$admin || (int)$admin['access'] !== 9) {
-    die('<h1><font color="red">Access Denied: You are not Admin!</font></h1>');
+    admin_deny('You must be signed in as an administrator to view this page. Your session may have expired — please return to the admin panel and sign in again.');
 }
 if (!password_verify($pass, $admin['password'])) {
     die('<script>alert("Parola admin gresita!");history.back();</script>');
@@ -114,7 +116,8 @@ $database->query("DELETE FROM " . TB_PREFIX . "ndata WHERE uid = $uid");
 $database->query("DELETE FROM " . TB_PREFIX . "medal WHERE userid = $uid");
 $database->query("DELETE FROM " . TB_PREFIX . "gold_fin_log WHERE uid = $uid");
 $database->query("DELETE FROM " . TB_PREFIX . "links WHERE userid = $uid");
-$database->query("DELETE FROM " . TB_PREFIX . "active WHERE username = '$username'");
+// Tabela "active" a fost eliminata; ultima activitate sta in users.timestamp,
+// iar randul utilizatorului se sterge oricum mai jos.
 $database->query("DELETE FROM " . TB_PREFIX . "online WHERE uid = $uid");
 $database->query("DELETE FROM " . TB_PREFIX . "chat WHERE id_user = $uid");
 $database->query("DELETE FROM " . TB_PREFIX . "login_log WHERE uid = $uid");

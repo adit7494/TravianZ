@@ -178,24 +178,50 @@ class adm_DB {
         return $r['id'];
     }
 
-    function AddVillage($post) {
-        global $database;
-        $wid = $this->getWref($post['x'], $post['y']);
-        $uid = (int)$post['uid'];
-        $status = $database->getVillageState($wid);
-        $status = 0;
-        if ($status == 0) {
-            mysqli_query($this->connection, "INSERT INTO ". TB_PREFIX. "admin_log VALUES (0,". (int)$_SESSION['id']. ",'Added new village <b><a href=\'admin.php?p=village&did=$wid\'>$wid</a></b> to user <b><a href=\'admin.php?p=player&uid=$uid\'>$uid</a></b>',". time(). ")");
-            $database->setFieldTaken($wid);
-            $username = $database->getUserArray($uid, 1);
-            $username = $username['username'];
-            $database->addVillage($wid, $uid, $username, '0');
-            $database->addResourceFields($wid, $database->getVillageType($wid, false));
-            $database->addUnits($wid);
-            $database->addTech($wid);
-            $database->addABTech($wid);
+	function AddVillage($post) {
+		global $database;
+
+    $wid = $this->getWref($post['x'], $post['y']);
+    $uid = (int)$post['uid'];
+    $status = $database->getVillageState($wid);
+    $status = 0;
+
+    if ($status == 0) {
+        $database->setFieldTaken($wid);
+
+        $user = $database->getUserArray($uid, 1);
+        $username = $user['username'];
+
+        $database->addVillage($wid, $uid, $username, '0');
+        $database->addResourceFields($wid, $database->getVillageType($wid, false));
+        $database->addUnits($wid);
+        $database->addTech($wid);
+        $database->addABTech($wid);
+
+        /* ---------------- Admin log ---------------- */
+        $villageName = $database->getVillageField($wid, 'name');
+        if (empty($villageName) || $villageName == '?') {
+            $villageName = $username . "'s village";
         }
+
+        $villageNameSafe = htmlspecialchars($villageName, ENT_QUOTES, 'UTF-8');
+        $userNameSafe = htmlspecialchars($username, ENT_QUOTES, 'UTF-8');
+
+        $logText = "Added new village <b><a href='admin.php?p=village&did=$wid'>$villageNameSafe</a></b> to user <b><a href='admin.php?p=player&uid=$uid'>$userNameSafe</a></b>";
+        $logEsc = $database->escape($logText);
+
+        mysqli_query(
+            $this->connection,
+            "INSERT INTO " . TB_PREFIX . "admin_log (`id`, `user`, `log`, `time`)
+             VALUES (
+                 0,
+                 " . (int)$_SESSION['id'] . ",
+                 '$logEsc',
+                 " . time() . "
+             )"
+        );
     }
+}
 
     /* ---------------- Pedepsire jucător ---------------- */
 
@@ -224,7 +250,7 @@ class adm_DB {
             $logPunishment = "<b>troops removal</b>";
             $tribe = (int)$user['tribe'];
             // 1=Romani (1-10), 2=Teutoni (11-20), 3=Gali (21-30), 4=Natura (31-40), 5=Natari (41-50)
-            $unitStart = ($tribe >= 1 && $tribe <= 5) ? (($tribe - 1) * 10 + 1) : 1;
+            $unitStart = ($tribe >= 1 && $tribe <= 9) ? (($tribe - 1) * 10 + 1) : 1;
             $this->DelUnits($vid, $unitStart);
         }
 
@@ -344,71 +370,183 @@ class adm_DB {
     }
 
     /* ---------------- Ștergere sat ---------------- */
-    function DelVillage($wref, $mode = 0) {
-        global $database;
-        $wref = (int)$wref;
-        if ($mode == 0) {
-            $q = "SELECT Count(*) as Total FROM ". TB_PREFIX. "vdata WHERE `wref` = $wref AND capital = 0";
-        } else {
-            $q = "SELECT Count(*) as Total FROM ". TB_PREFIX. "vdata WHERE `wref` = $wref";
+
+	function DelVillage($wref, $mode = 0) {
+    global $database;
+
+    $wref = (int)$wref;
+    $mode = (int)$mode;
+
+    // Check if village exist
+    if ($mode === 0) {
+        $q = "SELECT COUNT(*) AS Total
+              FROM " . TB_PREFIX . "vdata
+              WHERE wref = $wref AND capital = 0";
+    } else {
+        $q = "SELECT COUNT(*) AS Total
+              FROM " . TB_PREFIX . "vdata
+              WHERE wref = $wref";
+    }
+
+    $result = mysqli_fetch_assoc(mysqli_query($this->connection, $q));
+
+    if (empty($result['Total'])) {
+        return false;
+    }
+
+    // Log admin
+    mysqli_query(
+        $this->connection,
+        "INSERT INTO " . TB_PREFIX . "admin_log
+         VALUES (
+            0,
+            " . (int)$_SESSION['id'] . ",
+            'Deleted village <b>$wref</b>',
+            " . time() . "
+         )"
+    );
+
+    // clean expansion slots
+    $database->clearExpansionSlot($wref);
+
+    // tables
+    $tables = [
+        'abdata'   => 'vref',
+        'bdata'    => 'wid',
+        'market'   => 'vref',
+        'odata'    => 'wref',
+        'research' => 'vref',
+        'tdata'    => 'vref',
+        'fdata'    => 'vref',
+        'training' => 'vref',
+        'units'    => 'vref',
+        'farmlist' => 'wref'
+    ];
+
+    foreach ($tables as $table => $field) {
+        mysqli_query(
+            $this->connection,
+            "DELETE FROM " . TB_PREFIX . "$table
+             WHERE $field = $wref"
+        );
+    }
+
+    // delete raids and unprocessed movements
+    mysqli_query(
+        $this->connection,
+        "DELETE FROM " . TB_PREFIX . "raidlist
+         WHERE towref = $wref"
+    );
+
+    mysqli_query(
+        $this->connection,
+        "DELETE FROM " . TB_PREFIX . "movement
+         WHERE `from` = $wref AND proc = 0"
+    );
+
+    // mark coor as free
+    mysqli_query(
+        $this->connection,
+        "UPDATE " . TB_PREFIX . "wdata
+         SET occupied = 0
+         WHERE id = $wref"
+    );
+
+    // clean exp1/exp2/exp3 from other village
+    mysqli_query(
+        $this->connection,
+        "UPDATE " . TB_PREFIX . "vdata
+         SET
+            exp1 = IF(exp1 = $wref, 0, exp1),
+            exp2 = IF(exp2 = $wref, 0, exp2),
+            exp3 = IF(exp3 = $wref, 0, exp3)
+         WHERE
+            exp1 = $wref
+            OR exp2 = $wref
+            OR exp3 = $wref"
+    );
+
+    // come back all troops
+    $getmovement = $database->getMovement(3, $wref, 1);
+
+    foreach ($getmovement as $movedata) {
+        $time = microtime(true);
+        $time2 = $time - $movedata['starttime'];
+
+        $database->setMovementProc($movedata['moveid']);
+
+        $database->addMovement(
+            4,
+            $movedata['to'],
+            $movedata['from'],
+            $movedata['ref'],
+            $time,
+            $time + $time2
+        );
+    }
+
+    // come back reinforcements
+    $this->returnTroops($wref);
+
+    // delete village
+    mysqli_query(
+        $this->connection,
+        "DELETE FROM " . TB_PREFIX . "vdata
+         WHERE wref = $wref"
+    );
+
+    if (mysqli_affected_rows($this->connection) > 0) {
+
+        mysqli_query(
+            $this->connection,
+            "UPDATE " . TB_PREFIX . "wdata
+             SET occupied = 0
+             WHERE id = $wref"
+        );
+
+        // free the prisoners
+        $getprisoners = $database->getPrisoners($wref);
+
+        foreach ($getprisoners as $pris) {
+            $troops = 0;
+
+            for ($i = 1; $i < 12; $i++) {
+                $troops += (int)$pris['t' . $i];
+            }
+
+            $database->modifyUnit(
+                $pris['wref'],
+                ['99o'],
+                [$troops],
+                [0]
+            );
+
+            $database->deletePrisoners($pris['id']);
         }
 
-        $result = mysqli_fetch_array(mysqli_query($this->connection, $q), MYSQLI_ASSOC);
-        if ($result['Total'] > 0) {
-            mysqli_query($this->connection, "INSERT INTO ". TB_PREFIX. "admin_log VALUES (0,". (int)$_SESSION['id']. ",'Deleted village <b>$wref</b>',". time(). ")");
+        $getprisoners = $database->getPrisoners3($wref);
 
-            $database->clearExpansionSlot($wref);
+        foreach ($getprisoners as $pris) {
+            $troops = 0;
 
-            $tables = ['abdata', 'bdata', 'market', 'odata', 'research', 'tdata', 'fdata', 'training', 'units', 'farmlist'];
-            foreach ($tables as $t) {
-                $field = ($t == 'bdata')? 'wid' : (($t == 'farmlist' || $t == 'market' || $t == 'research' || $t == 'tdata' || $t == 'fdata' || $t == 'training' || $t == 'abdata')? 'vref' : 'wref');
-                if ($t == 'odata') $field = 'wref';
-                mysqli_query($this->connection, "DELETE FROM ". TB_PREFIX. "$t WHERE $field = $wref");
-            }
-            mysqli_query($this->connection, "DELETE FROM ". TB_PREFIX. "raidlist WHERE towref = $wref");
-            mysqli_query($this->connection, "DELETE FROM ". TB_PREFIX. "movement WHERE `from` = $wref AND proc=0");
-            mysqli_query($this->connection, "UPDATE ". TB_PREFIX. "wdata SET occupied = 0 WHERE id = $wref");
-
-            // curăță sloturi expansiune
-            $q = "UPDATE ". TB_PREFIX. "vdata SET exp1 = IF(exp1 = $wref, 0, exp1), exp2 = IF(exp2 = $wref, 0, exp2), exp3 = IF(exp3 = $wref, 0, exp3) WHERE exp1 = $wref OR exp2 = $wref OR exp3 = $wref";
-            mysqli_query($this->connection, $q);
-
-            $getmovement = $database->getMovement(3, $wref, 1);
-            foreach ($getmovement as $movedata) {
-                $time = microtime(true);
-                $time2 = $time - $movedata['starttime'];
-                $database->setMovementProc($movedata['moveid']);
-                $database->addMovement(4, $movedata['to'], $movedata['from'], $movedata['ref'], $time, $time + $time2);
+            for ($i = 1; $i < 12; $i++) {
+                $troops += (int)$pris['t' . $i];
             }
 
-            $this->returnTroops($wref);
+            $database->modifyUnit(
+                $pris['wref'],
+                ['99o'],
+                [$troops],
+                [0]
+            );
 
-            mysqli_query($this->connection, "DELETE FROM ". TB_PREFIX. "vdata WHERE `wref` = $wref");
-
-            if (mysqli_affected_rows($this->connection) > 0) {
-                mysqli_query($this->connection, "UPDATE ". TB_PREFIX. "wdata SET occupied = 0 WHERE id = $wref");
-
-                $getprisoners = $database->getPrisoners($wref);
-                foreach ($getprisoners as $pris) {
-                    $troops = 0;
-                    for ($i = 1; $i < 12; $i++) {
-                        $troops += $pris['t'. $i];
-                    }
-                    $database->modifyUnit($pris['wref'], array("99o"), array($troops), array(0));
-                    $database->deletePrisoners($pris['id']);
-                }
-                $getprisoners = $database->getPrisoners3($wref);
-                foreach ($getprisoners as $pris) {
-                    $troops = 0;
-                    for ($i = 1; $i < 12; $i++) {
-                        $troops += $pris['t'. $i];
-                    }
-                    $database->modifyUnit($pris['wref'], array("99o"), array($troops), array(0));
-                    $database->deletePrisoners($pris['id']);
-                }
-            }
+            $database->deletePrisoners($pris['id']);
         }
     }
+
+    return true;
+}
+
 
     /* ---------------- Ban / Unban ---------------- */
     function DelBan($uid, $id) {
@@ -650,8 +788,16 @@ class adm_DB {
         }
         $distance = SQRT(POW($xdistance, 2) + POW($ydistance, 2));
         $speed = $ref;
-        if ($this->getTypeLevel(14, $vid)!= 0 && $distance >= TS_THRESHOLD) {
-            $speed = $speed * ($bid14[$this->getTypeLevel(14, $vid)]['attri'] / 100);
+        $tSquareLevel = $this->getTypeLevel(14, $vid);
+
+        if ($tSquareLevel != 0 && $distance >= TS_THRESHOLD && $speed > 0) {
+            // Tournament Square only speeds up the part of the journey beyond
+            // the threshold (issue #304): the first TS_THRESHOLD tiles are
+            // walked at base speed and the remainder at the boosted speed.
+            $boostedSpeed = $speed * ($bid14[$tSquareLevel]['attri'] / 100);
+            $time = (TS_THRESHOLD / $speed) + (($distance - TS_THRESHOLD) / $boostedSpeed);
+
+            return round($time * 3600 / INCREASE_SPEED);
         }
 
         if ($speed!= 0) {
@@ -832,7 +978,7 @@ class adm_DB {
         $enforcementarray = $database->getEnforceVillage($base, 0);
         if (count($enforcementarray) > 0) {
             foreach ($enforcementarray as $enforce) {
-                for ($i = 1; $i <= 50; $i++) {
+                for ($i = 1; $i <= 90; $i++) {
                     $ownunit['u'. $i] += $enforce['u'. $i];
                 }
                 $ownunit['hero'] += $enforce['hero'];
@@ -842,7 +988,7 @@ class adm_DB {
             $enforceoasis = $database->getOasisEnforce($base, 0);
             if (count($enforceoasis) > 0) {
                 foreach ($enforceoasis as $enforce) {
-                    for ($i = 1; $i <= 50; $i++) {
+                    for ($i = 1; $i <= 90; $i++) {
                         $ownunit['u'. $i] += $enforce['u'. $i];
                     }
                     $ownunit['hero'] += $enforce['hero'];
@@ -851,7 +997,7 @@ class adm_DB {
             $enforceoasis1 = $database->getOasisEnforce($base, 1);
             if (count($enforceoasis1) > 0) {
                 foreach ($enforceoasis1 as $enforce) {
-                    for ($i = 1; $i <= 50; $i++) {
+                    for ($i = 1; $i <= 90; $i++) {
                         $ownunit['u'. $i] += $enforce['u'. $i];
                     }
                     $ownunit['hero'] += $enforce['hero'];
@@ -877,7 +1023,7 @@ class adm_DB {
         if (!$InVillageOnly) {
             $movement = $database->getVillageMovement($base);
             if (!empty($movement)) {
-                for ($i = 1; $i <= 50; $i++) {
+                for ($i = 1; $i <= 90; $i++) {
                     if (isset($movement['u'. $i])) {
                         $ownunit['u'. $i] += $movement['u'. $i];
                     }

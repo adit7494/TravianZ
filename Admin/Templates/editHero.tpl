@@ -28,7 +28,7 @@ if(isset($_GET['uid'])){
         if ($hdata['heroid'] == $hid) { $hero = $hdata; break; }
     }
 
-    $unarray = array(1=>U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12,U13,U14,U15,U16,U17,U18,U19,U20,U21,U22,U23,U24,U25,U26,U27,U28,U29,U30,U31,U32,U33,U34,U35,U36,U37,U38,U39,U40,U41,U42,U43,U44,U45,U46,U47,U48,U49,U50,U99,U0);
+    $unarray = array(1=>U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12,U13,U14,U15,U16,U17,U18,U19,U20,U21,U22,U23,U24,U25,U26,U27,U28,U29,U30,U31,U32,U33,U34,U35,U36,U37,U38,U39,U40,U41,U42,U43,U44,U45,U46,U47,U48,U49,U50,U51,U52,U53,U54,U55,U56,U57,U58,U59,U60,U61,U62,U63,U64,U65,U66,U67,U68,U69,U70,U71,U72,U73,U74,U75,U76,U77,U78,U79,U80,U81,U82,U83,U84,U85,U86,U87,U88,U89,U90,U99,U0);
     $utribe = ($user['tribe']-1)*10;
 	
     $expPct = 0;
@@ -56,6 +56,13 @@ if(isset($_GET['uid'])){
 .hero-head a:hover{text-decoration:underline;}
 
 .card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04);margin-bottom:12px;}
+/* FIX: pe tema inchisa a panoului (admin_dark.css, incarcat ultimul) cardurile
+   albe mosteneau text deschis si deveneau ilizibile. Fortam culori inchise pe
+   tot ce e in interiorul lor. */
+.card, .card .body, .card .body div, .card .body b, .card .body span,
+.card .form-row, .card .form-row .field, .card table, .card td, .card th{color:#1f2937;}
+.card .body{color:#1f2937;}
+.card .body b{color:#0f172a;}
 .card h3{margin:0;padding:9px 14px;background:#f8fafc;border-bottom:1px solid #e5e7eb;font-size:12px;text-transform:uppercase;color:#475569;letter-spacing:.4px;font-weight:600;display:flex;align-items:center;gap:6px;}
 .card.body{padding:14px;}
 
@@ -125,7 +132,7 @@ function go_url(url){ location=url; return false; }
                     <span class="hero-name"><?php echo htmlspecialchars($hero['name']);?></span>
                     <span class="lvl">Level <?php echo $hero['level'];?></span>
                 </h2>
-                <div class="hero-meta">Player: <a href="admin.php?p=player&uid=<?php echo $id;?>"><?php echo htmlspecialchars($user['username']);?></a></div>
+                <div class="hero-meta"><?php echo ADM_PLAYER; ?><a href="admin.php?p=player&uid=<?php echo $id;?>"><?php echo htmlspecialchars($user['username']);?></a></div>
             </div>
         </div>
         <div><img class="unit u<?php echo $hero['unit'];?>" src="img/x.gif" alt=""></div>
@@ -139,44 +146,106 @@ function go_url(url){ location=url; return false; }
     <input name="hlvl" type="hidden" value="0">
 
     <div class="card">
-        <h3>📝 Basic Info</h3>
+        <h3><?php echo ADM_BASIC_INFO; ?></h3>
         <div class="body">
-            <div class="form-row"><label>Hero Name</label><div class="field"><input name="hname" type="text" value="<?php echo htmlspecialchars($hero['name']);?>"></div></div>
-            <div class="form-row"><label>Hero Unit</label><div class="field">
+            <div class="form-row"><label><?php echo ADM_HERO_NAME; ?></label><div class="field"><input name="hname" type="text" value="<?php echo htmlspecialchars($hero['name']);?>"></div></div>
+            <div class="form-row"><label><?php echo ADM_HERO_UNIT; ?></label><div class="field">
                 <div class="unit-preview"><span id="unt"><img class="unit u<?php echo $hero['unit'];?>" src="img/x.gif"></span>
-                <select name="hunit" onchange="check_unit(this)" style="flex:1;border:none;background:transparent;">
-                    <?php for($i=1;$i<7;$i++){ if(($i==3&&$user['tribe']==4)||($i==4&&$user['tribe']!=3))continue; $v=$utribe+$i; echo "<option value='$v'".($hero['unit']==$v?' selected':'').">".$unarray[$v]."</option>"; }?>
+                <select name="hunit" onchange="check_unit(this)" style="flex:1;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f172a;font-size:13px;">
+                    <?php
+                    /**
+                     * Unitatile care pot fi erou pentru tribul jucatorului.
+                     *
+                     * Inainte se citeau prin variabile dinamice (${'h'.$v}), ceea ce
+                     * facea greu de vazut ce se intampla si ascundea erorile daca
+                     * lipsea o definitie. Acum construim o lista explicita: un slot
+                     * intra doar daca are si datele de erou (hN), si un nume.
+                     */
+                    $eHeroUnits = [];
+
+                    for ($i = 1; $i < 7; $i++) {
+                        $eUnitId = $utribe + $i;
+
+                        if (!isset($GLOBALS['h' . $eUnitId]) || !isset($unarray[$eUnitId])) {
+                            continue;
+                        }
+
+                        $eHeroUnits[$eUnitId] = $unarray[$eUnitId];
+                    }
+
+                    if (!$eHeroUnits) {
+                        echo "<option value='" . (int) $hero['unit'] . "'>#" . (int) $hero['unit'] . "</option>";
+                    }
+
+                    foreach ($eHeroUnits as $eUnitId => $eUnitName) {
+                        echo "<option value='" . $eUnitId . "'"
+                           . ((int) $hero['unit'] === $eUnitId ? " selected" : "") . ">"
+                           . $eUnitName . "</option>";
+                    }
+                    ?>
                 </select></div>
             </div></div>
-            <div class="form-row"><label>❤ Health</label><div class="field"><input name="hhealth" type="text" value="<?php echo round($hero['health']);?>" style="width:80px;"> %</div></div>
-            <div class="form-row"><label>✨ Experience</label><div class="field"><b><span id="exp1"><?php echo $expPct;?></span>%</b> <input id="exp" name="exp" type="hidden" value="<?php echo $expPct;?>"></div></div>
+            <div class="form-row"><label><?php echo ADM_HEALTH; ?></label><div class="field"><input name="hhealth" type="text" value="<?php echo round($hero['health']);?>" style="width:80px;"> %</div></div>
+            <div class="form-row"><label><?php echo ADM_EXPERIENCE; ?></label><div class="field"><b><span id="exp1"><?php echo $expPct;?></span>%</b> <input id="exp" name="exp" type="hidden" value="<?php echo $expPct;?>"></div></div>
         </div>
     </div>
 
     <div class="card">
-        <h3>📈 Current Stats</h3>
+        <h3><?php echo ADM_CURRENT_STATS; ?></h3>
         <div class="body" style="font-size:12px;line-height:1.8;">
-            <div>Level: <b><?php echo $hero['level'];?></b> | Points: <b><?php echo $hero['atk']+$hero['di']+$hero['dc'];?></b></div>
-            <div>Offence: <b><?php echo $hero['atk'];?></b> (Lv <?php echo $hero['attack'];?>)</div>
-            <div>Defence: <b><?php echo $hero['di']."/".$hero['dc'];?></b> (Lv <?php echo $hero['defence'];?>)</div>
-            <div>Off-Bonus: <b><?php echo ($hero['ob']-1)*100;?>%</b> | Def-Bonus: <b><?php echo ($hero['db']-1)*100;?>%</b></div>
-            <div>Regen: <b><?php echo $hero['regeneration']*5*SPEED;?>/day</b></div>
+            <?php
+                // punctele nefolosite, nu suma statisticilor calculate (era gresit)
+                $eMaxLevel  = isset($hero_levels) ? max(array_keys($hero_levels)) - 1 : 120;
+                $eUsed      = (int)$hero['attack'] + (int)$hero['defence'] + (int)$hero['attackbonus']
+                            + (int)$hero['defencebonus'] + (int)$hero['regeneration'] + (int)($hero['resources'] ?? 0);
+                $eTotal     = 5 + ($hero['level'] * 5);
+                $eFree      = max(0, $eTotal - $eUsed);
+            ?>
+            <div><?php echo ADM_LEVEL; ?><b><?php echo $hero['level'];?></b> / <?php echo $eMaxLevel; ?>
+                 | Points used: <b><?php echo $eUsed; ?></b><?php echo ADM_OF; ?><b><?php echo $eTotal; ?></b><?php echo ADM_FREE; ?><b><?php echo $eFree; ?></b>)</div>
+            <div><?php echo ADM_OFFENCE; ?><b><?php echo $hero['atk'];?></b> (Lv <?php echo $hero['attack'];?>)</div>
+            <div><?php echo ADM_DEFENCE; ?><b><?php echo $hero['di']."/".$hero['dc'];?></b> (Lv <?php echo $hero['defence'];?>)</div>
+            <div><?php echo ADM_OFF_BONUS; ?><b><?php echo round(($hero['ob']-1)*100, 1);?>%</b><?php echo ADM_DEF_BONUS; ?><b><?php echo round(($hero['db']-1)*100, 1);?>%</b></div>
+            <div><?php echo ADM_REGEN; ?><b><?php echo $hero['regeneration']*5*SPEED;?>/day</b></div>
+            <?php if (defined('NEW_FUNCTIONS_HERO_T4') && NEW_FUNCTIONS_HERO_T4) {
+                $eResPts  = (int)($hero['resources'] ?? 0);
+                $eResType = (int)($hero['res_type'] ?? 0);
+                $ePerAll  = defined('HERO_RES_PER_POINT_ALL') ? (int) HERO_RES_PER_POINT_ALL : 3;
+                $ePerOne  = defined('HERO_RES_PER_POINT_ONE') ? (int) HERO_RES_PER_POINT_ONE : 10;
+                $eNames   = [0=>'all resources',1=>'lumber',2=>'clay',3=>'iron',4=>'crop'];
+                $eAmount  = ($eResType>=1 && $eResType<=4)
+                    ? (int) round($eResPts * $ePerOne * SPEED)
+                    : (int) round($eResPts * $ePerAll * SPEED);
+            ?>
+            <div><?php echo ADM_RESOURCES; ?><b><?php echo $eAmount; ?>/h</b> (<?php echo $eNames[$eResType] ?? 'all resources'; ?>, Lv <?php echo $eResPts; ?>)</div>
+            <?php } ?>
         </div>
     </div>
 
     <div class="card">
-        <h3>⚔ Add Points</h3>
+        <h3><?php echo ADM_ADD_POINTS; ?></h3>
         <div class="body">
             <?php if($isMax):?>
             <div style="text-align:center;padding:8px;background:#fef3c7;border:1px solid #fde68a;border-radius:6px;color:#92400e;font-size:12px;margin-bottom:10px;">
-                ⚠ Hero este Level 99 — nu mai poți adăuga puncte.
+                ⚠ Hero is at the maximum level (<?php echo isset($hero_levels) ? max(array_keys($hero_levels)) - 1 : 119; ?>) — no more points can be added.
             </div>
             <?php endif;?>
             <table class="stat-table">
-                <thead><tr><th>Attribute</th><th style="width:80px;text-align:center;">Current</th><th style="width:120px;text-align:center;">Add</th><th style="width:60px;text-align:center;">New</th></tr></thead>
+                <thead><tr><th><?php echo ADM_ATTRIBUTE; ?></th><th style="width:80px;text-align:center;"><?php echo ADM_CURRENT; ?></th><th style="width:120px;text-align:center;"><?php echo ADM_ADD; ?></th><th style="width:60px;text-align:center;"><?php echo ADM_NEW; ?></th></tr></thead>
                 <tbody>
                 <?php
-                $attrs=[['hatk','Offence',$hero['attack']],['hdef','Defence',$hero['defence']],['hob','Off-Bonus',$hero['attackbonus']],['hdb','Def-Bonus',$hero['defencebonus']],['hrege','Regeneration',$hero['regeneration']]];
+                $attrs = [
+                    ['hatk',  'Offence',      $hero['attack']],
+                    ['hdef',  'Defence',      $hero['defence']],
+                    ['hob',   'Off-Bonus',    $hero['attackbonus']],
+                    ['hdb',   'Def-Bonus',    $hero['defencebonus']],
+                    ['hrege', 'Regeneration', $hero['regeneration']],
+                ];
+
+                // al 6-lea atribut exista doar cu functiile T4 pornite
+                if (defined('NEW_FUNCTIONS_HERO_T4') && NEW_FUNCTIONS_HERO_T4) {
+                    $attrs[] = ['hres', 'Resources', (int)($hero['resources'] ?? 0)];
+                }
                 foreach($attrs as $a){
                     $plusBtn = $isMax? "<button type='button' class='btn-step' disabled>+</button>" : "<button type='button' class='btn-step' onclick=\"return changeValue(1,'{$a[0]}')\">+</button>";
                     echo '<tr><td>'.$a[1].'</td><td style="text-align:center;">'.$a[2].'</td><td><div class="ctrl"><span id="'.$a[0].'0"><button type="button" class="btn-step" disabled>−</button></span><div class="val-box" id="'.$a[0].'2">0</div><span id="'.$a[0].'1">'.$plusBtn.'</span></div></td><td><input id="'.$a[0].'" name="'.$a[0].'" type="hidden" value="0"><span id="'.$a[0].'2v">0</span></td></tr>';
@@ -184,13 +253,29 @@ function go_url(url){ location=url; return false; }
                ?>
                 </tbody>
             </table>
-            <div style="text-align:center;margin-top:10px;font-size:12px;">Level nou: <b><span id="hlvl">0</span></b></div>
+            <?php if (defined('NEW_FUNCTIONS_HERO_T4') && NEW_FUNCTIONS_HERO_T4) { ?>
+            <div class="form-row" style="margin-top:10px;">
+                <label><?php echo ADM_PRODUCED_RESOURCE; ?></label>
+                <div class="field">
+                    <select name="hrestype" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f172a;font-size:13px;">
+                        <?php
+                            $eResOpts = [0=>'All resources',1=>'Lumber',2=>'Clay',3=>'Iron',4=>'Crop'];
+                            $eCur     = (int)($hero['res_type'] ?? 0);
+                            foreach ($eResOpts as $eVal => $eLabel) {
+                                echo "<option value='" . $eVal . "'" . ($eCur === $eVal ? " selected" : "") . ">" . $eLabel . "</option>";
+                            }
+                        ?>
+                    </select>
+                </div>
+            </div>
+            <?php } ?>
+            <div style="text-align:center;margin-top:10px;font-size:12px;"><?php echo ADM_LEVEL_NOU; ?><b><span id="hlvl">0</span></b></div>
         </div>
     </div>
 
     <div class="actions">
-        <a href="admin.php?p=player&uid=<?php echo $id;?>" class="btn btn-back" onclick="return go_url(this.href)">← Back</a>
-        <button type="submit" class="btn btn-save">💾 Save Hero</button>
+        <a href="admin.php?p=player&uid=<?php echo $id;?>" class="btn btn-back" onclick="return go_url(this.href)"><?php echo ADM_BACK; ?></a>
+        <button type="submit" class="btn btn-save"><?php echo ADM_SAVE_HERO; ?></button>
     </div>
 </form>
 </div>

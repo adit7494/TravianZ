@@ -37,14 +37,14 @@
 </style>
 
 <div class="search-wrap">
-  <div class="search-head">Found villages (<?php echo count($result);?>)</div>
+  <div class="search-head"><?= sprintf(ADM_LOOKUP_FOUND, ADM_LOOKUP_VILLAGES, count($result)) ?></div>
 
   <table class="search-table">
 	<tr>
-		<td>ID</td>
-		<td>VILLAGE NAME</td>
-		<td>OWNER</td>
-		<td>POP</td>
+		<td><?php echo ADM_ID; ?></td>
+		<td><?php echo ADM_VILLAGE_NAME; ?></td>
+		<td><?php echo ADM_OWNER_2; ?></td>
+		<td><?php echo ADM_POP_2; ?></td>
 		<td style="width:30px"></td>
 	</tr>
 <?php if($result){
@@ -60,10 +60,10 @@
 		<td>'.$delLink.'</td>
 	</tr>';
     }
-    echo '</table><div class="search-foot"><font>'.count($result).'</font> Villages Found "<font>'.e($_POST['s'] ?? '').'</font>"</div>';
+    echo '</table><div class="search-foot">'.sprintf(ADM_LOOKUP_VILLAGE_QUERY,e($_POST['s'] ?? '')).'</div>';
 } else {
-    echo '<tr><td colspan="5" class="no-res">No results</td></tr></table>';
-    echo '<div class="search-foot">No Villages Called "<font>'.e($_POST['s'] ?? '').'</font>"</div>';
+    echo '<tr><td colspan="5" class="no-res">'.ADM_LOOKUP_NO_MATCHES.'</td></tr></table>';
+    echo '<div class="search-foot">'.sprintf(ADM_LOOKUP_VILLAGE_QUERY,e($_POST['s'] ?? '')).'</div>';
 }
 ?>
 </div>

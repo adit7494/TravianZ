@@ -121,7 +121,7 @@ $dbPrefix = $_SESSION['install_random_prefix'];
       </select>
     </div>
     <div><label>Language</label>
-      <select class="input" name="lang"><option value="en" selected>English</option><option value="fr">French</option><option value="it">Italian</option><option value="ro">Romanian</option><option value="zh">Chinese</option></select>
+      <select class="input" name="lang"><option value="en" selected>English</option><option value="fr">French</option><option value="it">Italian</option><option value="es">Spanish</option><option value="ro">Romanian</option><option value="zh">Chinese</option></select>
     </div>
     <div><label>Beginners protection</label>
       <select class="input" name="beginner">
@@ -141,6 +141,7 @@ $dbPrefix = $_SESSION['install_random_prefix'];
       <div><label>Natars Spawn (days)</label><input class="input" name="natars_spawn_time" id="natars_spawn_time" value="260"></div>
       <div><label>WW Spawn (days)</label><input class="input" name="natars_ww_spawn_time" id="natars_ww_spawn_time" value="260"></div>
       <div><label>WW BP Spawn (days)</label><input class="input" name="natars_ww_building_plan_spawn_time" id="natars_ww_building_plan_spawn_time" value="260"></div>
+      <div><label>Natars start build WW (days)</label><input class="input" name="natars_ww_start_delay" id="natars_ww_start_delay" value="10"></div>
       <div><label>Nature regen</label><select class="input" name="nature_regtime"><option value="28800">8 hours</option><option value="36000">10 hours</option><option value="43200" selected>12 hours</option><option value="57600">16 hours</option><option value="72000">20 hours</option><option value="86400">24 hours</option></select></div>
     </div>
   </div>
@@ -188,7 +189,6 @@ $dbPrefix = $_SESSION['install_random_prefix'];
 <div class="card">
   <span class="f10 c">NEW MECHANICS AND FUNCTIONS</span>
 	<div class="grid-1" style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
-
 <?php
 $mechs = [
     'new_functions_oasis'                 => 'Display oasis in profile',
@@ -206,7 +206,16 @@ $mechs = [
     'new_functions_medal_3year'           => 'Medal 3y',
     'new_functions_medal_5year'           => 'Medal 5y',
     'new_functions_medal_10year'          => 'Medal 10y',
-	'new_functions_special_medals_system' => 'Special Medals System'
+	'new_functions_special_medals_system' => 'Special Medals System',
+	'new_functions_medal_reset' 		  => 'Medal Reset',
+	'new_functions_milestones'            => 'Server Milestones',
+	'new_functions_hero_t4'               => 'T4 Hero (items, adventures, auction)',
+	'new_function_tribe_huns'             => 'New Tribe: Huns',
+	'new_function_tribe_egipteans'        => 'New Tribe: Egyptians',
+	'new_function_tribe_spartans'         => 'New Tribe: Spartans',
+	'new_function_tribe_vikings'          => 'New Tribe: Vikings',
+	'new_function_tribe_vikings'          => 'New Tribe: Vikings',
+	'new_function_registration_gold'      => 'Registration Bonus Gold'
 ];
 
 foreach($mechs as $k => $l){
@@ -220,7 +229,10 @@ foreach($mechs as $k => $l){
     </div>";
 }
 ?>
-
+<div style='display:flex;flex-direction:column;gap:4px;margin-top:4px;'>
+    <label>Registration Bonus Gold &ndash; amount (used only when the toggle above is true)</label>
+    <input class='input' type='number' min='0' step='1' name='new_function_registration_gold_value' id='new_function_registration_gold_value' value='200'>
+</div>                      
 </div>
 </div>
 
@@ -282,6 +294,63 @@ foreach($mechs as $k => $l){
     <div><label>T4 is Coming screen</label><select class="input" name="t4_coming"><option value="true">Yes</option><option value="false" selected>No</option></select></div>
     <div><label>Start Date</label><input class="input" name="start_date" id="start_date" value="<?=date('d.m.Y')?>"></div>
     <div><label>Start Time</label><input class="input" name="start_time" id="start_time" value="<?=date('H:i')?>"></div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="f10 c">CRON &amp; AUTOMATION</span>
+  <div class="grid-2" style="margin-top:12px;">
+    <div><label>Cron invocation length (sec)</label><select class="input" name="cron_loop">
+        <option value="300" selected>300 - cron every 5 min (default)</option>
+        <option value="600">600 - cron every 10 min</option>
+        <option value="900">900 - cron every 15 min</option>
+        <option value="0">0 - cron every minute</option>
+    </select></div>
+    <div><label>Cron tick interval (sec)</label><input class="input" name="cron_tick" id="cron_tick" value="60"></div>
+    <div><label>Delete unarchived reports after (days)</label><input class="input" name="cleanup_reports" id="cleanup_reports" value="14"></div>
+    <div><label>Delete chat messages after (days)</label><input class="input" name="cleanup_chat" id="cleanup_chat" value="7"></div>
+    <div><label>Delete messages erased by both sides (days)</label><input class="input" name="cleanup_messages" id="cleanup_messages" value="0"></div>
+    <div><label>Hero base regeneration (HP/day)</label><input class="input" name="hero_base_regen" id="hero_base_regen" value="10"></div>
+    <div><label>Silver received per 1 gold</label><input class="input" name="hero_silver_per_gold" id="hero_silver_per_gold" value="10"></div>
+    <div><label>Silver needed for 1 gold</label><input class="input" name="hero_silver_to_gold" id="hero_silver_to_gold" value="25"></div>
+    <div><label>Plus graphical statistics</label><select class="input" name="plus_statistics">
+        <option value="true" selected>Yes &ndash; record account history, graphs for Plus players</option>
+        <option value="false">No</option>
+    </select></div>
+    <div><label>Statistics snapshot interval (hours)</label><input class="input" type="text" name="plus_stats_hours" value="6"></div>
+    <div><label>Statistics history kept (days, 0 = forever)</label><input class="input" type="text" name="plus_stats_keep" value="0"></div>
+    <div><label>Alliance bonuses (T4)</label><select class="input" name="alliance_bonuses">
+        <option value="false" selected>No</option>
+        <option value="true">Yes</option>
+    </select></div>
+    <div><label>Minimum username length</label><input class="input" type="text" name="usrnm_min" value="3"></div>
+    <div><label>Maximum username length</label><input class="input" type="text" name="usrnm_max" value="15"></div>
+    <div><label>Minimum password length</label><input class="input" type="text" name="pw_min" value="4"></div>
+    <div><label>Allow . - _ in usernames</label><select class="input" name="usrnm_special">
+        <option value="true" selected>Yes</option>
+        <option value="false">No &ndash; letters and digits only</option>
+    </select></div>
+    <div><label>Per-tribe World Wonder image</label><select class="input" name="ww_image">
+        <option value="true" selected>Yes</option>
+        <option value="false">No &ndash; same image for everyone</option>
+    </select></div>
+    <div><label>Protected players (no attacks)</label><input class="input" type="text" name="protected_players" value="" placeholder="e.g. Shadow,Multihunter"></div>
+    <div><label>Allow player graphic packs</label><select class="input" name="gpack">
+        <option value="false" selected>No &ndash; everyone sees the server pack</option>
+        <option value="true">Yes &ndash; players may pick their own in Profile</option>
+    </select></div>
+    <div><label>Graphic pack</label><select class="input" name="gp_locate">
+        <option value="gpack/travian_default/" selected>Travian Default (classic T3.6 look)</option>
+        <option value="gpack/travian_t4/">Travian T4 (T4-styled artwork)</option>
+    </select></div>
+    <div><label>Hero resources per point (all four)</label><input class="input" name="hero_res_all" id="hero_res_all" value="3"></div>
+    <div><label>Hero resources per point (single type)</label><input class="input" name="hero_res_one" id="hero_res_one" value="10"></div>
+  </div>
+  <div class="f10" style="margin-top:8px;opacity:.75;">
+    Automation runs from cron.php instead of players' page loads. One cron invocation keeps working for
+    "invocation length" seconds and processes a tick every "tick interval" seconds &mdash; so a host that only
+    allows a cron every 5 minutes still gets processing every minute. 0 days disables a cleanup rule;
+    reports archived by players are never deleted. All of these can be changed later from the admin panel.
   </div>
 </div>
 

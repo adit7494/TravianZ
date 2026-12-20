@@ -4,16 +4,21 @@ use App\Entity\User;
 #################################################################################
 ##              -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-                 ##
 ## --------------------------------------------------------------------------- ##
-##  Project:        TravianZ                                                   ##
-##  Version:        18.05.2026                                                 ##
-##  Filename:       Account.php                                                ##
-##  Developed by:   Dzoki		                                               ##
-##  Refactored by:  Shadow                                                     ##
-##  License:        TravianZ Project                                           ##
-##  Copyright:      TravianZ (c) 2010-2026. All rights reserved.               ##
-##  URLs:           https://travianz.org                                       ##
-##                  https://github.com/Shadowss/TravianZ                       ##
-##                                                                             ##
+##  Filename       : Account.php                      	                       ##
+##  Type           : Account System Backend                                    ##
+## --------------------------------------------------------------------------- ##
+##  Developed by   : Dzoki           			                               ##
+##  Refactored by  : Shadow & Ferywir									       ##
+##  Thanks to      : ronix, InCube, Akakori, Elmar & Kirilloid                 ##
+## --------------------------------------------------------------------------- ##
+##  Contact        : cata7007@gmail.com                                        ##
+##  Project        : TravianZ                                                  ##
+##  URLs:          : https://travianz.org                                      ##
+##  GitHub         : https://github.com/Shadowss/TravianZ                      ##
+## --------------------------------------------------------------------------- ##
+##  License        : TravianZ Project                                          ##
+##  Copyright      : TravianZ (c) 2010-2026. All rights reserved.              ##
+## --------------------------------------------------------------------------- ##
 #################################################################################
 
 global $autoprefix;
@@ -93,6 +98,11 @@ class Account {
             $form->addError("name", USRNM_TAKEN);
         } elseif (User::exists($database, $_POST['name'])) {
             $form->addError("name", USRNM_TAKEN);
+        } elseif (class_exists('RegBlock') && RegBlock::isBlockedName($database, $_POST['name'])) {
+            // Registration blocklist (admin: blockReg).
+            $form->addError("name", defined('REG_BLOCKED_NAME')
+                ? REG_BLOCKED_NAME
+                : 'This username is not allowed. Please choose another.');
         }
     }
 
@@ -114,10 +124,20 @@ class Account {
         $form->addError("email", EMAIL_INVALID);
     } elseif (User::exists($database, $_POST['email'])) {
         $form->addError("email", EMAIL_TAKEN);
+    } elseif (class_exists('RegBlock') && RegBlock::isBlockedEmail($database, $_POST['email'])) {
+        // Registration blocklist: exact address or whole domain (admin: blockReg).
+        $form->addError("email", defined('REG_BLOCKED_EMAIL')
+            ? REG_BLOCKED_EMAIL
+            : 'Registration with this e-mail address or domain is not allowed.');
     }
 
     // Tribe
-    if (!isset($_POST['vid']) || !in_array((int)$_POST['vid'], [1, 2, 3], true)) {
+    $allowedTribes = [1, 2, 3];
+    if (defined('NEW_FUNCTION_TRIBE_HUNS') && NEW_FUNCTION_TRIBE_HUNS) $allowedTribes[] = 6;
+    if (defined('NEW_FUNCTION_TRIBE_EGIPTEANS') && NEW_FUNCTION_TRIBE_EGIPTEANS) $allowedTribes[] = 7;
+    if (defined('NEW_FUNCTION_TRIBE_SPARTANS') && NEW_FUNCTION_TRIBE_SPARTANS) $allowedTribes[] = 8;
+    if (defined('NEW_FUNCTION_TRIBE_VIKINGS') && NEW_FUNCTION_TRIBE_VIKINGS) $allowedTribes[] = 9;
+    if (!isset($_POST['vid']) || !in_array((int)$_POST['vid'], $allowedTribes, true)) {
         $form->addError("tribe", TRIBE_EMPTY);
     }
 
@@ -187,7 +207,7 @@ class Account {
                 $database->updateUserField(
                     $uid,
                     ["act", "invited"],
-                    ["", $_POST['invited'] ?? ''],
+                    ["", (int)($_POST['invited'] ?? 0)],
                     1
                 );
 
@@ -203,7 +223,7 @@ class Account {
 		global $database;
 
     // ==================== VERIFICARE DATA DE START A SERVERULUI ====================
-    if (START_DATE < date('d.m.Y') || (START_DATE === date('d.m.Y') && START_TIME <= date('H:i'))) {
+    if (\App\Utils\DateTime::hasServerStarted(START_DATE, START_TIME)) {
         
         // Caută codul de activare în tabela activate
 		$code = trim($_POST['id'] ?? '');
@@ -340,19 +360,55 @@ class Account {
     // Vacation mode by Shadow
     $database->removevacationmode($userData['id']);
 
+    /**
+     * Marcam sesiunea ca fiind de SITTER si retinem CARE sitter e.
+     *
+     * Pana acum, dupa autentificare sesiunea unui sitter era identica cu a
+     * proprietarului - nu exista nimic in $_SESSION care sa spuna ca cel din
+     * spatele tastaturii e altcineva. Flagul "sit" din tabela online nu ajuta:
+     * e per cont (nu per sesiune), se scrie cu INSERT IGNORE (deci nu se
+     * actualizeaza daca randul exista deja) si nu spune care dintre cei doi
+     * sitteri s-a conectat.
+     *
+     * $_SESSION['sitter_uid'] e sursa de adevar pentru permisiuni.
+     */
+    $sitterUid = 0;
+
     if ($database->login($username, $password)) {
         $database->UpdateOnline("login", $username, time(), $userData['id']);
-    } elseif ($database->sitterLogin($username, $password)) {
-        $database->UpdateOnline("sitter", $username, time(), $userData['id']);
+    } else {
+        $sitterUid = (int) $database->sitterLogin($username, $password);
+
+        if ($sitterUid > 0) {
+            $database->UpdateOnline("sitter", $username, time(), $userData['id']);
+        }
     }
 
     setcookie("COOKUSR", $username, time() + COOKIE_EXPIRE, COOKIE_PATH);
+
+    /**
+     * BUG CRITIC REPARAT: aceasta linie era DUPA $session->login().
+     *
+     * Session::Login() se termina cu header("Location: dorf1.php"); exit;
+     * deci tot ce urma dupa apel era cod mort. $_SESSION['sitter_uid'] nu se
+     * scria NICIODATA, sesiunea sitterului arata identic cu a proprietarului
+     * si toate verificarile de permisiuni treceau - indiferent ce bifai in
+     * interfata.
+     *
+     * Setarea INAINTE de Login() are si un avantaj: Login() apeleaza intern
+     * PopulateVar(), care citeste chiar aceasta cheie, deci permisiunile sunt
+     * corecte inca din prima cerere, nu de la a doua.
+     */
+    $_SESSION['sitter_uid'] = $sitterUid;
+
     $session->login($username);
 }
 
 	private function Logout() {
 		global $session, $database;
     unset($_SESSION['wid']);
+    // altfel un login normal facut imediat dupa ar mosteni flagul de sitter
+    unset($_SESSION['sitter_uid']);
     // actualizează statusul "activ" al utilizatorului
     $database->activeModify($database->escape($session->username), 1);
     // actualizează ultima activitate online

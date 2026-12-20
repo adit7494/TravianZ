@@ -1,18 +1,28 @@
 <?php
 
 #################################################################################
-## -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-                              ##
+##                -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-               ##
 ## --------------------------------------------------------------------------- ##
-## Project:     TravianZ (Refactor incremental)                                ##
-## File:        8.tpl                                                  		   ##
-## Description: Crop Plus 			                                           ##
-## Made by:     alq0rsan													   ##
-## Improved by: evader														   ##
-## Refactor by: Shadow 														   ##
-## 				                                                               ##
+##  Filename       : 12.tpl                                                    ##
+##  Type           : Plus - Activate Crop Bonus                                ##
+## --------------------------------------------------------------------------- ##
+##  Developed by   : alq0rsan & evader & Shadow                                ##
+## --------------------------------------------------------------------------- ##
+##  Contact        : cata7007@gmail.com                                        ##
+##  Project        : TravianZ                                                  ##
+##  URLs:          : https://travianz.org                                      ##
+##  GitHub         : https://github.com/Shadowss/TravianZ                      ##
+## --------------------------------------------------------------------------- ##
+##  License        : TravianZ Project                                          ##
+##  Copyright      : TravianZ (c) 2010-2026. All rights reserved.              ##
+## --------------------------------------------------------------------------- ##
 #################################################################################
 
-if($session->sit == 0) {
+// PERMISIUNI SITTER: cumparaturile cu aur.
+// Inlocuieste vechiul "$session->sit", care citea un flag din tabela online
+// scris cu INSERT IGNORE - deci nu se actualiza daca randul exista deja.
+// sitterCan() se bazeaza pe sesiune, deci e mereu corect.
+if($session->sitterCan(SITTER_PERM_GOLD)) {
     $uid  = (int)$session->uid;
     $wid  = (int)$village->wid;
     $now  = time();
@@ -28,7 +38,14 @@ if($session->sit == 0) {
     if(mysqli_affected_rows($database->dblink) == 1) {
         $session->gold -= $cost;
         $_SESSION['gold'] = $session->gold;
-        $session->b4 = ($session->b4 > $now ? $session->b4 : $now) + PLUS_PRODUCTION;
+        // Interogarea de mai sus a prelungit deja b4 in baza de date, atomic.
+        // Aici doar marcam bonusul ca activ in sesiune, ca pagina sa arate
+        // corect imediat, fara sa mai citim o data din baza.
+        //
+        // Session NU are proprietatea ->b4 (momentul expirarii sta in
+        // userarray, care e privat). Are insa ->bonus4, indicatorul public
+        // 0/1 pe care il foloseste restul interfetei.
+        $session->bonus4 = 1;
 
         // LOG pentru a2b2
         mysqli_query($database->dblink,

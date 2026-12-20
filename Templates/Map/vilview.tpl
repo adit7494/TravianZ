@@ -1,3 +1,27 @@
+<?php
+
+#################################################################################
+##              -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-                 ##
+## --------------------------------------------------------------------------- ##
+##  Filename       : vilview.tpl                         	                   ##
+##  Type           : In-Game Village View Backend                              ##
+## --------------------------------------------------------------------------- ##
+##  Developed by   : Dzoki & Advocaite & Donnchadh                             ##
+##  Refactored by  : Shadow & Ferywir									       ##
+##  Redesign by    : Shadow                                                    ##
+## --------------------------------------------------------------------------- ##
+##  Contact        : cata7007@gmail.com                                        ##
+##  Project        : TravianZ                                                  ##
+##  URLs:          : https://travianz.org                                      ##
+##  GitHub         : https://github.com/Shadowss/TravianZ                      ##
+## --------------------------------------------------------------------------- ##
+##  License        : TravianZ Project                                          ##
+##  Copyright      : TravianZ (c) 2010-2026. All rights reserved.              ##
+## --------------------------------------------------------------------------- ##
+#################################################################################
+
+?>
+
 <div id="content" class="map">
 <?php
 // ---------- 0. SETUP ----------
@@ -45,7 +69,7 @@ if ($isOasis) {
 
 // ---------- 3. HELPERE ----------
 function tribeName($t){
-    $m = array(1=>TRIBE1,2=>TRIBE2,3=>TRIBE3,4=>TRIBE4,5=>TRIBE5);
+    $m = array(1=>TRIBE1,2=>TRIBE2,3=>TRIBE3,4=>TRIBE4,5=>TRIBE5,6=>TRIBE6,7=>TRIBE7,8=>TRIBE8,9=>TRIBE9);
     return isset($m[$t])? $m[$t] : '';
 }
 function renderBonus($bonusData){
@@ -184,7 +208,7 @@ if($isOasis){
     } else {
         echo '&raquo; '.RAID.' '.$otext.' ('.BUILDRALLY.')';
     }
-    if($oasislink) echo '</td></tr><tr><td><a href="'.$oasislink.'">&raquo; Combat Simulator</a>';
+    if($oasislink) echo '</td></tr><tr><td><a href="'.$oasislink.'">&raquo; '.COMBAT_SIMULATOR.'</a>';
 } else {
     $total = count($database->getProfileVillages($session->uid));
     $need = ${'cp'.CP}[$total+1];
@@ -202,7 +226,16 @@ if($isOasis){
 }
 ?>
 </td></tr>
-<?php } elseif($basearray['occupied'] && $basearray['wref']!= $_SESSION['wid']){
+<?php
+/**
+ * FIX (PHP log): $_SESSION['wid'] se seteaza doar in paginile care
+ * primesc newdid in query string. karte.php insa poate ajunge aici
+ * doar cu ?d=X&c=Y (popup sat pe harta, fara newdid) - daca sesiunea
+ * n-a trecut inca prin nicio pagina cu newdid (ex. sesiune noua),
+ * cheia lipseste -> "Undefined array key wid". Fallback 0 (nu poate
+ * fi egal cu niciun wref real).
+ */
+} elseif($basearray['occupied'] && $basearray['wref']!= ($_SESSION['wid'] ?? 0)){
     $tbl = $isOasis? 'odata' : 'vdata';
     $qr = $database->dblink->query('SELECT owner FROM `'.TB_PREFIX.$tbl.'` WHERE wref='.(int)$d);
     $ownerId = $qr? $qr->fetch_assoc() : array('owner'=>0);

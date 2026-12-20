@@ -24,7 +24,8 @@ if($_GET['aid']) {
     $alidata = $database->getAlliance($aid);
     $aliusers = $database->getAllMember($aid);
     
-    if($alidata && $aliusers) {
+    if($alidata) {
+        $aliusers = $aliusers ?: array();
         $memberIDs = array_column($aliusers, 'id');
         $data = $database->getVSumField($memberIDs,"pop");
         $totalpop = 0;
@@ -111,7 +112,11 @@ if($_GET['aid']) {
 
 .members-table,.mini-table{width:100%;border-collapse:collapse;font-size:12px;}
 .members-table th,.mini-table th{background:#f0f0f0;padding:7px;border:1px solid #ddd;text-align:left;font-weight:bold;color:#333;}
-.members-table td,.mini-table td{padding:6px;border:1px solid #eee;}
+/* Culoarea era mostenita din tema intunecata a panoului - gri deschis pe
+   fundalul alb al cardului, practic ilizibil. O fixam explicit. */
+.members-table td,.mini-table td{padding:6px;border:1px solid #eee;color:#2b2b2b;}
+.mini-table td a{color:#1f6fb2;}
+.mini-table tr:hover td{background:#f7f9fc;}
 .members-table tr:hover{background:#f9fff0;}
 .members-table td.ra{width:30px;text-align:center;color:#888;}
 .members-table td.on{width:24px;text-align:center;}
@@ -134,29 +139,29 @@ if($_GET['aid']) {
     <div class="ali-head">
         <h1><span class="tag"><?php echo htmlspecialchars($alidata['tag']); ?></span> <?php echo htmlspecialchars($alidata['name']); ?></h1>
         <div class="stats">
-            <div>👑 Founder: <b><a href="?p=player&uid=<?php echo $alidata['leader']; ?>"><?php echo htmlspecialchars($founder); ?></a></b></div>
-            <div>👥 Members: <b><?php echo count($aliusers); ?>/<?php echo $maxMembers; ?></b></div>
-            <div>🏆 Points: <b><?php echo number_format($totalpop); ?></b></div>
+            <div><?php echo ADM_FOUNDER; ?><b><a href="?p=player&uid=<?php echo $alidata['leader']; ?>"><?php echo htmlspecialchars($founder); ?></a></b></div>
+            <div><?php echo ADM_MEMBERS; ?><b><?php echo count($aliusers); ?>/<?php echo $maxMembers; ?></b></div>
+            <div><?php echo ADM_POINTS; ?><b><?php echo number_format($totalpop); ?></b></div>
         </div>
     </div>
 
 <!-- ALLIANCE DETAILS -->
 <div class="card">
-    <h3>📋 Alliance Details</h3>
+    <h3><?php echo ADM_ALLIANCE_DETAILS; ?></h3>
     <div class="body">
         <table class="info-list">
-            <tr><th>Tag</th><td><?php echo htmlspecialchars($alidata['tag']); ?></td></tr>
-            <tr><th>Name</th><td><?php echo htmlspecialchars($alidata['name']); ?></td></tr>
-            <tr><th>Rank</th><td><b>#<?php echo $allianceRank; ?></b></td></tr>
-            <tr><th>Points</th><td><?php echo number_format($totalpop); ?></td></tr>
-            <tr><th>Capacity</th><td>
+            <tr><th><?php echo ADM_TAG; ?></th><td><?php echo htmlspecialchars($alidata['tag']); ?></td></tr>
+            <tr><th><?php echo ADM_NAME; ?></th><td><?php echo htmlspecialchars($alidata['name']); ?></td></tr>
+            <tr><th><?php echo ADM_RANK; ?></th><td><b>#<?php echo $allianceRank; ?></b></td></tr>
+            <tr><th><?php echo ADM_POINTS_2; ?></th><td><?php echo number_format($totalpop); ?></td></tr>
+            <tr><th><?php echo ADM_CAPACITY; ?></th><td>
                 <?php $now=count($aliusers); $cls=$now>=$maxMembers?'full':'ok'; ?>
                 <span class="badge-cap <?php echo $cls; ?>"><?php echo "$now/$maxMembers"; ?></span>
             </td></tr>
         </table>
 
         <div style="margin-top:12px;">
-            <b style="font-size:12px;">🛡 Alliance Positions</b>
+            <b style="font-size:12px;"><?php echo ADM_ALLIANCE_POSITIONS; ?></b>
             <div class="positions">
             <?php
             $sql = "SELECT * FROM ".TB_PREFIX."ali_permission WHERE alliance = $aid";
@@ -175,21 +180,57 @@ if($_GET['aid']) {
         </div>
 
         <div class="btn-row">
-            <a class="btn edit" href="?p=editAli&aid=<?php echo $alidata['id'];?>">✏ Edit Alliance</a>
-            <a class="btn del" href="?p=delAli&aid=<?php echo $alidata['id'];?>" onclick="return confirm('Delete alliance?')">🗑 Delete</a>
+            <a class="btn edit" href="?p=editAli&aid=<?php echo $alidata['id'];?>"><?php echo ADM_EDIT_ALLIANCE; ?></a>
+            <a class="btn del" href="?p=delAli&aid=<?php echo $alidata['id'];?>" onclick="return confirm('Delete alliance?')"><?php echo ADM_DELETE_2; ?></a>
         </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3><?php echo ADM_ALLIANCE_BONUSES; ?></h3>
+    <div class="body" style="overflow-x:auto;">
+        <?php require_once __DIR__ . '/../../GameEngine/AllianceBonus.php'; ?>
+        <?php if (AllianceBonus::enabled()): ?>
+        <table class="mini-table">
+            <thead><tr><th><?php echo ALLYBONUS_TAB; ?></th><th><?php echo ALLYBONUS_LEVEL; ?></th><th><?= ADM_BONUS ?></th><th><?= ADM_TAB_POOL ?></th><th><?php echo ADM_STATUS; ?></th></tr></thead>
+            <tbody>
+            <?php foreach ((new AllianceBonus())->getState($aid) as $btype => $bonus):
+                $bonusType = AllianceBonus::types()[$btype];
+            ?>
+                <tr>
+                    <td><?php echo htmlspecialchars(constant($bonusType['lang'])); ?></td>
+                    <td><?php echo $bonus['level'] . '/' . AllianceBonus::MAX_LEVEL; ?></td>
+                    <td><?php echo AllianceBonus::percentFor($btype, $bonus['level']); ?>%</td>
+                    <td><?php echo number_format($bonus['pool']); ?></td>
+                    <td><?php
+                        if ($bonus['level'] >= AllianceBonus::MAX_LEVEL) {
+                            echo ALLYBONUS_MAXED;
+                        } elseif ($bonus['upgrade_end'] > 0) {
+                            echo ALLYBONUS_UNLOCKING . ' ' . ($bonus['level'] + 1) . ' — ' . date('d.m.Y H:i:s', $bonus['upgrade_end']);
+                        } else {
+                            echo ALLYBONUS_NEXT . ': ' . number_format(AllianceBonus::costFor($bonus['level']));
+                        }
+                    ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+        <div class="btn-row"><a class="btn edit" href="?p=editAli&amp;aid=<?php echo $aid; ?>"><?php echo ADM_EDIT_ALLIANCE; ?></a></div>
+        <?php else: ?>
+            <p>Alliance bonuses are disabled or their database table is unavailable.</p>
+        <?php endif; ?>
     </div>
 </div>
 
 <!-- ALLIANCE DESCRIPTION - ACUM SUB DETAILS -->
 <div class="card">
-    <h3>📖 Alliance Description</h3>
+    <h3><?php echo ADM_ALLIANCE_DESCRIPTION; ?></h3>
     <div class="body"><div class="desc-box" style="min-height:120px;"><?php echo nl2br(htmlspecialchars($alidata['desc'])); ?></div></div>
 </div>
 
 <!-- ALLIANCE NOTICE - ACUM SUB DESCRIPTION -->
 <div class="card">
-    <h3>📢 Alliance Notice</h3>
+    <h3><?php echo ADM_ALLIANCE_NOTICE; ?></h3>
     <div class="body"><div class="desc-box"><?php echo nl2br(htmlspecialchars($alidata['notice'])); ?></div></div>
 </div>
 
@@ -198,7 +239,7 @@ if($_GET['aid']) {
         <h3>👥 Members (<?php echo count($aliusers); ?>)</h3>
         <div class="body" style="padding:0;">
             <table class="members-table">
-                <thead><tr><th>#</th><th>Player</th><th>Population</th><th>Villages</th><th></th></tr></thead>
+                <thead><tr><th>#</th><th><?php echo ADM_PLAYER_2; ?></th><th><?php echo ADM_POPULATION; ?></th><th><?php echo ADM_VILLAGES; ?></th><th></th></tr></thead>
                 <tbody>
                 <?php
                 $rank=0;
@@ -228,16 +269,33 @@ if($_GET['aid']) {
 
 <!-- NEWS - FULL WIDTH -->
 <div class="card">
-    <h3>📰 Alliance News</h3>
+    <h3><?php echo ADM_ALLIANCE_NEWS; ?></h3>
     <div class="body" style="padding:0;max-height:300px;overflow:auto;">
         <table class="mini-table">
-            <thead><tr><th>Event</th><th style="width:130px;">Time</th></tr></thead>
+            <thead><tr><th><?php echo ADM_EVENT; ?></th><th style="width:130px;"><?php echo ADM_TIME; ?></th></tr></thead>
             <tbody>
             <?php
             $sql = "SELECT * FROM ".TB_PREFIX."ali_log WHERE aid = $aid ORDER BY date DESC LIMIT 50";
             $result = mysqli_query($GLOBALS["link"], $sql);
             while($row = mysqli_fetch_assoc($result)){
+                /**
+                 * Noutatile se pastreaza in baza de date ca simboluri, nu ca text:
+                 *     {{MSG_NEWS_JOINED|%3Ca%20href%3D...}}
+                 * ca sa poata fi afisate in limba fiecarui cititor.
+                 *
+                 * BUG REPARAT: aici lipsea extinderea, deci se afisa simbolul brut.
+                 * Iar rescrierea linkurilor se facea INAINTE de extindere, cand ele
+                 * erau inca ascunse (codificate URL) in argumentele simbolului -
+                 * deci nu prindea nimic.
+                 *
+                 * Ordinea corecta: intai extindem, apoi rescriem linkurile.
+                 */
                 $comment = html_entity_decode($row['comment']);
+
+                if (function_exists('tz_expand_report')) {
+                    $comment = tz_expand_report($comment);
+                }
+
                 $comment = preg_replace('/<a href="spieler\.php\?uid=(\d+)">([^<]+)<\/a>/i', '<a href="admin.php?p=player&uid=$1">$2</a>', $comment);
                 $comment = strip_tags($comment, '<a>');
                 echo '<tr><td>'.$comment.'</td><td>'.date('d.m.Y H:i', $row['date']).'</td></tr>';
@@ -250,10 +308,10 @@ if($_GET['aid']) {
 
 <!-- DIPLOMACY - FULL WIDTH -->
 <div class="card">
-    <h3>🤝 Diplomacy</h3>
+    <h3><?php echo ADM_DIPLOMACY; ?></h3>
     <div class="body" style="padding:0;">
         <table class="mini-table">
-            <thead><tr><th>Alliance</th><th>Type</th><th style="width:60px;">Status</th></tr></thead>
+            <thead><tr><th><?php echo ADMIN_ALLIANCE; ?></th><th><?php echo ADM_TYPE; ?></th><th style="width:60px;"><?php echo ADM_STATUS; ?></th></tr></thead>
             <tbody>
             <?php
             $sql = "SELECT * FROM ".TB_PREFIX."diplomacy WHERE alli1 = $aid OR alli2 = $aid ORDER BY accepted DESC";

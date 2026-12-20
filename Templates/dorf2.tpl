@@ -49,19 +49,19 @@ if (!function_exists('getFieldData')) {
 if ($building->walling()) {
 
     $wtitle = Building::procResType($building->walling()) .
-              " Level " .
+              ' ' . LEVEL . ' ' .
               (int)$village->resarray['f40'];
 
 } else {
 
     if ((int)$village->resarray['f40'] === 0) {
 
-        $wtitle = "Outer building site";
+        $wtitle = CITYWALL . ' - ' . TZ_BUILDING_SITE;
 
     } else {
 
         $wtitle = Building::procResType($village->resarray['f40t'], 0) .
-                  " Level " .
+                  ' ' . LEVEL . ' ' .
                   (int)$village->resarray['f40'];
     }
 }
@@ -138,7 +138,7 @@ for ($t = 19; $t <= 39; $t++) {
             if ((int)$village->resarray['f99'] > 0) {
 
                 $title = Building::procResType(40) .
-                         " Level " .
+                         ' ' . LEVEL . ' ' .
                          (int)$village->resarray['f99'];
 
             } else {
@@ -161,15 +161,15 @@ for ($t = 19; $t <= 39; $t++) {
     if ($field['type'] > 0) {
 
         $title = Building::procResType($field['type']) .
-                 " Level " .
+                 ' ' . LEVEL . ' ' .
                  $field['level'];
 
     } else {
 
-        $title = "Building site";
+        $title = TZ_BUILDING_SITE;
 
         if ($t == 39 && $field['level'] == 0) {
-            $title = "Rally Point building site";
+            $title = RALLYPOINT . ' - ' . TZ_BUILDING_SITE;
         }
     }
 
@@ -204,24 +204,25 @@ for ($t = 19; $t <= 39; $t++) {
 
 <?php
 /**
- * Tribul roman nu are postfix CSS
+ * Sufixul graficii satului per trib (galii nu au postfix).
+ * Triburile 6-9 folosesc grafica existenta cea mai apropiata pana la imagini dedicate.
+ * Nota: versiunea veche muta $session->tribe pentru gali - eliminat (efect secundar global).
  */
-if ($session->tribe == 3) {
-    $session->tribe = '';
-}
+$vmapSuffix = [1 => '1', 2 => '2', 3 => '', 4 => '1', 5 => '1', 6 => '6', 7 => '7', 8 => '8', 9 => '9'];
+$suffix = isset($vmapSuffix[$session->tribe]) ? $vmapSuffix[$session->tribe] : '1';
 
 /**
  * Determină clasa hărții
  */
 if ($building->walling()) {
 
-    $vmapc = "d2_1" . $session->tribe;
+    $vmapc = "d2_1" . $suffix;
 
 } else {
 
     $vmapc = ((int)$village->resarray['f40'] === 0)
         ? "d2_0"
-        : "d2_1" . $session->tribe;
+        : "d2_1" . $suffix;
 }
 ?>
 
@@ -250,14 +251,14 @@ for ($i = 1; $i <= 20; $i++) {
 
     $field = getFieldData($village->resarray, $fieldId);
 
-    $text = "Building site";
+    $text = TZ_BUILDING_SITE;
     $img  = "iso";
 
     // Clădire existentă
     if ($field['type'] != 0) {
 
         $text = Building::procResType($field['type']) .
-                " Level " .
+                ' ' . LEVEL . ' ' .
                 $field['level'];
 
         $img = "g" . $field['type'];
@@ -275,7 +276,7 @@ for ($i = 1; $i <= 20; $i++) {
                 $img = 'g' . (int)$job['type'] . 'b';
 
                 $text = Building::procResType($job['type']) .
-                        " Level " .
+                        ' ' . LEVEL . ' ' .
                         $field['level'];
 
                 break;
@@ -335,20 +336,20 @@ if ((int)$village->resarray['f39'] == 0) {
 
         echo '<img src="img/x.gif"
                    class="dx1 g16b"
-                   alt="Rally Point Level ' . (int)$village->resarray['f39'] . '" />';
+                   alt="' . safeHTML(RALLYPOINT . ' ' . LEVEL) . ' ' . (int)$village->resarray['f39'] . '" />';
 
     } else {
 
         echo '<img src="img/x.gif"
                    class="dx1 g16e"
-                   alt="Rally Point building site" />';
+                   alt="' . safeHTML(RALLYPOINT . ' - ' . TZ_BUILDING_SITE) . '" />';
     }
 
 } else {
 
     echo '<img src="img/x.gif"
                class="dx1 g16"
-               alt="Rally Point Level ' . (int)$village->resarray['f39'] . '" />';
+               alt="' . safeHTML(RALLYPOINT . ' ' . LEVEL) . ' ' . (int)$village->resarray['f39'] . '" />';
 }
 ?>
 
@@ -363,28 +364,43 @@ if (
 
     $wwLevel = (int)$village->resarray['f99'];
 
+    /**
+     * Stil de Minune propriu fiecarui trib.
+     *
+     * Adaugam o clasa suplimentara (.wwt1 ... .wwt9) peste cea de nivel. In CSS
+     * combinatia are prioritate mai mare, deci suprascrie imaginea, inaltimea si
+     * pozitia.
+     *
+     * FALLBACK: clasa se pune DOAR daca tribul chiar are imaginile pe disc.
+     * Pentru triburile fara arta proprie nu se adauga nimic, iar minunea ramane
+     * cea originala. Cand adaugi imagini pentru un trib nou, e de ajuns sa pui
+     * fisierele in gpack/<pachet>/img/g/ww/t<trib>/ si regulile in CSS.
+     */
+    include_once('GameEngine/Data/ww_tribe.php');
+    $wwClass = tz_ww_tribe_class($village->owner_tribe ?? $session->tribe ?? 0);
+
     if ($wwLevel >= 0 && $wwLevel <= 19) {
-        echo '<img class="ww g40" src="img/x.gif" alt="Worldwonder">';
+        echo '<img class="ww g40' . $wwClass . '" src="img/x.gif" alt="Worldwonder">';
     }
 
     if ($wwLevel >= 20 && $wwLevel <= 39) {
-        echo '<img class="ww g40_1" src="img/x.gif" alt="Worldwonder">';
+        echo '<img class="ww g40_1' . $wwClass . '" src="img/x.gif" alt="Worldwonder">';
     }
 
     if ($wwLevel >= 40 && $wwLevel <= 59) {
-        echo '<img class="ww g40_2" src="img/x.gif" alt="Worldwonder">';
+        echo '<img class="ww g40_2' . $wwClass . '" src="img/x.gif" alt="Worldwonder">';
     }
 
     if ($wwLevel >= 60 && $wwLevel <= 79) {
-        echo '<img class="ww g40_3" src="img/x.gif" alt="Worldwonder">';
+        echo '<img class="ww g40_3' . $wwClass . '" src="img/x.gif" alt="Worldwonder">';
     }
 
     if ($wwLevel >= 80 && $wwLevel <= 99) {
-        echo '<img class="ww g40_4" src="img/x.gif" alt="Worldwonder">';
+        echo '<img class="ww g40_4' . $wwClass . '" src="img/x.gif" alt="Worldwonder">';
     }
 
     if ($wwLevel == 100) {
-        echo '<img class="ww g40_5" src="img/x.gif" alt="Worldwonder">';
+        echo '<img class="ww g40_5' . $wwClass . '" src="img/x.gif" alt="Worldwonder">';
     }
 }
 ?>

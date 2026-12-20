@@ -23,7 +23,7 @@ include_once("../GameEngine/Technology.php");
 include_once("../GameEngine/Message.php");
 
 $bid = isset($_GET['bid'])? (int)$_GET['bid'] : 0;
-$search = isset($_GET['q'])? $database->escape($_GET['q']) : '';
+$search = (string)($_GET['q'] ?? '');
 $filter = isset($_GET['f'])? $_GET['f'] : 'all';
 $page = max(1, (int)($_GET['page']?? 1));
 $limit = 50;
@@ -32,10 +32,11 @@ $offset = ($page-1)*$limit;
 // ---- SINGLE REPORT - PĂSTRĂM VIZUALIZAREA CLASICĂ ----
 if($bid > 0){
     $rep = $database->getNotice2($bid);
-    if(!$rep) die("Report ID $bid doesn't exist!");
+    if(!$rep) die(sprintf(ADM_LOOKUP_REPORT_MISSING,$bid));
     $isAdmin = true;
-    $message = new Message();
-    $message->readingNotice = $rep;
+    // Archived entries retain their original notice type in the archive column.
+    if ((int)$rep['ntype'] === 9) $rep['ntype'] = (int)$rep['archive'];
+    $message = new Message($rep);
    ?>
     <link href="../<?php echo GP_LOCATE;?>lang/en/lang.css?f4b7d" rel="stylesheet" type="text/css">
     <link href="../<?php echo GP_LOCATE;?>lang/en/compact.css?f4b7i" rel="stylesheet" type="text/css">
@@ -54,9 +55,9 @@ if($bid > 0){
     #content.reports td { font-weight:600 !important; }
     </style>
     <div style="max-width:900px;margin:20px auto">
-      <a href="?p=report" style="font-size:12px">← Back to reports</a>
+      <a href="?p=report" style="font-size:12px"><?php echo ADM_BACK_TO_REPORTS; ?></a>
       <div id="content" class="reports" style="margin-top:10px">
-        <h1>Report</h1>
+        <h1><?php echo ADM_REPORT; ?></h1>
         <?php include("../Templates/Notice/".$message->getReportType($rep['ntype']).".tpl");?>
       </div>
     </div>
@@ -65,26 +66,32 @@ if($bid > 0){
 }
 
 // ---- LISTA RAPOARTE CU FILTRE ----
-$where = "1";
-if($search) $where.= " AND (n1 LIKE '%$search%' OR n2 LIKE '%$search%')";
-
-$filterMap = [
-    'attacks' => "ntype IN (2,9)", // attack + artefact attack
-    'defences' => "ntype IN (3)",
-    'scouts' => "ntype IN (4,14)",
-    'trades' => "ntype IN (5)"
+$groups = [
+    'attacks'=>[1,2,3], 'defences'=>[4,5,6,7,15,16,17], 'scouts'=>[18,19,20,21], 'trades'=>[10,11,12,13,14]
 ];
-if(isset($filterMap[$filter])) $where.= " AND ".$filterMap[$filter];
+$badges = [8=>['reinforcement',REINFORCEMENT],24=>['settlement',ADM_TAB_SETTLE],25=>['settlement',ADM_TAB_SETTLE],
+    26=>['adventure',HERO_ADV_MOV_SHORT],27=>['auction',ADM_AUCTION]];
+$groupBadges = ['attacks'=>['attack',ATTACK],'defences'=>['defence',ADM_DEFENCE_2],
+    'scouts'=>['scout',SCOUTING],'trades'=>['trade',ADM_TAB_TRADES]];
+foreach ($groups as $group=>$types) foreach ($types as $type) $badges[$type]=$groupBadges[$group];
 
-$total = $database->query("SELECT COUNT(*) c FROM ".TB_PREFIX."ndata WHERE $where")->fetch_assoc()['c'];
-$reps = $database->query("SELECT * FROM ".TB_PREFIX."ndata WHERE $where ORDER BY time DESC LIMIT $offset,$limit")->fetch_all(MYSQLI_ASSOC);
-
-$typeNames = [1=>'reinforcement',2=>'attack',3=>'defence',4=>'scout',5=>'trade',6=>'wonder',7=>'settlement',8=>'oasis',9=>'artefact',10=>'adventure',14=>'spy'];
+$where = '1';
+$params = [];
+if ($search !== '') {
+    $where .= ' AND topic LIKE ?';
+    $params[] = '%'.$search.'%';
+}
+if (isset($groups[$filter])) {
+    $where .= ' AND (CASE WHEN ntype=9 THEN archive ELSE ntype END) IN ('.implode(',',$groups[$filter]).')';
+}
+$table = TB_PREFIX.'ndata';
+$total = $database->dblink->execute_query("SELECT COUNT(*) FROM $table WHERE $where",$params)->fetch_row()[0];
+$reps = $database->dblink->execute_query("SELECT * FROM $table WHERE $where ORDER BY time DESC,id DESC LIMIT $offset,$limit",$params)->fetch_all(MYSQLI_ASSOC);
 ?>
 <style>
 .reports-wrap{max-width:1100px;margin:20px auto;font-family:Verdana;color:#222}
 .reports-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
-.reports-head h1{margin:0;font-size:18px;color:#111}
+.reports-head h1{margin:0;font-size:18px;color:#ffffff}
 .filters{display:flex;gap:6px}
 .filters a{padding:6px 10px;border:1px solid #ddd;background:#f7f7f7;border-radius:4px;font-size:12px;text-decoration:none;color:#333}
 .filters a.active{background:#333;color:#fff;border-color:#333}
@@ -107,25 +114,26 @@ $typeNames = [1=>'reinforcement',2=>'attack',3=>'defence',4=>'scout',5=>'trade',
 
 <div class="reports-wrap">
   <div class="reports-head">
-    <h1>📜 Players Reports (<?php echo number_format($total);?>)</h1>
+    <h1>📜 <?= ADMIN_PLAYERS_REPORT ?> (<?php echo number_format($total);?>)</h1>
     <div class="filters">
-      <?php foreach(['all'=>'All','attacks'=>'Attacks','defences'=>'Defences','scouts'=>'Scouts','trades'=>'Trades'] as $k=>$v){?>
+      <?php foreach(['all'=>ADM_ALL,'attacks'=>ATTACK,'defences'=>ADM_DEFENCE_2,'scouts'=>SCOUTING,'trades'=>ADM_TAB_TRADES] as $k=>$v){?>
         <a href="?p=report&f=<?php echo $k;?>&q=<?php echo urlencode($search);?>" class="<?php echo $filter==$k?'active':'';?>"><?php echo $v;?></a>
       <?php }?>
     </div>
     <form class="search-box" method="get">
       <input type="hidden" name="p" value="report">
       <input type="hidden" name="f" value="<?php echo htmlspecialchars($filter);?>">
-      <input type="text" name="q" placeholder="Search..." value="<?php echo htmlspecialchars($search);?>">
+      <input type="text" name="q" placeholder="<?php echo ADM_SEARCH_PH; ?>" value="<?php echo htmlspecialchars($search);?>">
     </form>
   </div>
 
   <div class="reports-grid">
     <?php foreach($reps as $r){
-        $type = $typeNames[$r['ntype']]?? 'report';
+        $kind = (int)$r['ntype'] === 9 ? (int)$r['archive'] : (int)$r['ntype'];
+        [$type,$label] = $badges[$kind] ?? ['report',ADM_REPORT];
         $user = $database->getUserField($r['uid'],'username',0);
         $time = date('d.m H:i',$r['time']);
-        $preview = strip_tags($r['topic']?? $r['n1'].' '.$r['n2']);
+        $preview = strip_tags(tz_loc_topic($r['topic'] ?? ''));
         $preview = mb_substr($preview,0,80);
   ?>
     <a href="?p=report&bid=<?php echo $r['id'];?>" style="text-decoration:none;color:inherit">
@@ -136,8 +144,8 @@ $typeNames = [1=>'reinforcement',2=>'attack',3=>'defence',4=>'scout',5=>'trade',
         </div>
         <div class="rep-body"><?php echo htmlspecialchars($preview);?>...</div>
         <div class="rep-foot">
-          <span class="badge <?php echo $type;?>"><?php echo $type;?></span>
-          <span style="color:#666">view →</span>
+          <span class="badge <?php echo $type;?>"><?= $label ?></span>
+          <span style="color:#666"><?php echo ADM_VIEW_ARROW; ?></span>
         </div>
       </div>
     </a>

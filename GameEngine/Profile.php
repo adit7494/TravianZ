@@ -3,21 +3,21 @@
 #################################################################################
 ##              -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-                 ##
 ## --------------------------------------------------------------------------- ##
-##  Filename       Profile.php                                                 ##
-##  Filename:      Account.php                                                 ##
-##  Developed by:  Dzoki		                                               ##
-##  Refactored by: Shadow (cata7007@gmail.com)								   ##
-##  License:       TravianZ Project                                            ##
-##  Copyright:     TravianZ (c) 2010-2026. All rights reserved.                ##
-##  URLs:          https://travianz.org                                        ##
-##                 https://github.com/Shadowss/TravianZ                        ##
-##                                                                             ##
-##  Refactor notes (2026):                                                     ##
-##  - Incremental optimization (no logic changes)                              ##
-##  - Reduced repeated calls / minor optimizations                             ##
-##  - Added lightweight per-request caching                                    ##
-##  - Improved readability + structure                                         ##
-##  - PHP 7+ compatible                                                        ##
+##  Filename       : Profile.php                      	                       ##
+##  Type           : Profile System Backend                                    ##
+## --------------------------------------------------------------------------- ##
+##  Developed by   : Dzoki           			                               ##
+##  Refactored by  : Shadow & Ferywir									       ##
+##  Thanks to      : ronix, InCube, Akakori, Elmar & Kirilloid                 ##
+## --------------------------------------------------------------------------- ##
+##  Contact        : cata7007@gmail.com                                        ##
+##  Project        : TravianZ                                                  ##
+##  URLs:          : https://travianz.org                                      ##
+##  GitHub         : https://github.com/Shadowss/TravianZ                      ##
+## --------------------------------------------------------------------------- ##
+##  License        : TravianZ Project                                          ##
+##  Copyright      : TravianZ (c) 2010-2026. All rights reserved.              ##
+## --------------------------------------------------------------------------- ##
 #################################################################################
 
 class Profile {
@@ -30,8 +30,36 @@ class Profile {
 		'villages'  => []
 	];
 
+	/**
+	 * Sesiunea curenta e a unui sitter?
+	 * Verificat defensiv, ca Profile.php sa mearga si daca ajunge intr-un
+	 * context unde $session inca nu e initializat.
+	 */
+	private function isSitter() {
+		global $session;
+
+		return isset($session) && is_object($session)
+			&& method_exists($session, 'isSitterSession')
+			&& $session->isSitterSession();
+	}
+
 	public function procProfile($post) {
 		global $session;
+
+		/**
+		 * RESTRICTIE SITTER - al doilea nivel, cel care conteaza.
+		 *
+		 * spieler.php blocheaza deja accesul la taburi, dar aceasta metoda e
+		 * punctul unic prin care trec TOATE formularele de profil (p1..p5:
+		 * descriere, preferinte, cont, parola, vacanta). Un sitter putea
+		 * trimite POST-ul direct catre spieler.php, fara sa deschida tabul.
+		 *
+		 * Aici se opreste definitiv: un sitter nu modifica setarile
+		 * proprietarului, indiferent pe unde intra.
+		 */
+		if ($this->isSitter()) {
+			return;
+		}
 
 		if (isset($post['ft'])) {
 			switch ($post['ft']) {
@@ -97,10 +125,20 @@ class Profile {
 		unset($_SESSION[$cacheKeyUser]);
 
 		// Game language.
-		$allowed = ['en', 'fr', 'it', 'ro', 'zh'];
+		//
+		// Lista NU mai e scrisa de mana: se accepta orice limba care are fisier
+		// in GameEngine/Lang/. Inainte, adaugarea unei limbi noi cerea si o
+		// modificare aici, altfel alegerea jucatorului era respinsa in tacere -
+		// exact ce s-a intamplat cu spaniola.
+		//
+		// Tiparul e acelasi cu cel din panou (editServerSet): doua litere mici
+		// si fisierul sa existe. Verificarea pe nume opreste orice incercare de
+		// a iesi din folder.
 		if (!empty($post['lang'])) {
 			$lang = strtolower(trim($post['lang']));
-			if (in_array($lang, $allowed, true)) {
+
+			if (preg_match('/^[a-z]{2}$/', $lang)
+				&& is_file(__DIR__ . '/Lang/' . $lang . '.php')) {
 				$database->updateUserField($session->uid, "lang", $lang, 1);
 				$_SESSION['lang'] = $lang;
 				$session->userinfo['lang'] = $lang;
@@ -204,6 +242,21 @@ class Profile {
 	}
 
 	public function procSpecial($get) {
+
+		/**
+		 * Aceleasi motive ca la procProfile(). Actiunile de aici sunt chiar mai
+		 * sensibile, fiindca se declanseaza prin simplu GET:
+		 *   e=2 removeMeSit    - se scoate ca sitter de pe un cont
+		 *   e=3 removeSitter   - sterge un sitter al proprietarului (deci un
+		 *                        sitter l-ar fi putut elimina pe celalalt, sau
+		 *                        pe sine, ca sa scape de urme)
+		 *   e=4 cancelDeleting - anuleaza stergerea contului proprietarului
+		 * Niciuna nu are ce cauta intr-o sesiune de sitter.
+		 */
+		if ($this->isSitter()) {
+			return;
+		}
+
 		if (isset($get['e'])) {
 			switch ($get['e']) {
 				case 2:
@@ -252,6 +305,34 @@ class Profile {
         if (!isset($post['dname' . $i])) continue;
         $newName = trim($post['dname' . $i]);
         if ($newName === '') continue;
+
+        /**
+         * FIX SECURITATE (XSS stocat): numele satului nu era validat deloc.
+         * Un jucator putea sa-si numeasca satul "<script>...</script>", iar
+         * numele se afiseaza in rapoarte de lupta, pe harta si in listele de
+         * sate - deci codul se executa in browserul altor jucatori.
+         *
+         * Permise: litere, cifre, punct, liniuta, underscore, paranteze
+         * rotunde si drepte, plus spatii simple intre grupuri.
+         *
+         * Parantezele sunt sigure aici: nu au niciun inteles in HTML, iar
+         * numele satelor nu trec prin BBCode (acesta se aplica doar pe
+         * descrierile de profil si pe forum), deci un sat numit "[b]x[/b]"
+         * se afiseaza ca atare, nu ingrosat. Raman excluse < > & " ',
+         * adica exact caracterele care ar putea sparge HTML-ul.
+         */
+        if (function_exists('mb_strlen')) {
+            if (mb_strlen($newName, 'UTF-8') > 25) {
+                $newName = mb_substr($newName, 0, 25, 'UTF-8');
+            }
+        } elseif (strlen($newName) > 25) {
+            $newName = substr($newName, 0, 25);
+        }
+
+        if (!preg_match('/^[\p{L}\p{N}._\-\[\]()]+(?: [\p{L}\p{N}._\-\[\]()]+)*$/u', $newName)) {
+            continue;   // nume respins, satul isi pastreaza numele vechi
+        }
+
         $database->setVillageName($varray[$i]['wref'], $newName);
     }
 
@@ -269,10 +350,28 @@ class Profile {
 	private function gpack($post) {
 		global $database, $session;
 
+		$chosen = trim((string) $post['custom_url']);
+
+		// Acceptam doar pachete locale reale: "gpack/<nume>/" cu travian.css pe
+		// disc. Fara verificare, o cale gresita (sau trimisa manual) ar lasa
+		// jucatorul cu o pagina fara stiluri, din care nu mai poate reveni.
+		$isLocalPack = (bool) preg_match('#^gpack/[A-Za-z0-9_\-]+/$#', $chosen)
+			&& is_file(__DIR__ . '/../' . $chosen . 'travian.css');
+
+		// Sirul gol inseamna "inapoi la pachetul serverului" si e mereu permis.
+		if ($chosen !== '' && !$isLocalPack) {
+			header("Location: spieler.php?s=4");
+			exit;
+		}
+
 		$database->gpack(
 			$database->RemoveXSS($session->uid),
-			$database->RemoveXSS($post['custom_url'])
+			$database->RemoveXSS($chosen)
 		);
+
+		// Sesiunea trebuie sa reflecte imediat alegerea: config.php citeste de
+		// acolo, iar fara asta pachetul nou s-ar aplica abia dupa o relogare.
+		$_SESSION['gpack'] = $chosen;
 
 		// Invalidate the 30s session user-cache (see Session::PopulateVar) so the
 		// new graphics pack applies immediately, without a re-login.
@@ -392,6 +491,31 @@ class Profile {
 			}
 		}
 
+		/**
+		 * Transforma un set de casute bifate intr-o masca de biti.
+		 *
+		 * Acceptam doar valorile din SITTER_PERM_ALL: orice altceva venit prin
+		 * POST e ignorat, ca un jucator sa nu-si poata inventa biti noi.
+		 * Un array gol inseamna "niciun drept" - stare perfect valida, deci NU
+		 * cadem pe SITTER_PERM_ALL cand lipseste continutul.
+		 */
+		$sitterMaskFromPost = function ($raw) {
+
+			$mask = 0;
+
+			if (is_array($raw)) {
+				foreach ($raw as $bit) {
+					$bit = (int) $bit;
+
+					if ($bit > 0 && ($bit & SITTER_PERM_ALL) === $bit) {
+						$mask |= $bit;
+					}
+				}
+			}
+
+			return $mask;
+		};
+
 		// Sitter assignment
 		if (!empty($post['v1'])) {
 
@@ -402,13 +526,53 @@ class Profile {
 
 			} else if ($sitid != $session->uid) {
 
+				// permisiunile cu care intra noul sitter
+				$newPerm = $sitterMaskFromPost($post['perm_new'] ?? null);
+
 				if ($session->userinfo['sit1'] == 0) {
 					$database->updateUserField($session->uid, "sit1", $sitid, 1);
+					$database->updateUserField($session->uid, "sit1_perm", $newPerm, 1);
 
 				} else if ($session->userinfo['sit2'] == 0) {
 					$database->updateUserField($session->uid, "sit2", $sitid, 1);
+					$database->updateUserField($session->uid, "sit2_perm", $newPerm, 1);
 				}
 			}
+		}
+
+		/**
+		 * Actualizarea permisiunilor pentru sitterii deja existenti.
+		 *
+		 * Casutele sunt in acelasi formular cu restul setarilor de cont, deci
+		 * ajung aici la orice salvare. Scriem doar pentru sloturile ocupate -
+		 * altfel am seta permisiuni pentru un sitter inexistent.
+		 *
+		 * Atentie: casutele nebifate NU se trimit prin POST. De aceea ne uitam
+		 * dupa cheia campului, nu dupa continutul ei: daca perm1 lipseste cu
+		 * totul inseamna ca formularul nu continea sectiunea (nu ca sitterul
+		 * si-a pierdut toate drepturile).
+		 */
+		foreach (array(1 => 'sit1', 2 => 'sit2') as $slot => $key) {
+
+			if ((int) $session->userinfo[$key] === 0) {
+				continue;
+			}
+
+			$field = 'perm' . $slot;
+
+			// slotul e afisat in formular doar cand e ocupat; daca butonul de
+			// salvare a fost apasat, campul exista chiar si gol (vezi hidden-ul
+			// din account.tpl)
+			if (!isset($post[$field . '_sent'])) {
+				continue;
+			}
+
+			$database->updateUserField(
+				$session->uid,
+				$key . '_perm',
+				$sitterMaskFromPost($post[$field] ?? null),
+				1
+			);
 		}
 
 		// Persist errors if any
@@ -432,10 +596,19 @@ class Profile {
 	private function removeSitter($get) {
 		global $database, $session;
 
-		if ($get['a'] == $session->checker) {
+		// UM-W1: validam type in {1,2} inainte de a-l folosi in numele coloanei
+		// (sit1/sit2). DB escapeaza campul, deci nu era injectabil, dar un type
+		// invalid ar fi tintit o coloana inexistenta.
+		$type = isset($get['type']) ? (int)$get['type'] : 0;
+		if ($type !== 1 && $type !== 2) {
+			header("Location: spieler.php?s=" . $get['s']);
+			exit;
+		}
 
-			if ($session->userinfo['sit' . $get['type']] == $get['id']) {
-				$database->updateUserField($session->uid, "sit" . $get['type'], 0, 1);
+		if (hash_equals((string) $session->checker, (string) ($get['a'] ?? ''))) {
+
+			if ($session->userinfo['sit' . $type] == $get['id']) {
+				$database->updateUserField($session->uid, "sit" . $type, 0, 1);
 				// Invalidate the 30s session user-cache (see Session::PopulateVar) so the
 				// removed sitter disappears immediately, without a re-login.
 				unset($_SESSION['cache_user_' . ($_SESSION['username'] ?? '')]);
@@ -466,7 +639,7 @@ class Profile {
 	private function removeMeSit($get) {
 		global $database, $session;
 
-		if ($get['a'] == $session->checker) {
+		if (hash_equals((string) $session->checker, (string) ($get['a'] ?? ''))) {
 			$database->removeMeSit($get['id'], $session->uid);
 			$session->changeChecker();
 		}

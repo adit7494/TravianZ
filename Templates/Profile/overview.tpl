@@ -137,7 +137,7 @@ if ($displayarray['vac_mode'] == 1)
 
 <?php
 if ($displayarray['access'] == BANNED) {
-    echo "<tr><td colspan='2'><center><b>".BANNED."</b></center></td></tr>";
+    echo "<tr><td colspan='2'><center><b>BANNED</b></center></td></tr>";
 }
 ?>
 
@@ -150,8 +150,13 @@ if ($displayarray['access'] == BANNED) {
     <th><?php echo TRIBE; ?></th>
     <td>
         <?php
-        $tribeArrays = [TRIBE1, TRIBE2, TRIBE3, TRIBE4, TRIBE5];
-        echo $tribeArrays[$displayarray['tribe'] - 1];
+        $tribeArrays = [TRIBE1, TRIBE2, TRIBE3, TRIBE4, TRIBE5, TRIBE6, TRIBE7, TRIBE8, TRIBE9];
+
+        // Un cont fara trib (tribe = 0, de exemplu conturile de sistem sau unul
+        // inca neinregistrat complet) dadea indexul -1.
+        $tribeIndex = (int) ($displayarray['tribe'] ?? 0) - 1;
+
+        echo isset($tribeArrays[$tribeIndex]) ? $tribeArrays[$tribeIndex] : '';
         ?>
     </td>
 </tr>

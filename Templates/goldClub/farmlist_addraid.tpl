@@ -36,7 +36,7 @@ if ($action === 'addSlot' && $lid) {
         for ($i = 1; $i <= 6; $i++) {
             $unitId = $i + $tribeOffset;
 
-            if (!in_array($unitId, [4, 14, 23])) {
+            if (!in_array($unitId, [4, 14, 23, 44, 52, 64, 74, 82])) {
                 $troops += (int)($_POST['t'.$i] ?? 0);
             }
         }
@@ -102,7 +102,7 @@ if ($action === 'addSlot' && $lid) {
             /* ======================
                FINAL INSERT
             ====================== */
-            $coor = $database->getCoor($village->wid);
+            $coor = $database->getCoor($FLData['wref']);
             $distance = $database->getDistance($coor['x'], $coor['y'], $WrefX, $WrefY);
 
             $database->addSlotFarm(

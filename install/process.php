@@ -74,12 +74,46 @@ class Process {
 		$findReplace["%CRANNYCAP%"] = $_POST['crannycap'];
 		$findReplace["%TRAPPERCAP%"] = $_POST['trappercap'];
 		$findReplace["%STORAGE_MULTIPLIER%"] = $_POST['storage_multiplier'];
-		//$findReplace["%UTRACK%"] = $_POST['trackusers'];
-		//$findReplace["%UTOUT%"] = $_POST['timeout'];
-		//$findReplace["%AUTOD%"] = $_POST['autodel'];
-		//$findReplace["%AUTODT%"] = $_POST['autodeltime'];
 		$findReplace["%MAX%"] = $_POST['wmax'];
-		//$findReplace["%GP%"] = $_POST['gpack'];
+		// Comutatorul de pachete grafice proprii. Linia era comentata, deci %GP%
+		// ramanea neinlocuit in config.php si constanta nu se definea deloc.
+		// Bonusuri de alianta (port T4)
+		$findReplace["%ALLIANCEBONUSES%"] = (isset($_POST['alliance_bonuses']) && $_POST['alliance_bonuses'] === 'true') ? 'true' : 'false';
+
+		// Statistici grafice (Travian Plus)
+		$findReplace["%PLUSSTATS%"] = (isset($_POST['plus_statistics']) && $_POST['plus_statistics'] === 'false') ? 'false' : 'true';
+
+		$psHours = isset($_POST['plus_stats_hours']) ? (float) $_POST['plus_stats_hours'] : 6;
+		if ($psHours < 0.25 || $psHours > 168) { $psHours = 6; }
+		$findReplace["%PLUSSTATSHOURS%"] = $psHours;
+
+		$psKeep = isset($_POST['plus_stats_keep']) ? (int) $_POST['plus_stats_keep'] : 0;
+		if ($psKeep < 0 || $psKeep > 3650) { $psKeep = 0; }
+		$findReplace["%PLUSSTATSKEEP%"] = $psKeep;
+
+		// Regulile de inregistrare
+		$findReplace["%USRNMSPECIAL%"] = (isset($_POST['usrnm_special']) && $_POST['usrnm_special'] === 'false') ? 'false' : 'true';
+
+		$uMin = isset($_POST['usrnm_min']) ? (int) $_POST['usrnm_min'] : 3;
+		if ($uMin < 1 || $uMin > 50) { $uMin = 3; }
+		$findReplace["%USRNMMIN%"] = $uMin;
+
+		$uMax = isset($_POST['usrnm_max']) ? (int) $_POST['usrnm_max'] : 15;
+		if ($uMax < $uMin || $uMax > 100) { $uMax = max(15, $uMin); }
+		$findReplace["%USRNMMAX%"] = $uMax;
+
+		$pMin = isset($_POST['pw_min']) ? (int) $_POST['pw_min'] : 4;
+		if ($pMin < 1 || $pMin > 100) { $pMin = 4; }
+		$findReplace["%PWMIN%"] = $pMin;
+
+		// Minunea Lumii cu stil pe trib
+		$findReplace["%WWIMAGE%"] = (isset($_POST['ww_image']) && $_POST['ww_image'] === 'false') ? 'false' : 'true';
+
+		// Jucatori protejati impotriva atacurilor
+		$findReplace["%PROTECTEDPLAYERS%"] = isset($_POST['protected_players'])
+			? trim(str_replace('"', '', $_POST['protected_players'])) : '';
+
+		$findReplace["%GP%"] = (isset($_POST['gpack']) && $_POST['gpack'] === 'true') ? 'true' : 'false';
 		$findReplace["%SSERVER%"] = $_POST['sserver'];
 		$findReplace["%SPORT%"] = $_POST['sport'];
 		$findReplace["%SUSER%"] = $_POST['suser'];
@@ -89,7 +123,6 @@ class Process {
 		$findReplace["%CONNECTT%"] = $_POST['connectt'];
 		$findReplace["%ASUPPMSGS%"] = 'true';
 		$findReplace["%ARAIDS%"] = 'false';
-		//$findReplace["%SUBDOM%"] = $_POST['subdom'];
 		$findReplace["%LOGBUILD%"] = $_POST['log_build'];
 		$findReplace["%LOGTECH%"] = $_POST['log_tech'];
 		$findReplace["%LOGLOGIN%"] = $_POST['log_login'];
@@ -98,15 +131,84 @@ class Process {
 		$findReplace["%LOGWAR%"] = $_POST['log_war'];
 		$findReplace["%LOGMARKET%"] = $_POST['log_market'];
 		$findReplace["%LOGILLEGAL%"] = $_POST['log_illegal'];
-		//$findReplace["%MINUSERLENGTH%"] = $_POST['userlength'];
-		//$findReplace["%MINPASSLENGTH%"] = $_POST['passlength'];
-		//$findReplace["%SPECIALCHARS%"] = $_POST['specialchars'];
 		$findReplace["%ACTIVATE%"] = $_POST['activate'];
 		$findReplace["%ARANK%"] = 'false';
 		$findReplace["%QUEST%"] = $_POST['quest'];
 		$findReplace["%QTYPE%"] = $_POST['qtype'];  
 		$findReplace["%BEGINNER%"] = $_POST['beginner'];
 		$findReplace["%STARTTIME%"] = time();
+		// Cheie aleatoare pentru apelul HTTP al cron.php (vezi CRON_KEY in config).
+		// Generata o singura data, la instalare; ACP-ul o pastreaza la resalvari.
+		$findReplace["%CRONKEY%"] = bin2hex(random_bytes(24));
+		// Valori implicite pentru ciclul intern al cron.php; editabile ulterior
+		// din ACP (Config -> Cron & Automation -> edit).
+		// Setarile de cron si de curatenie vin acum din formularul de instalare
+		// (sectiunea CRON & AUTOMATION). Valorile sunt limitate aici, ca un
+		// formular trimis modificat sa nu scrie ceva absurd in config.php.
+		$cronLoop = isset($_POST['cron_loop']) ? (int) $_POST['cron_loop'] : 300;
+		$cronTick = isset($_POST['cron_tick']) ? (int) $_POST['cron_tick'] : 60;
+
+		if ($cronLoop < 0)    { $cronLoop = 0; }
+		if ($cronLoop > 3300) { $cronLoop = 3300; }
+		if ($cronTick < 15)   { $cronTick = 15; }
+		if ($cronTick > 900)  { $cronTick = 900; }
+
+		// Un ciclu mai scurt decat un tick nu are sens: il tratam ca "o singura
+		// rulare per invocare".
+		if ($cronLoop > 0 && $cronLoop < $cronTick) { $cronLoop = 0; }
+
+		$findReplace["%CRONLOOP%"] = $cronLoop;
+		$findReplace["%CRONTICK%"] = $cronTick;
+
+		// Retentiile curateniei periodice (0 = regula dezactivata).
+		$cleanupFields = array(
+			"%CLEANUPREPORTS%"  => array('cleanup_reports', 14),
+			"%CLEANUPCHAT%"     => array('cleanup_chat', 7),
+			"%CLEANUPMESSAGES%" => array('cleanup_messages', 0),
+		);
+
+		foreach ($cleanupFields as $placeholder => $field) {
+			list($postName, $default) = $field;
+
+			$value = isset($_POST[$postName]) ? (int) $_POST[$postName] : $default;
+
+			if ($value < 0)    { $value = 0; }
+			if ($value > 3650) { $value = 3650; }
+
+			$findReplace[$placeholder] = $value;
+		}
+
+		// Regenerarea de baza a vietii eroului (HP pe zi). Vezi HERO_BASE_REGEN.
+		$heroRegen = isset($_POST['hero_base_regen']) ? (int) $_POST['hero_base_regen'] : 10;
+
+		if ($heroRegen < 0)   { $heroRegen = 0; }
+		if ($heroRegen > 100) { $heroRegen = 100; }
+
+		$findReplace["%HEROBASEREGEN%"] = $heroRegen;
+
+		// Ratele casei de schimb (aur <-> argint), din formularul de instalare.
+		$silverPerGold = isset($_POST['hero_silver_per_gold']) ? (int) $_POST['hero_silver_per_gold'] : 10;
+		$silverToGold  = isset($_POST['hero_silver_to_gold'])  ? (int) $_POST['hero_silver_to_gold']  : 25;
+
+		if ($silverPerGold < 1)     { $silverPerGold = 1; }
+		if ($silverPerGold > 10000) { $silverPerGold = 10000; }
+		if ($silverToGold < 1)      { $silverToGold = 1; }
+		if ($silverToGold > 10000)  { $silverToGold = 10000; }
+
+		$findReplace["%HEROSILVERPERGOLD%"] = $silverPerGold;
+		$findReplace["%HEROSILVERTOGOLD%"]  = $silverToGold;
+
+		// Atributul de erou "Resources": cate resurse da un punct pe ora.
+		$resAll = isset($_POST['hero_res_all']) ? (int) $_POST['hero_res_all'] : 3;
+		$resOne = isset($_POST['hero_res_one']) ? (int) $_POST['hero_res_one'] : 10;
+
+		if ($resAll < 0)    { $resAll = 0; }
+		if ($resAll > 10000) { $resAll = 10000; }
+		if ($resOne < 0)    { $resOne = 0; }
+		if ($resOne > 10000) { $resOne = 10000; }
+
+		$findReplace["%HERORESALL%"] = $resAll;
+		$findReplace["%HERORESONE%"] = $resOne;
 		$findReplace["%DOMAIN%"] = $_POST['domain'];
 		$findReplace["%HOMEPAGE%"] = $_POST['homepage'];
 		$findReplace["%SERVER%"] = $_POST['server'];
@@ -119,7 +221,17 @@ class Process {
 		$findReplace["%VILLAGE_EXPAND%"] = $_POST['village_expand'];
 		$findReplace["%ERRORREPORT%"] = $_POST['error'];
 		$findReplace["%ERROR%"] = $_POST['error'];
-		//$findReplace["%GP_LOCATE%"] = $_POST['gp_locate'];
+		// Pachetul grafic al serverului. Linia era comentata, deci %GP_LOCATE%
+		// ramanea neinlocuit in config.php. Validam ca directorul chiar exista si
+		// contine travian.css, altfel jocul ar porni fara stiluri.
+		$gpLocate = isset($_POST['gp_locate']) ? (string) $_POST['gp_locate'] : 'gpack/travian_default/';
+
+		if (!preg_match('#^gpack/[A-Za-z0-9_\-]+/$#', $gpLocate)
+			|| !is_file('../' . $gpLocate . 'travian.css')) {
+			$gpLocate = 'gpack/travian_default/';
+		}
+
+		$findReplace["%GP_LOCATE%"] = $gpLocate;
 		$findReplace["%PLUS_TIME%"] = $_POST['plus_time'];
 		$findReplace["%PLUS_PRODUCTION%"] = $_POST['plus_production'];
 		$findReplace["%PAYPAL_EMAIL%"] = $_POST['paypal-email'];
@@ -143,6 +255,11 @@ class Process {
 		$findReplace["%NATARS_SPAWN_TIME%"] = $_POST['natars_spawn_time'];
 		$findReplace["%NATARS_WW_SPAWN_TIME%"] = $_POST['natars_ww_spawn_time'];
 		$findReplace["%NATARS_WW_BUILDING_PLAN_SPAWN_TIME%"] = $_POST['natars_ww_building_plan_spawn_time'];
+
+		// Dupa cate zile de la aparitia planurilor incep Natarii Minunea lor.
+		$natarsWwDelay = isset($_POST['natars_ww_start_delay']) ? (int) $_POST['natars_ww_start_delay'] : 10;
+		if ($natarsWwDelay < 0 || $natarsWwDelay > 3650) { $natarsWwDelay = 10; }
+		$findReplace["%NATARS_WW_START_DELAY%"] = $natarsWwDelay;
 		$findReplace["%NATURE_REGTIME%"] = $_POST['nature_regtime'];
 		$findReplace["%OASIS_WOOD_MULTIPLIER%"] = $_POST['oasis_wood_multiplier'];
 		$findReplace["%OASIS_CLAY_MULTIPLIER%"] = $_POST['oasis_clay_multiplier'];
@@ -169,6 +286,15 @@ class Process {
 		$findReplace["%NEW_FUNCTIONS_MEDAL_5YEAR%"] = $_POST['new_functions_medal_5year'];
 		$findReplace["%NEW_FUNCTIONS_MEDAL_10YEAR%"] = $_POST['new_functions_medal_10year'];
 		$findReplace["%NEW_FUNCTIONS_SPECIAL_MEDALS_SYSTEM%"] = $_POST['new_functions_special_medals_system'];
+		$findReplace["%NEW_FUNCTIONS_MILESTONES%"] = $_POST['new_functions_milestones'];
+		$findReplace["%NEW_FUNCTIONS_MEDAL_RESET%"] = $_POST['new_functions_medal_reset'];
+		$findReplace["%NEW_FUNCTIONS_HERO_T4%"] = $_POST['new_functions_hero_t4'];
+		$findReplace["%NEW_FUNCTION_TRIBE_HUNS%"] = $_POST['new_function_tribe_huns'];
+		$findReplace["%NEW_FUNCTION_TRIBE_EGIPTEANS%"] = $_POST['new_function_tribe_egipteans'];
+		$findReplace["%NEW_FUNCTION_TRIBE_SPARTANS%"] = $_POST['new_function_tribe_spartans'];
+		$findReplace["%NEW_FUNCTION_TRIBE_VIKINGS%"] = $_POST['new_function_tribe_vikings'];
+		$findReplace["%NEW_FUNCTION_REGISTRATION_GOLD%"] = $_POST['new_function_registration_gold'];
+		$findReplace["%NEW_FUNCTION_REGISTRATION_GOLD_VALUE%"] = $_POST['new_function_registration_gold_value'];
 
 		fwrite($gameConfig, str_replace(array_keys($findReplace), array_values($findReplace), $text));
 

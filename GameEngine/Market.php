@@ -1,22 +1,23 @@
 <?php
+
 #################################################################################
 ##              -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-                 ##
 ## --------------------------------------------------------------------------- ##
-##  Filename       Market.php                                                  ##
-##  Developed by:  Dzoki                                                       ##
-##  Some fixes:    aggenkeech                                                  ##
-##  Refactored by: Shadow (cata7007@gmail.com)								   ##
-##  License:       TravianZ Project                                            ##
-##  Copyright:     TravianZ (c) 2010-2026. All rights reserved.                ##
-##  URLs:          https://travianz.org                                        ##
-##                 https://github.com/Shadowss/TravianZ                        ##
-##                                                                             ##
-##  Notes:                                                                     ##
-##  - Incremental refactor only                                                ##
-##  - Full legacy compatibility preserved                                      ##
-##  - PHP 7+ compatible                                                        ##
-##  - Logic / formulas untouched                                               ##
-##  - Readability and structure improved                                       ##
+##  Filename       : Market.php                      	                       ##
+##  Type           : Market System Backend                                     ##
+## --------------------------------------------------------------------------- ##
+##  Developed by   : Dzoki           			                               ##
+##  Refactored by  : Shadow & Ferywir									       ##
+##  Thanks to      : ronix, InCube, Akakori, Elmar & Kirilloid                 ##
+## --------------------------------------------------------------------------- ##
+##  Contact        : cata7007@gmail.com                                        ##
+##  Project        : TravianZ                                                  ##
+##  URLs:          : https://travianz.org                                      ##
+##  GitHub         : https://github.com/Shadowss/TravianZ                      ##
+## --------------------------------------------------------------------------- ##
+##  License        : TravianZ Project                                          ##
+##  Copyright      : TravianZ (c) 2010-2026. All rights reserved.              ##
+## --------------------------------------------------------------------------- ##
 #################################################################################
 
 class Market
@@ -97,7 +98,7 @@ class Market
         if (
             isset($get['t'], $get['a']) &&
             $get['t'] == 1 &&
-            $get['a'] == $session->mchecker &&
+            hash_equals((string) $session->mchecker, (string) ($get['a'] ?? '')) &&
             !isset($get['del'])
         ) {
             $session->changeChecker();
@@ -170,9 +171,9 @@ class Market
 		);
 
         // Merchant carry capacity
-        $this->maxcarry = ($session->tribe == 1)
-            ? 500
-            : (($session->tribe == 2) ? 1000 : 750);
+        // Capacitate negustor per trib: 1=500, 2=1000, 3=750, 6=500, 7=750, 8=500, 9=750
+        $carrymap = array(1 => 500, 2 => 1000, 3 => 750, 6 => 500, 7 => 750, 8 => 500, 9 => 750);
+        $this->maxcarry = isset($carrymap[$session->tribe]) ? $carrymap[$session->tribe] : 750;
 
         $this->maxcarry *= TRADER_CAPACITY;
 
@@ -180,11 +181,67 @@ class Market
         if ($building->getTypeLevel(28) != 0) {
             $this->maxcarry *= $bid28[$building->getTypeLevel(28)]['attri'] / 100;
         }
+
+        // Bonusul de alianta "Commerce". Se inmulteste cu biroul comercial, ca
+        // in T4: 750 de baza x 2.2 (Commerce 4) x 5 (birou 20) = 8250.
+        // Se ia dupa PROPRIETARUL satului, nu dupa sesiune, ca sa dea acelasi
+        // rezultat si cand codul ruleaza in alt context (sitter, automatizare).
+        // Calea de repetare din AutomationMarket foloseste aceeasi regula.
+        if (class_exists('AllianceBonus') && AllianceBonus::enabled()) {
+            $carryOwner = isset($village->wid)
+                ? (int) $database->getVillageField($village->wid, 'owner')
+                : (int) $session->uid;
+
+            if ($carryOwner > 0) {
+                $this->maxcarry *= AllianceBonus::multiplier($carryOwner, AllianceBonus::COMMERCE);
+            }
+        }
+
+        $this->maxcarry = floor($this->maxcarry);
     }
 
     /**
      * Send resources.
      */
+    /**
+     * Push-protection enforcement (Travian-Legends style).
+     * Returns true when this send must be BLOCKED because the recipient has
+     * reached the amount of resources it may receive from other players in the
+     * rolling window (see PushProtection::remainingAllowance).
+     *
+     * No-ops (returns false) for: own-village transfers, system accounts, when
+     * the PushProtection engine is absent, or when hard enforcement is globally
+     * disabled via  define("PUSH_PROTECTION_ENFORCE", false);  in config.php
+     * (the dashboard and logging keep working either way — default is ON).
+     *
+     * WW villages and manual "Exempt" overrides return an unlimited allowance
+     * inside remainingAllowance(), so they are never blocked here.
+     */
+    private function exceedsPushLimit($database, $fromWid, $toWid, array $resource)
+    {
+        if (defined('PUSH_PROTECTION_ENFORCE') && !PUSH_PROTECTION_ENFORCE) {
+            return false;
+        }
+        if (!class_exists('PushProtection')) {
+            return false; // engine not deployed -> no enforcement
+        }
+
+        $fromOwner = (int) $database->getVillageField($fromWid, 'owner');
+        $toOwner   = (int) $database->getVillageField($toWid, 'owner');
+
+        // Own transfer or system account -> never limited.
+        if ($fromOwner === $toOwner || $toOwner <= 3) {
+            return false;
+        }
+
+        $sendTotal = (int) $resource[0] + (int) $resource[1] + (int) $resource[2] + (int) $resource[3];
+        if ($sendTotal <= 0) {
+            return false;
+        }
+
+        return $sendTotal > PushProtection::remainingAllowance($toOwner);
+    }
+
     private function sendResource($post)
     {
         global $database, $village, $session, $generator, $logging, $form;
@@ -233,9 +290,50 @@ class Market
         // Keeping logic safe while preserving compatibility.
         $id = isset($post['getwref']) ? (int)$post['getwref'] : 0;
 
-        // Check vacation mode
+        /**
+         * PERMISIUNI SITTER: "trimite resurse altor jucatori".
+         *
+         * Restrictia se aplica DOAR catre alte conturi. Mutarea resurselor
+         * intre satele proprii ramane permisa - altfel un sitter n-ar mai putea
+         * administra contul deloc, ceea ce nu e scopul.
+         *
+         * Verificam proprietarul satului tinta, nu numele lui: un jucator poate
+         * avea oricate sate, iar comparatia pe uid e singura de incredere.
+         */
+        if ($id > 0 && isset($session) && is_object($session) && method_exists($session, 'sitterCan')) {
+
+            $targetOwner = (int) $database->getVillageField($id, 'owner');
+
+            if ($targetOwner > 0
+                && $targetOwner !== (int) $session->uid
+                && !$session->sitterCan(SITTER_PERM_RES)) {
+
+                $form->addError('error', defined('SITTER_P_DENIED')
+                    ? SITTER_P_DENIED
+                    : 'Your sitter permissions do not allow this action.');
+
+                /**
+                 * "return", nu doar addError: mai jos urmeaza un lant
+                 * if/elseif care ajunge la ramura de trimitere indiferent de
+                 * erorile adaugate inainte. Fara iesire explicita, resursele
+                 * ar fi plecat oricum, iar mesajul de eroare ar fi fost doar
+                 * decorativ.
+                 */
+                return;
+            }
+        }
+
+        /**
+         * BUG PREEXISTENT: modul vacanta era doar semnalat, nu si blocat.
+         *
+         * Eroarea se adauga aici, dar mai jos urmeaza un lant if/elseif care
+         * ajunge la ramura de trimitere indiferent de erorile de dinainte.
+         * Rezultatul: mesajul "utilizatorul e in vacanta" aparea pe ecran, dar
+         * resursele plecau oricum catre contul protejat. Iesim explicit.
+         */
         if ($database->getvacmodexy($id)) {
             $form->addError('error', USER_ON_VACATION);
+            return;
         }
 
         if (!$database->checkVilExist($post['getwref'])) {
@@ -249,11 +347,26 @@ class Market
         ) {
             $form->addError('error', INVALID_MERCHANTS_REPETITION);
         } elseif (
-            $availableWood >= $post['r1'] &&
-            $availableClay >= $post['r2'] &&
-            $availableIron >= $post['r3'] &&
-            $availableCrop >= $post['r4']
+            $this->exceedsPushLimit($database, $village->wid, $id, $resource)
         ) {
+            // Push protection: recipient has reached its transfer limit for the
+            // current window. Uses a language constant when available, else a
+            // clear English fallback (add PUSH_PROTECTION_LIMIT to your Lang
+            // files to localise).
+            $form->addError('error', defined('PUSH_PROTECTION_LIMIT')
+                ? PUSH_PROTECTION_LIMIT
+                : 'This account has reached its resource-transfer limit for now and cannot receive that many resources. Send less, or wait for the limit to recover.');
+        } elseif (
+            $availableWood >= $wtrans &&
+            $availableClay >= $ctrans &&
+            $availableIron >= $itrans &&
+            $availableCrop >= $crtrans
+        ) {
+            // UM-D1: comparatia foloseste valorile curatate de semnul minus
+            // ($wtrans/... in loc de $post['r1']/...). Inainte, comparatia se
+            // facea pe POST-ul brut (potential negativ), dar deducerea se facea
+            // pe valoarea pozitiva - un "r1" negativ trecea verificarea si scadea
+            // resurse pozitive.
             $reqMerc = ceil((array_sum($resource) - 0.1) / $this->maxcarry);
 
             // Acquire merchant lock to prevent race conditions
@@ -394,6 +507,20 @@ class Market
             exit;
         }
 
+        // Invalid max. time of transport: whole hours, at least 1
+        if (
+            isset($post['d1']) &&
+            (
+                !isset($post['d2']) ||
+                !ctype_digit((string) $post['d2']) ||
+                $post['d2'] < 1
+            )
+        ) {
+
+            header('Location: build.php?id=' . $post['id'] . '&t=2&e2');
+            exit;
+        }
+
         // Offered resources
         $wood = ($post['rid1'] == 1) ? $post['m1'] : 0;
         $clay = ($post['rid1'] == 2) ? $post['m1'] : 0;
@@ -467,8 +594,8 @@ class Market
 
                     $time = 0;
 
-                    if (isset($_POST['d1'])) {
-                        $time = $_POST['d2'] * 3600;
+                    if (isset($post['d1'])) {
+                        $time = (int) $post['d2'] * 3600;
                     }
 
                     $alliance = (
@@ -555,7 +682,7 @@ class Market
             ) ||
             (
                 $infoarray['maxtime'] > 0 &&
-                ($infoarray['maxtime'] * 3600) <
+                $infoarray['maxtime'] <
                 $generator->procDistanceTime(
                     $database->getCoor($infoarray['vref']),
                     $village->coor,
@@ -706,7 +833,7 @@ class Market
             );
 
             if (
-                $duration <= ($value['maxtime'] * 3600) ||
+                $duration <= $value['maxtime'] ||
                 $value['maxtime'] == 0
             ) {
 
@@ -806,6 +933,21 @@ class Market
             exit;
         }
 
+        /**
+         * PERMISIUNI SITTER: schimbul NPC costa 3 aur.
+         *
+         * Gardul TREBUIE sa fie aici, nu langa plata de la finalul functiei:
+         * redistribuirea resurselor (setVillageField) se executa INAINTE de
+         * scaderea aurului, deci un garda pus doar pe plata ar fi oferit
+         * sitterului NPC gratuit.
+         */
+        if (isset($session) && method_exists($session, 'sitterCan')
+            && !$session->sitterCan(SITTER_PERM_GOLD)) {
+
+            header('Location: build.php?id=' . $post['id'] . '&t=3');
+            exit;
+        }
+
         // Sanitize the requested distribution: never negative, never above the
         // warehouse / granary capacity. Guards against a forged or NaN-corrupted
         // POST (issue #211: NPC distribution).
@@ -845,7 +987,9 @@ class Market
             ]
         );
 		$this->forget();
-        $database->modifyGold($session->uid, 3, 0);
+
+        // permisiunea a fost verificata la intrarea in functie
+        $database->spendGold($session->uid, 3, 'NPC merchant');
 
         header('Location: build.php?id=' . $post['id'] . '&t=3&c');
         exit;

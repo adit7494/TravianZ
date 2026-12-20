@@ -40,10 +40,10 @@ if($nid > 0){
     <link href="../<?php echo GP_LOCATE;?>lang/en/compact.css?f4b7i" rel="stylesheet" type="text/css">
     <link href="../<?php echo GP_LOCATE;?>travian.css?e21d2" rel="stylesheet" type="text/css">
     <div style="max-width:900px;margin:20px auto">
-      <a href="?p=msg" style="font-size:12px">← Back to messages</a>
-      <div style="margin:8px 0;font-size:12px"><span class="b">Sent to</span>: <?php echo htmlspecialchars($database->getUserField($msg[0]['target'],'username',0));?></div>
+      <a href="?p=msg" style="font-size:12px"><?php echo ADM_BACK_TO_MESSAGES; ?></a>
+      <div style="margin:8px 0;font-size:12px"><span class="b"><?php echo ADM_SENT_TO; ?></span>: <?php echo htmlspecialchars($database->getUserField($msg[0]['target'],'username',0));?></div>
       <div id="content" class="messages">
-        <h1>Message</h1>
+        <h1><?php echo ADM_MESSAGE; ?></h1>
         <div id="read_head" class="msg_head"></div>
         <div id="read_content" class="msg_content">
           <img src="../img/x.gif" id="label" class="read" alt="">
@@ -119,23 +119,23 @@ $msgs = $database->query("SELECT * FROM ".TB_PREFIX."mdata WHERE $where ORDER BY
   <div class="msg-head">
     <h1>
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7l-3 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="#3498db"/></svg>
-      Players Messages (<?php echo number_format($total);?>)
+      <?= ADMIN_PLAYERS_MESSAGE ?> (<?php echo number_format($total);?>)
     </h1>
     <div class="filters">
-      <?php foreach(['all'=>'All','inbox'=>'Inbox','sent'=>'Sent','system'=>'System'] as $k=>$v){?>
+      <?php foreach(['all'=>ADM_ALL,'inbox'=>INBOX,'sent'=>SENT,'system'=>ADM_TAB_SYSTEM] as $k=>$v){?>
         <a href="?p=msg&f=<?php echo $k;?>&q=<?php echo urlencode($search);?>" class="<?php echo $filter==$k?'active':'';?>"><?php echo $v;?></a>
       <?php }?>
     </div>
     <form class="search-box" method="get">
       <input type="hidden" name="p" value="msg">
       <input type="hidden" name="f" value="<?php echo htmlspecialchars($filter);?>">
-      <input type="text" name="q" placeholder="Search..." value="<?php echo htmlspecialchars($search);?>">
+      <input type="text" name="q" placeholder="<?php echo ADM_SEARCH_PH; ?>" value="<?php echo htmlspecialchars($search);?>">
     </form>
   </div>
 
   <div class="msg-grid">
     <?php foreach($msgs as $m){
-        $from = $m['owner']? $database->getUserField($m['owner'],'username',0) : 'System';
+        $from = $m['owner']? $database->getUserField($m['owner'],'username',0) : ADM_TAB_SYSTEM;
         $to = $m['target']? $database->getUserField($m['target'],'username',0) : '-';
         $time = date('d.m H:i',$m['time']);
         $preview = strip_tags($m['message']);
@@ -152,7 +152,7 @@ $msgs = $database->query("SELECT * FROM ".TB_PREFIX."mdata WHERE $where ORDER BY
         <div class="msg-preview"><?php echo htmlspecialchars($preview);?>...</div>
         <div class="msg-foot">
           <span>#<?php echo $m['id'];?></span>
-          <span>view →</span>
+          <span><?php echo ADM_VIEW_ARROW; ?></span>
         </div>
       </div>
     </a>

@@ -35,6 +35,18 @@ if(isset($_GET['newdid'])) {
 }
 else $building->procBuild($_GET);
 
+// Gold shop: promo-code redemption (player-side). Best-effort; the engine
+// self-creates its tables and validates the code (active / expiry / uses /
+// once-per-player) before granting gold.
+$promoMsg = '';
+$promoOk  = false;
+if (isset($_POST['redeem_code']) && class_exists('GoldShop')) {
+    $__uid = isset($session) && isset($session->uid) ? (int)$session->uid : 0;
+    $rr = GoldShop::redeem($__uid, $_POST['redeem_code']);
+    $promoOk  = $rr[0];
+    $promoMsg = $rr[1];
+}
+
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html>
@@ -76,15 +88,11 @@ else $building->procBuild($_GET);
 	<link href="<?php echo GP_LOCATE; ?>lang/en/lang.css?f4b7d" rel="stylesheet" type="text/css" />
 	<link href="<?php echo GP_LOCATE; ?>lang/en/compact.css?f4b7i" rel="stylesheet" type="text/css" />
 	<?php
-	if($session->gpack == null || GP_ENABLE == false) {
+	// GP_LOCATE contine deja pachetul efectiv: alegerea jucatorului cand
+	// e permisa si valida, altfel pachetul serverului (vezi config.php).
 	echo "
 	<link href='".GP_LOCATE."travian.css?e21d2' rel='stylesheet' type='text/css' />
 	<link href='".GP_LOCATE."lang/en/lang.css?e21d2' rel='stylesheet' type='text/css' />";
-	} else {
-	echo "
-	<link href='".$session->gpack."travian.css?e21d2' rel='stylesheet' type='text/css' />
-	<link href='".$session->gpack."lang/en/lang.css?e21d2' rel='stylesheet' type='text/css' />";
-	}
 	?>
 	<script type="text/javascript">
 
@@ -144,11 +152,22 @@ if($id == 11){
 if($id == 12){
 	include ("Templates/Plus/12.tpl");
 }
-if($id == 13){
-	include ("Templates/Plus/13.tpl");
-}
-if($id == 14){
-	include ("Templates/Plus/14.tpl");
+/**
+ * BUG REPARAT: id-urile 13 si 14 includeau Templates/Plus/13.tpl si 14.tpl,
+ * fisiere care NU EXISTA in proiect. Orice acces la plus.php?id=13 dadea
+ * eroare fatala si pagina alba.
+ *
+ * Verificam existenta inainte de includere; daca lipsesc, aratam pagina
+ * obisnuita de functii Plus, ca jucatorul sa aiba unde merge.
+ */
+if($id == 13 || $id == 14){
+	$plusExtraTpl = "Templates/Plus/" . (int) $id . ".tpl";
+
+	if (is_file($plusExtraTpl)) {
+		include ($plusExtraTpl);
+	} else {
+		include ("Templates/Plus/3.tpl");
+	}
 }
 if($id == 15){
 	include ("Templates/Plus/15.tpl");
@@ -156,8 +175,23 @@ if($id == 15){
 if($id > 15){
 	include ("Templates/Plus/3.tpl");
 }
-if(isset($_POST['mail'])){
-	$mailer->sendInvite($_POST['mail'], $session->uid, $_POST['text']);
+if (isset($_POST['mail'])) {
+
+	$email = trim($_POST['mail']);
+	$text = isset($_POST['text']) ? trim($_POST['text']) : '';
+
+	// Blocăm CRLF injection și validăm adresa
+	if (
+		strpos($email, "\r") === false &&
+		strpos($email, "\n") === false &&
+		filter_var($email, FILTER_VALIDATE_EMAIL)
+	) {
+		// Limităm dimensiunea și eliminăm caracterele de control
+		$text = substr($text, 0, 2000);
+		$text = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', $text);
+
+		$mailer->sendInvite($email, $session->uid, $text);
+	}
 }
 ?>
 

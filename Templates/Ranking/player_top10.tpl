@@ -41,18 +41,45 @@
     $timeLeft = gmdate("H:i:s", $left % 86400);
     // --- END MEDAL TIMER ---
 
-    $result = mysqli_query($database->dblink,"SELECT * FROM ".TB_PREFIX."users WHERE access<".(INCLUDE_ADMIN?"10":"8")." AND id > 5 AND tribe<=3 AND tribe > 0 ORDER BY ap DESC, id DESC Limit 10");
+    // BUG REPARAT: access<8/10 exclude Multihunter/Admin dar NU excludea conturile
+    // banate (access=0, 0 < 8 e adevarat), deci jucatori banati aparea in top 10.
+    $result = mysqli_query($database->dblink,"SELECT * FROM ".TB_PREFIX."users WHERE access>0 AND access<".(INCLUDE_ADMIN?"10":"8")." AND id > 5 AND tribe IN (1,2,3,6,7,8,9) ORDER BY ap DESC, id DESC Limit 10");
     $result2 = mysqli_query($database->dblink,"SELECT * FROM ".TB_PREFIX."users WHERE id = '".$session->uid."' ORDER BY ap DESC, id DESC Limit 1");
 	?>
 	<table cellpadding="1" cellspacing="1">
 	<thead>
 		<tr>
-			<th><?php echo TZ_TOP_10_PLAYERS; ?><div id="submenu"><a title="<?php echo TZ_TOP_10; ?>" href="statistiken.php?id=7"><img class="active btn_top10" src="img/x.gif" alt="<?php echo TZ_TOP_10; ?>"></a><a title="<?php echo DEFENDER; ?>" href="statistiken.php?id=32"><img class="btn_def" src="img/x.gif" alt="<?php echo DEFENDER; ?>"></a><a title="<?php echo ATTACKER; ?>" href="statistiken.php?id=31"><img class="btn_off" src="img/x.gif" alt="<?php echo ATTACKER; ?>"></a></div><div id="submenu2"></div></th>
+			<th><?php echo TZ_TOP_10_PLAYERS; ?>
+			<div id="submenu">
+										    <?php
+                        // Tabul de statistici grafice: apare doar cand functia e
+                        // pornita SI jucatorul are Plus activ.
+                        //
+                        // Iconita foloseste acelasi tipar ca vecinele ei: un
+                        // img gol (img/x.gif) cu imaginea pusa din CSS prin
+                        // clasa. Sprite-ul e la gpack/<pachet>/img/s/stats.gif,
+                        // 30x63, cu starea normala sus si cea activa jos.
+                        if (defined('NEW_FUNCTIONS_PLUS_STATISTICS') && NEW_FUNCTIONS_PLUS_STATISTICS
+                            && isset($session->plus) && (int) $session->plus == 1) {
+                            $psLabel = defined('PLUSSTATS_TITLE') ? PLUSSTATS_TITLE : 'Graphical statistics';
+                            $psLabel = htmlspecialchars($psLabel, ENT_QUOTES, 'UTF-8');
+                            echo '<a title="' . $psLabel . '" href="statistiken.php?id=50">'
+                               . '<img class="btn_stats" src="img/x.gif" alt="' . $psLabel . '" />'
+                               . '</a>';
+                        }
+                    ?>
+			<a title="<?php echo TZ_TOP_10; ?>" href="statistiken.php?id=7"><img class="active btn_top10" src="img/x.gif" alt="<?php echo TZ_TOP_10; ?>"></a>
+			<a title="<?php echo DEFENDER; ?>" href="statistiken.php?id=32"><img class="btn_def" src="img/x.gif" alt="<?php echo DEFENDER; ?>"></a>
+			<a title="<?php echo ATTACKER; ?>" href="statistiken.php?id=31"><img class="btn_off" src="img/x.gif" alt="<?php echo ATTACKER; ?>"></a>
+			</div><div id="submenu2">
+			</div>
+			</th>
 		</tr>
 	</thead>
 </table>
 
 <!-- ADDED: row with Week / Medal reset -->
+<?php if (defined('NEW_FUNCTIONS_MEDAL_RESET') && NEW_FUNCTIONS_MEDAL_RESET): ?>
 <table cellpadding="1" cellspacing="1" style="width:100%; margin:2px 0;">
     <tr>
         <td style="text-align:center; padding:3px;">
@@ -60,6 +87,7 @@
         </td>
     </tr>
 </table>
+<?php endif; ?>
 <script>
 var medalSeconds = <?php echo $left; ?>;
 setInterval(function(){
@@ -123,7 +151,8 @@ setInterval(function(){
     for($i=1;$i<=0;$i++) {
     echo "Row ".$i;
     }
-    $result = mysqli_query($database->dblink,"SELECT * FROM ".TB_PREFIX."users WHERE access<".(INCLUDE_ADMIN?"10":"8")." AND id > 5 AND tribe<=3 AND tribe > 0 ORDER BY dp DESC, id DESC Limit 10");
+    // BUG REPARAT: vezi comentariul de la query-ul Top Attackers de mai sus.
+    $result = mysqli_query($database->dblink,"SELECT * FROM ".TB_PREFIX."users WHERE access>0 AND access<".(INCLUDE_ADMIN?"10":"8")." AND id > 5 AND tribe IN (1,2,3,6,7,8,9) ORDER BY dp DESC, id DESC Limit 10");
     $result2 = mysqli_query($database->dblink,"SELECT * FROM ".TB_PREFIX."users WHERE id = '".$session->uid."' ORDER BY dp DESC Limit 1");
 ?>
 <table cellpadding="1" cellspacing="1" id="top10_defs" class="top10 row_table_data">
@@ -177,7 +206,10 @@ setInterval(function(){
     for($i=1;$i<=0;$i++) {
     echo "Row ".$i;
     }
-    $result = mysqli_query($database->dblink,"SELECT * FROM ".TB_PREFIX."users WHERE access<".(INCLUDE_ADMIN?"10":"8")." AND id > 5 AND tribe<=3 AND tribe > 0 ORDER BY clp DESC, id DESC Limit 10");
+    // BUG REPARAT (semnalat de Catalin): vezi comentariul de la query-ul Top
+    // Attackers de mai sus - acesta e query-ul exact din poza cu "ASD" banat
+    // aparand pe locul 1 la Climbers of the week.
+    $result = mysqli_query($database->dblink,"SELECT * FROM ".TB_PREFIX."users WHERE access>0 AND access<".(INCLUDE_ADMIN?"10":"8")." AND id > 5 AND tribe IN (1,2,3,6,7,8,9) ORDER BY clp DESC, id DESC Limit 10");
     $result2 = mysqli_query($database->dblink,"SELECT * FROM ".TB_PREFIX."users WHERE id = '".$session->uid."' ORDER BY clp DESC Limit 1");
 ?>
 <div class="clear"></div>
@@ -229,7 +261,8 @@ setInterval(function(){
     for($i=1;$i<=0;$i++) {
     echo "Row ".$i;
     }
-    $result = mysqli_query($database->dblink,"SELECT * FROM ".TB_PREFIX."users WHERE access<".(INCLUDE_ADMIN?"10":"8")." AND id > 5 AND tribe<=3 AND tribe > 0 ORDER BY RR DESC, id DESC Limit 10");
+    // BUG REPARAT: vezi comentariul de la query-ul Top Attackers de mai sus.
+    $result = mysqli_query($database->dblink,"SELECT * FROM ".TB_PREFIX."users WHERE access>0 AND access<".(INCLUDE_ADMIN?"10":"8")." AND id > 5 AND tribe IN (1,2,3,6,7,8,9) ORDER BY RR DESC, id DESC Limit 10");
     $result2 = mysqli_query($database->dblink,"SELECT * FROM ".TB_PREFIX."users WHERE id = '".$session->uid."' ORDER BY RR DESC Limit 1");
 ?>
 <table cellpadding="1" cellspacing="1" id="top10_raiders" class="top10 row_table_data">

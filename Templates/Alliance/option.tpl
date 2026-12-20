@@ -1,10 +1,21 @@
 <?php
+
 #################################################################################
-## -= TravianZ Alliance Options (incremental refactor) =-                     ##
-## - preserves permission logic                                                ##
-## - reduces duplication                                                       ##
-## - improves readability                                                      ##
-## - adds safety                                                               ##
+##                -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-               ##
+## --------------------------------------------------------------------------- ##
+##  Filename       : option.tpl                                                ##
+##  Type           : Alliance Settings Overview                                ##
+## --------------------------------------------------------------------------- ##
+##  Developed by   : Shadow                                                    ##
+## --------------------------------------------------------------------------- ##
+##  Contact        : cata7007@gmail.com                                        ##
+##  Project        : TravianZ                                                  ##
+##  URLs:          : https://travianz.org                                      ##
+##  GitHub         : https://github.com/Shadowss/TravianZ                      ##
+## --------------------------------------------------------------------------- ##
+##  License        : TravianZ Project                                          ##
+##  Copyright      : TravianZ (c) 2010-2026. All rights reserved.              ##
+## --------------------------------------------------------------------------- ##
 #################################################################################
 
 // -------------------------------------------------
@@ -66,37 +77,37 @@ $options = [
 
     1 => [
         'perm' => 'opt1',
-        'label' => 'Assign to position'
+        'label' => TZ_ASSIGN_TO_POSITION
     ],
 
     100 => [
         'perm' => 'opt3',
-        'label' => 'Change name'
+        'label' => TZ_CHANGE_NAME
     ],
 
     2 => [
         'perm' => 'opt2',
-        'label' => 'Kick player'
+        'label' => TZ_KICK_PLAYER
     ],
 
     3 => [
         'perm' => 'opt3',
-        'label' => 'Change alliance description'
+        'label' => TZ_CHANGE_ALLIANCE_DESCRIPTION
     ],
 
     6 => [
         'perm' => 'opt6',
-        'label' => 'Alliance diplomacy'
+        'label' => TZ_ALLIANCE_DIPLOMACY
     ],
 
     4 => [
         'perm' => 'opt4',
-        'label' => 'Invite a player into the alliance'
+        'label' => TZ_INVITE_A_PLAYER_INTO_THE_ALLIANCE
     ],
 
     5 => [
         'perm' => 'opt5',
-        'label' => 'Link to the forum'
+        'label' => TZ_LINK_TO_THE_FORUM
     ]
 ];
 

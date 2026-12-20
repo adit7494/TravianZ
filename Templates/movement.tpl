@@ -112,6 +112,18 @@ $movement3_0 = $database->getMovement(3, $village->wid, 0);
 $movement5_0 = $database->getMovement(5, $village->wid, 0);
 $movement8_1 = $database->getMovement(8, $village->wid, 1);
 $movement9_0 = $database->getMovement(9, $village->wid, 0);
+// T4 hero port: hero adventure movements are only relevant for the hero's
+// home village and only when the feature is on.
+$movement20_0 = (defined('NEW_FUNCTIONS_HERO_T4') && NEW_FUNCTIONS_HERO_T4)
+    ? $database->getMovement(20, $village->wid, 0) : [];
+$movement21_1 = (defined('NEW_FUNCTIONS_HERO_T4') && NEW_FUNCTIONS_HERO_T4)
+    ? $database->getMovement(21, $village->wid, 1) : [];
+if (!empty($movement20_0) || !empty($movement21_1)) {
+    // Dedicated icon classes (adv_out/adv_back) - see css/hero_items.css.
+    // Swapping the icon: replace img/hero/adv_out.gif / adv_back.gif, no
+    // template or CSS edits needed.
+    echo '<link rel="stylesheet" href="css/hero_items.css" type="text/css">';
+}
 
 /**
  * ---------------------------------------------------------
@@ -124,6 +136,8 @@ $totalMovements =
     count($movement3_0) +
     count($movement7_1) +
     count($movement5_0) +
+    count($movement20_0) +
+    count($movement21_1) +
     $oases -
     count($movement8_1) -
     count($movement9_0);
@@ -281,6 +295,42 @@ renderMovementRow(
     ARRIVING_REINF_TROOPS_SHORT,
     $ownReinfCount,
     !empty($ownReinfArrival) ? min($ownReinfArrival) : 0,
+    $generator,
+    $session
+);
+
+/**
+ * =========================================================
+ * HERO ADVENTURE (T4 hero port): outbound + returning
+ * =========================================================
+ */
+
+$advOutArrival = array();
+foreach ($movement20_0 as $receive) {
+    $advOutArrival[] = $receive['endtime'];
+}
+renderMovementRow(
+    'adv_out',
+    'adv',
+    defined('HERO_ADV_MOV_OUT') ? HERO_ADV_MOV_OUT : 'Hero on an adventure',
+    defined('HERO_ADV_MOV_SHORT') ? HERO_ADV_MOV_SHORT : 'Adventure',
+    count($movement20_0),
+    !empty($advOutArrival) ? min($advOutArrival) : 0,
+    $generator,
+    $session
+);
+
+$advBackArrival = array();
+foreach ($movement21_1 as $receive) {
+    $advBackArrival[] = $receive['endtime'];
+}
+renderMovementRow(
+    'adv_back',
+    'd1',
+    defined('HERO_ADV_MOV_BACK') ? HERO_ADV_MOV_BACK : 'Hero returning from an adventure',
+    defined('HERO_ADV_MOV_SHORT') ? HERO_ADV_MOV_SHORT : 'Adventure',
+    count($movement21_1),
+    !empty($advBackArrival) ? min($advBackArrival) : 0,
     $generator,
     $session
 );

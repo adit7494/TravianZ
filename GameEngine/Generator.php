@@ -3,24 +3,21 @@
 #################################################################################
 ##              -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-                 ##
 ## --------------------------------------------------------------------------- ##
-##  Project:        TravianZ                                                   ##
-##  Version:        18.05.2026                                                 ##
-##  Filename:       Generator.php                                              ##
-##  Developed by:   Dzoki		                                               ##
-##  Refactored by:  Shadow (cata7007@gmail.com)								   ##
-##  License:        TravianZ Project                                           ##
-##  Copyright:      TravianZ (c) 2010-2026. All rights reserved.               ##
-##                                                                             ##
-##   * Rules applied:														   ##
-##  - No logic changes														   ##
-##  - No functional behavior changes										   ##
-##  - Improved readability & structure										   ##
-##  - Removed obvious redundancy											   ##
-##  - PHP 7+ / legacy compatible											   ##
-##                                                                             ##
-##  URLs:           https://travianz.org                                       ##
-##                  https://github.com/Shadowss/TravianZ                       ##
-##                                                                             ##
+##  Filename       : Generator.php                      	                   ##
+##  Type           : Generator System Backend                                  ##
+## --------------------------------------------------------------------------- ##
+##  Developed by   : Dzoki           			                               ##
+##  Refactored by  : Shadow & Ferywir									       ##
+##  Thanks to      : ronix, InCube, Akakori, Elmar & Kirilloid                 ##
+## --------------------------------------------------------------------------- ##
+##  Contact        : cata7007@gmail.com                                        ##
+##  Project        : TravianZ                                                  ##
+##  URLs:          : https://travianz.org                                      ##
+##  GitHub         : https://github.com/Shadowss/TravianZ                      ##
+## --------------------------------------------------------------------------- ##
+##  License        : TravianZ Project                                          ##
+##  Copyright      : TravianZ (c) 2010-2026. All rights reserved.              ##
+## --------------------------------------------------------------------------- ##
 #################################################################################
 
 class MyGenerator
@@ -91,6 +88,10 @@ class MyGenerator
 			if ($ref == 1) $speed = 16;
 			elseif ($ref == 2) $speed = 12;
 			elseif ($ref == 3) $speed = 24;
+			elseif ($ref == 6) $speed = 20;
+			elseif ($ref == 7) $speed = 16;
+			elseif ($ref == 8) $speed = 14;
+			elseif ($ref == 9) $speed = 18;
 			elseif ($ref == 300) $speed = 5;
 			else $speed = 1;
 		} else {
@@ -98,8 +99,16 @@ class MyGenerator
 
 			$tSquareLevel = $database->getFieldLevelInVillage($vid, 14);
 
-			if ($tSquareLevel > 0 && $distance >= TS_THRESHOLD) {
-				$speed *= ($bid14[$tSquareLevel]['attri'] / 100);
+			if ($tSquareLevel > 0 && $distance >= TS_THRESHOLD && $speed > 0) {
+				// Tournament Square only speeds up the part of the journey
+				// beyond the threshold: the first TS_THRESHOLD tiles are walked
+				// at base speed and the remainder at the boosted speed.
+				// Multiplying the whole distance made far targets arrive sooner
+				// than near ones (issue #304).
+				$boostedSpeed = $speed * ($bid14[$tSquareLevel]['attri'] / 100);
+				$time = (TS_THRESHOLD / $speed) + (($distance - TS_THRESHOLD) / $boostedSpeed);
+
+				return round($time * 3600 / INCREASE_SPEED);
 			}
 		}
 
@@ -115,24 +124,12 @@ class MyGenerator
 	 */
 	public function getTimeFormat($time)
 	{
-     $time = (int) $time;
-		$min = 0;
-		$hr = 0;
+		$time = max(0, (int) $time);
+		$hr = intdiv($time, 3600);
+		$min = intdiv($time % 3600, 60);
+		$seconds = $time % 60;
 
-		while ($time >= 60) {
-			$time -= 60;
-			$min++;
-		}
-
-		while ($min >= 60) {
-			$min -= 60;
-			$hr++;
-		}
-
-		if ($min < 10) $min = "0" . $min;
-		if ($time < 10) $time = "0" . $time;
-
-		return $hr . ":" . $min . ":" . $time;
+		return sprintf('%d:%02d:%02d', $hr, $min, $seconds);
 	}
 
 	/**
@@ -292,7 +289,7 @@ class MyGenerator
 	 */
 	public function getMapCheck($wref)
 	{
-		return substr(md5($wref), 5, 2);
+		return substr(md5((string) $wref), 5, 2);
 	}
 
 	/**

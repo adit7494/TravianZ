@@ -37,21 +37,54 @@
 // accessed dynamically in the original - here we just put them in a single array,
 // without changing where the values ​​come from.
 $heroFullData = [
-	1  => $h1_full  ?? [],
-	2  => $h2_full  ?? [],
-	3  => $h3_full  ?? [],
-	5  => $h5_full  ?? [],
-	6  => $h6_full  ?? [],
-	11 => $h11_full ?? [],
-	12 => $h12_full ?? [],
-	13 => $h13_full ?? [],
-	15 => $h15_full ?? [],
-	16 => $h16_full ?? [],
-	21 => $h21_full ?? [],
-	22 => $h22_full ?? [],
-	24 => $h24_full ?? [],
-	25 => $h25_full ?? [],
-	26 => $h26_full ?? [],
+    // Romans
+    1  => $h1_full  ?? [],
+    2  => $h2_full  ?? [],
+    3  => $h3_full  ?? [],
+    5  => $h5_full  ?? [],
+    6  => $h6_full  ?? [],
+
+    // Teutons
+    11 => $h11_full ?? [],
+    12 => $h12_full ?? [],
+    13 => $h13_full ?? [],
+    15 => $h15_full ?? [],
+    16 => $h16_full ?? [],
+
+    // Gauls
+    21 => $h21_full ?? [],
+    22 => $h22_full ?? [],
+    24 => $h24_full ?? [],
+    25 => $h25_full ?? [],
+    26 => $h26_full ?? [],
+
+    // Huns
+    51 => $h51_full ?? [],
+    53 => $h53_full ?? [],
+    54 => $h54_full ?? [],
+    55 => $h55_full ?? [],
+    56 => $h56_full ?? [],
+
+    // Egyptians
+    61 => $h61_full ?? [],
+    62 => $h62_full ?? [],
+    63 => $h63_full ?? [],
+    65 => $h65_full ?? [],
+    66 => $h66_full ?? [],
+
+    // Spartans
+    71 => $h71_full ?? [],
+    72 => $h72_full ?? [],
+    73 => $h73_full ?? [],
+    75 => $h75_full ?? [],
+    76 => $h76_full ?? [],
+
+    // Vikings
+    81 => $h81_full ?? [],
+    83 => $h83_full ?? [],
+    84 => $h84_full ?? [],
+    85 => $h85_full ?? [],
+    86 => $h86_full ?? [],
 ];
 
 // The "can be resurrected" line was duplicated identically in the original: one version
@@ -151,15 +184,26 @@ foreach ($heroes as $hero_datarow) {
             </tr>
     </table>
 		<?php
-	} elseif (!$reviving) {
-		if (in_array($hero_datarow['unit'], [1, 11, 21])) {
-			// basic unit of the tribe - available without research
-			echo $renderReviveRow($hero_datarow, $name, $wood, $clay, $iron, $crop, $training_time, $id);
-		} else {
-			if ($database->checkIfResearched($village->wid, 't' . $hero_datarow['unit']) != 0) {
-				echo $renderReviveRow($hero_datarow, $name, $wood, $clay, $iron, $crop, $training_time, $id);
-			}
-		}
+	} elseif (!$reviving && $hero_datarow['dead'] == 1) {
+		/**
+		 * Only a DEAD hero gets a revive row: $heroes holds every hero row of
+		 * the player, so without this guard a hero who is merely in training
+		 * was offered for revival as well (the action below is already gated
+		 * on dead == 1, so the button did nothing).
+		 *
+		 * BUG REPARAT: invierea cerea ca unitatea EROULUI sa fie cercetata in
+		 * satul CURENT.
+		 *
+		 * Eroul e insa antrenat o singura data, in satul lui de origine, si se
+		 * poate muta oriunde. Daca murea intr-un sat care nu avea cercetata
+		 * acea unitate, butonul de inviere pur si simplu nu aparea - eroul
+		 * ramanea mort pentru totdeauna, desi satul avea Conacul.
+		 *
+		 * Cercetarea conteaza la ANTRENAREA unui erou nou, nu la invierea unuia
+		 * existent: acela a fost deja platit si antrenat. Singura conditie e
+		 * Conacul din satul unde se afla acum.
+		 */
+		echo $renderReviveRow($hero_datarow, $name, $wood, $clay, $iron, $crop, $training_time, $id);
 	}
 
 	if (isset($_GET['revive']) && $_GET['revive'] == 1 && isset($_GET['hid']) && $_GET['hid'] == $hero_datarow['heroid'] && $hero_datarow['inrevive'] == 0 && $hero_datarow['intraining'] == 0 && $hero_datarow['dead'] == 1) {

@@ -47,7 +47,7 @@ if(isset($_GET['newdid'])){
 	}else if(isset($_GET['z'])){
 		header("Location: ".$_SERVER['PHP_SELF']."?z=".$_GET['z']);
 		exit();
-	}else if($_GET['id'] > 0){
+	}else if(isset($_GET['id']) && $_GET['id'] > 0){
 		header("Location: ".$_SERVER['PHP_SELF']);
 		exit();
 	}
@@ -59,6 +59,11 @@ if(isset($_GET['w'])) $w = preg_replace("/[^a-zA-Z0-9_-]/", "", $_GET['w']);
 if(isset($_GET['r'])) $r = preg_replace("/[^a-zA-Z0-9_-]/", "", $_GET['r']);
 if(isset($_GET['delprisoners'])){
 	$delprisoners = preg_replace("/[^a-zA-Z0-9_-]/", "", $_GET['delprisoners']);
+}
+// T4 hero port: release (destroy) captured oasis animals from a nature
+// enforcement row (from = 0). Same sanitization as delprisoners.
+if(isset($_GET['releaseanimals'])){
+	$releaseanimals = preg_replace("/[^0-9]/", "", $_GET['releaseanimals']);
 }
 if(isset($_GET['o'])){
 	$o = preg_replace("/[^a-zA-Z0-9_-]/", "", $_GET['o']);
@@ -83,10 +88,7 @@ $process = $units->procUnits($_POST);
 
 <html>
 <head>
-<title><?php
-
-echo SERVER_NAME.' - Send Troops'?>
-</title>
+<title><?php echo SERVER_NAME.' - Send Troops'?></title>
 <link rel="shortcut icon" href="favicon.ico" />
 <meta http-equiv="cache-control" content="max-age=0" />
 <meta http-equiv="pragma" content="no-cache" />
@@ -96,31 +98,17 @@ echo SERVER_NAME.' - Send Troops'?>
 <script src="mt-full.js?0faab" type="text/javascript"></script>
 <script src="unx.js?f4b7h" type="text/javascript"></script>
 <script src="new.js?0faab" type="text/javascript"></script>
-<link href="<?php
-
-echo GP_LOCATE;
-
-?>lang/en/lang.css?f4b7d"
-	rel="stylesheet" type="text/css" />
-<link href="<?php
-
-echo GP_LOCATE;
-
-?>lang/en/compact.css?f4b7i"
-	rel="stylesheet" type="text/css" />
-	<?php
+<link href="<?php echo GP_LOCATE; ?>lang/en/lang.css?f4b7d" rel="stylesheet" type="text/css" />
+<link href="<?php echo GP_LOCATE; ?>lang/en/compact.css?f4b7i" rel="stylesheet" type="text/css" />
+<?php
 	
-	if($session->gpack == null || GP_ENABLE == false){
-		echo "
+	// GP_LOCATE contine deja pachetul efectiv: alegerea jucatorului cand
+	// e permisa si valida, altfel pachetul serverului (vezi config.php).
+	echo "
 	<link href='".GP_LOCATE."travian.css?e21d2' rel='stylesheet' type='text/css' />
 	<link href='".GP_LOCATE."lang/en/lang.css?e21d2' rel='stylesheet' type='text/css' />";
-	}else{
-		echo "
-	<link href='".$session->gpack."travian.css?e21d2' rel='stylesheet' type='text/css' />
-	<link href='".$session->gpack."lang/en/lang.css?e21d2' rel='stylesheet' type='text/css' />";
-	}
 	
-	?>
+?>
 	<script type="text/javascript">
 		window.addEvent('domready', start);
 	</script>
@@ -169,6 +157,12 @@ if(!empty($id)){
 		include("Templates/a2b/search.tpl");
 	}
 }else if(isset($delprisoners) && !empty($delprisoners)) $units->deletePrisoners($delprisoners);
+else if(isset($releaseanimals) && !empty($releaseanimals)){
+	// T4 hero port: destroy captured animals, then back to the rally point.
+	$units->releaseNatureEnforcement($releaseanimals);
+	header("Location: build.php?id=39");
+	exit;
+}
 else{
 	if(isset($process['0'])){
 		$coor = $database->getCoor($process['0']);

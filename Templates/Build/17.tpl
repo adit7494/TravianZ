@@ -46,7 +46,8 @@ if ($x!== '' && $y!== '' && is_numeric($x) && is_numeric($y)) {
     $getwref = (int)$database->getVilWref((int)$x, (int)$y);
     $checkexist = $database->checkVilExist($getwref);
 } elseif ($dname!== '') {
-    $getwref = (int)$database->getVillageByName($dname);
+    // Accepta si formatul dat de autocomplete pentru nume ambigue: "Nume (x|y)".
+    $getwref = (int) $database->resolveVillageInput($dname, (int) ($session->uid ?? 0));
     $checkexist = $database->checkVilExist($getwref);
 }
 

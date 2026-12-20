@@ -1,11 +1,21 @@
 <?php
+
 #################################################################################
-#  Refactor incremental SAFE - Reports Overview (all.tpl)
-#  - Reduced duplicate DB calls (caching user data)
-#  - Safer pagination handling
-#  - PHP 5.6+ / 7+ compatible
-#  - Logic preserved 100%
-#  - Minor SQL safety improvement (cast uid already present, kept safe)
+##                -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-               ##
+## --------------------------------------------------------------------------- ##
+##  Filename       : all.tpl                                                   ##
+##  Type           : Reports Inbox - List and Filters                          ##
+## --------------------------------------------------------------------------- ##
+##  Developed by   : Shadow                                                    ##
+## --------------------------------------------------------------------------- ##
+##  Contact        : cata7007@gmail.com                                        ##
+##  Project        : TravianZ                                                  ##
+##  URLs:          : https://travianz.org                                      ##
+##  GitHub         : https://github.com/Shadowss/TravianZ                      ##
+## --------------------------------------------------------------------------- ##
+##  License        : TravianZ Project                                          ##
+##  Copyright      : TravianZ (c) 2010-2026. All rights reserved.              ##
+## --------------------------------------------------------------------------- ##
 #################################################################################
 
 // ======================== NOTICE TYPES ========================
@@ -38,6 +48,9 @@ $noticeClass = [
 // Settler reports (issue #178) - sparse indices 24/25
 $noticeClass[24] = TZ_RT_NEW_VILLAGE;
 $noticeClass[25] = TZ_RT_VALLEY_OCCUPIED;
+// HERO T4 REPORTS - sparse indices 24/25
+$noticeClass[26] = HERO_ADV_MOV_OUT;
+$noticeClass[27] = HERO_ADV_MOV_BACK;       
 
 // ======================== GOLD CHECK (cached query) ========================
 $uid = (int)$session->uid;
@@ -55,7 +68,14 @@ $t = isset($_GET['t']) ? (int)$_GET['t'] : 0;
 $o = isset($_GET['o']) ? (int)$_GET['o'] : 0;
 
 // ======================== URL BUILD HELP ========================
-$queryBase = (!empty($_GET['t'])) ? 't='.$_GET['t'].'&amp;' : '';
+// Baza pentru linkurile de paginare. Pastreaza si filtrul de rezultat (f),
+// altfel trecerea la pagina urmatoare l-ar pierde si ai vedea din nou toate
+// rapoartele de lupta.
+$queryBase = (!empty($_GET['t'])) ? 't='.(int)$_GET['t'].'&amp;' : '';
+
+if (!empty($_GET['t']) && (int)$_GET['t'] === 3 && !empty($_GET['f'])) {
+    $queryBase .= 'f='.(int)$_GET['f'].'&amp;';
+}
 
 ?>
 
@@ -67,7 +87,12 @@ $queryBase = (!empty($_GET['t'])) ? 't='.$_GET['t'].'&amp;' : '';
 <tr>
     <th colspan="2"><?php echo SUBJECT; ?>:</th>
     <th class="sent">
-        <a href="berichte.php?o=1<?php echo (!empty($_GET['t']) ? '&amp;t='.$_GET['t'] : ''); ?>"><?php echo SENT; ?></a>
+        <a href="berichte.php?o=1<?php
+            echo (!empty($_GET['t']) ? '&amp;t='.(int)$_GET['t'] : '');
+            // pastram si filtrul de rezultat la sortare
+            echo (!empty($_GET['t']) && (int)$_GET['t'] === 3 && !empty($_GET['f']))
+                ? '&amp;f='.(int)$_GET['f'] : '';
+        ?>"><?php echo SENT; ?></a>
     </th>
 </tr>
 </thead>

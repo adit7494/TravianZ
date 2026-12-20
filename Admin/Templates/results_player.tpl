@@ -33,14 +33,14 @@
 </style>
 
 <div class="search-wrap">
-  <div class="search-head">Found players (<?php echo count($result);?>)</div>
+  <div class="search-head"><?= sprintf(ADM_LOOKUP_FOUND, ADM_LOOKUP_PLAYERS, count($result)) ?></div>
 
   <table class="search-table">
 	<tr>
-		<td>UID</td>
-		<td>PLAYER</td>
-		<td>VILLAGES</td>
-		<td>POP</td>
+		<td><?php echo ADM_UID_2; ?></td>
+		<td><?php echo ADM_PLAYER_3; ?></td>
+		<td><?php echo ADM_VILLAGES_2; ?></td>
+		<td><?php echo ADM_POP_2; ?></td>
 	</tr>
 <?php
 if($result){
@@ -61,7 +61,7 @@ if($result){
 ';
     }
 } else {
-    echo '<tr><td colspan="4" class="no-res">No results</td></tr>';
+    echo '<tr><td colspan="4" class="no-res">'.ADM_LOOKUP_NO_MATCHES.'</td></tr>';
 }
 ?>
   </table>

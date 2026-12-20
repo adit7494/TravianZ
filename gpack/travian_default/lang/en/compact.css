@@ -2538,9 +2538,17 @@ div.statistics div#submenu img {
     margin-left: 5px;
 }
 div.statistics div#submenu2 {
-    left: 29px;
-    position: absolute;
-    top: 107px;
+    position: static;
+    display: block;
+    margin: 6px 0 10px 29px;
+    padding: 0;
+    overflow: hidden;
+    line-height: 0;
+}
+div.statistics div#submenu2:after {
+    content: "";
+    display: block;
+    clear: both;
 }
 div.statistics div#submenu2 img {
     float: left;
@@ -5916,6 +5924,25 @@ div#textmenu span {
 div#textmenu a.selected {
     border-bottom: 1px dashed Silver;
 }
+/* Buton "Read All" din berichte.php - stilizat sa se potriveasca cu linkurile de tab din #textmenu */
+div#textmenu.rpt-readall {
+    text-align: right;
+}
+button.rpt-readall-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: #71D000;
+    font-weight: bold;
+    font-size: 13px;
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+button.rpt-readall-btn:hover {
+    color: #00BC00;
+}
 .none {
     color: #C0C0C0;
 }
@@ -6092,6 +6119,9 @@ div.village1 table#movements .a2, div.village1 table#movements .d2 {
 }
 div.village1 table#movements .a3, div.village1 table#movements .d3 {
     color: #B500A3;
+}
+div.village1 table#movements .adv {
+    color: #0000FF;
 }
 div.village2 div#village_map div#levels div {
     font-family: Arial,Helvetica;
@@ -6793,42 +6823,52 @@ img.u41, img.u42, img.u43, img.u44, img.u45, img.u46, img.u47, img.u48, img.u49,
     background-image: url("../../img/u/v5_natars2.gif");
 }
 img.u51, img.u52, img.u53, img.u54, img.u55, img.u56, img.u57, img.u58, img.u59, img.u60 {
-    background-image: url("../../img/u/v6_monsters2.gif");
+    background-image: url("../../img/u/v6_huns2.gif");
 }
+img.u61, img.u62, img.u63, img.u64, img.u65, img.u66, img.u67, img.u68, img.u69, img.u70 {
+    background-image: url("../../img/u/v7_egyptians2.gif");
+}
+img.u71, img.u72, img.u73, img.u74, img.u75, img.u76, img.u77, img.u78, img.u79, img.u80 {
+    background-image: url("../../img/u/v8_spartans2.gif");
+}
+img.u81, img.u82, img.u83, img.u84, img.u85, img.u86, img.u87, img.u88, img.u89, img.u90 {
+    background-image: url("../../img/u/v9_vikings2.gif");
+}
+
 img.uhab, img.ucata, img.ustock, img.uwall, img.ubarr, img.upal, img.ugeb, img.uhero, img.uunits, img.app {
     background-image: url("../../img/u/specials.gif");
 }
-img.u1, img.u11, img.u21, img.u31, img.u41, img.u51, img.uhab {
+img.u1, img.u11, img.u21, img.u31, img.u41, img.u51, img.u61, img.u71, img.u81, img.uhab {
     background-position: 0 0;
 }
-img.u2, img.u12, img.u22, img.u32, img.u42, img.u52, img.ucata {
+img.u2, img.u12, img.u22, img.u32, img.u42, img.u52, img.u62, img.u72, img.u82, img.ucata {
     background-position: -19px 0;
 }
-img.u3, img.u13, img.u23, img.u33, img.u43, img.u53, img.ustock {
+img.u3, img.u13, img.u23, img.u33, img.u43, img.u53, img.u63, img.u73, img.u83, img.ustock {
     background-position: -38px 0;
 }
-img.u4, img.u14, img.u24, img.u34, img.u44, img.u54, img.uwall {
+img.u4, img.u14, img.u24, img.u34, img.u44, img.u54, img.u64, img.u74, img.u84, img.uwall {
     background-position: -57px 0;
 }
-img.u5, img.u15, img.u25, img.u35, img.u45, img.u55, img.ubarr {
+img.u5, img.u15, img.u25, img.u35, img.u45, img.u55, img.u65, img.u75, img.u85, img.ubarr {
     background-position: -76px 0;
 }
-img.u6, img.u16, img.u26, img.u36, img.u46, img.u56, img.upal {
+img.u6, img.u16, img.u26, img.u36, img.u46, img.u56, img.u66, img.u76, img.u86, img.upal {
     background-position: -95px 0;
 }
-img.u7, img.u17, img.u27, img.u37, img.u47, img.u57, img.ugeb {
+img.u7, img.u17, img.u27, img.u37, img.u47, img.u57, img.u67, img.u77, img.u87, img.ugeb {
     background-position: -114px 0;
 }
-img.u8, img.u18, img.u28, img.u38, img.u48, img.u58, img.uhero {
+img.u8, img.u18, img.u28, img.u38, img.u48, img.u58, img.u68, img.u78, img.u88, img.uhero {
     background-position: -133px 0;
 }
-img.u9, img.u19, img.u29, img.u39, img.u49, img.u59, img.uunits {
+img.u9, img.u19, img.u29, img.u39, img.u49, img.u59, img.u69, img.u79, img.u89, img.uunits {
     background-position: -152px 0;
 }
 img.app {
     background-position: -170px 0;
 }
-img.u10, img.u20, img.u30, img.u40, img.u50, img.u60 {
+img.u10, img.u20, img.u30, img.u40, img.u50, img.u60, img.u70, img.u80, img.u90 {
     background-position: -171px 0;
 }
 img.u98 {
@@ -6851,6 +6891,18 @@ span.tribe2 {
 }
 span.tribe3 {
     background-image: url("../../img/u/29.gif");
+}
+span.tribe6 {
+    background-image: url("../../img/u/59.gif");
+}
+span.tribe7 {
+    background-image: url("../../img/u/69.gif");
+}
+span.tribe8 {
+    background-image: url("../../img/u/79.gif");
+}
+span.tribe9 {
+    background-image: url("../../img/u/89.gif");
 }
 img.att_all {
     background-image: url("../../img/a/att_all.gif");
@@ -7851,6 +7903,9 @@ div.alliance div#submenu img.btn_def, div.statistics div#submenu img.btn_def {
 div.alliance div#submenu img.btn_off, div.statistics div#submenu img.btn_off {
     background-image: url("../../img/s/off.gif");
 }
+div.statistics div#submenu img.btn_stats {
+    background-image: url("../../img/s/stats.gif");
+}
 div.statistics div#submenu img.btn_top10 {
     background-image: url("../../img/s/top10.gif");
 }
@@ -7870,6 +7925,18 @@ div.statistics div#submenu2 img.btn_v2 {
 }
 div.statistics div#submenu2 img.btn_v3 {
     background-image: url("../../img/s/v3.gif");
+}
+div.statistics div#submenu2 img.btn_v6 {
+    background-image: url("../../img/s/v6.gif");
+}
+div.statistics div#submenu2 img.btn_v7 {
+    background-image: url("../../img/s/v7.gif");
+}
+div.statistics div#submenu2 img.btn_v8 {
+    background-image: url("../../img/s/v8.gif");
+}
+div.statistics div#submenu2 img.btn_v9 {
+    background-image: url("../../img/s/v9.gif");
 }
 div.forum img.switch_admin {
     background-image: url("../../img/f/switch_admin.gif");
@@ -8475,6 +8542,18 @@ img.g29 {
 img.g29b {
     background-image: url("../../img/g/g29b.gif");
 }
+/* Zidurile triburilor vechi: regulile lipseau, desi imaginile exista in
+   img/g/. De aceea in pagina de constructie se vedea zidul la triburile noi
+   (Huni, Egipteni, Spartani, Vikingi) dar nu si la Romani, Teutoni si Gali. */
+img.g31 {
+    background-image: url("../../img/g/g31.gif");
+}
+img.g32 {
+    background-image: url("../../img/g/g32.gif");
+}
+img.g33 {
+    background-image: url("../../img/g/g33.gif");
+}
 img.g30 {
     background-image: url("../../img/g/g30.gif");
 }
@@ -8546,6 +8625,54 @@ img.g42 {
 }
 img.g42b {
     background-image: url("../../img/g/g42b.gif");
+}
+img.g43 {
+    background-image: url("../../img/g/g43.gif");
+}
+img.g43b {
+    background-image: url("../../img/g/g43b.gif");
+}
+img.g44 {
+    background-image: url("../../img/g/g44.gif");
+}
+img.g44b {
+    background-image: url("../../img/g/g44b.gif");
+}
+img.g45 {
+    background-image: url("../../img/g/g45.gif");
+}
+img.g45b {
+    background-image: url("../../img/g/g45b.gif");
+}
+img.g46 {
+    background-image: url("../../img/g/g46.gif");
+}
+img.g46b {
+    background-image: url("../../img/g/g46b.gif");
+}
+img.g47 {
+    background-image: url("../../img/g/g47.gif");
+}
+img.g47b {
+    background-image: url("../../img/g/g47b.gif");
+}
+img.g48 {
+    background-image: url("../../img/g/g48.gif");
+}
+img.g48b {
+    background-image: url("../../img/g/g48b.gif");
+}
+img.g49 {
+    background-image: url("../../img/g/g49.gif");
+}
+img.g49b {
+    background-image: url("../../img/g/g49b.gif");
+}
+img.g50 {
+    background-image: url("../../img/g/g50.gif");
+}
+img.g50b {
+    background-image: url("../../img/g/g50b.gif");
 }
 img.g43 {
     background-image: url("../../img/g/g43.gif");
@@ -8697,6 +8824,18 @@ div.village2 div.d2_11 {
 }
 div.village2 div.d2_12 {
     background-image: url("../../img/g/bg12.jpg");
+}
+div.village2 div.d2_16 {
+    background-image: url("../../img/g/bg16.jpg");
+}
+div.village2 div.d2_17 {
+    background-image: url("../../img/g/bg17.jpg");
+}
+div.village2 div.d2_18 {
+    background-image: url("../../img/g/bg18.jpg");
+}
+div.village2 div.d2_19 {
+    background-image: url("../../img/g/bg19.jpg");
 }
 div.village2 div#village_map img.iso {
     background-image: url("../../img/g/iso.gif");
@@ -9060,6 +9199,126 @@ body.manual img.big_u29 {
 body.manual img.big_u30 {
     background-image: url("../../img/u2/u30.gif");
 }
+body.manual img.big_u51 {
+    background-image: url("../../img/u2/u51.gif");
+}
+body.manual img.big_u52 {
+    background-image: url("../../img/u2/u52.gif");
+}
+body.manual img.big_u53 {
+    background-image: url("../../img/u2/u53.gif");
+}
+body.manual img.big_u54 {
+    background-image: url("../../img/u2/u54.gif");
+}
+body.manual img.big_u55 {
+    background-image: url("../../img/u2/u55.gif");
+}
+body.manual img.big_u56 {
+    background-image: url("../../img/u2/u56.gif");
+}
+body.manual img.big_u57 {
+    background-image: url("../../img/u2/u57.gif");
+}
+body.manual img.big_u58 {
+    background-image: url("../../img/u2/u58.gif");
+}
+body.manual img.big_u59 {
+    background-image: url("../../img/u2/u59.gif");
+}
+body.manual img.big_u60 {
+    background-image: url("../../img/u2/u60.gif");
+}
+body.manual img.big_u61 {
+    background-image: url("../../img/u2/u61.gif");
+}
+body.manual img.big_u62 {
+    background-image: url("../../img/u2/u62.gif");
+}
+body.manual img.big_u63 {
+    background-image: url("../../img/u2/u63.gif");
+}
+body.manual img.big_u64 {
+    background-image: url("../../img/u2/u64.gif");
+}
+body.manual img.big_u65 {
+    background-image: url("../../img/u2/u65.gif");
+}
+body.manual img.big_u66 {
+    background-image: url("../../img/u2/u66.gif");
+}
+body.manual img.big_u67 {
+    background-image: url("../../img/u2/u67.gif");
+}
+body.manual img.big_u68 {
+    background-image: url("../../img/u2/u68.gif");
+}
+body.manual img.big_u69 {
+    background-image: url("../../img/u2/u69.gif");
+}
+body.manual img.big_u70 {
+    background-image: url("../../img/u2/u70.gif");
+}
+body.manual img.big_u71 {
+    background-image: url("../../img/u2/u71.gif");
+}
+body.manual img.big_u72 {
+    background-image: url("../../img/u2/u72.gif");
+}
+body.manual img.big_u73 {
+    background-image: url("../../img/u2/u73.gif");
+}
+body.manual img.big_u74 {
+    background-image: url("../../img/u2/u74.gif");
+}
+body.manual img.big_u75 {
+    background-image: url("../../img/u2/u75.gif");
+}
+body.manual img.big_u76 {
+    background-image: url("../../img/u2/u76.gif");
+}
+body.manual img.big_u77 {
+    background-image: url("../../img/u2/u77.gif");
+}
+body.manual img.big_u78 {
+    background-image: url("../../img/u2/u78.gif");
+}
+body.manual img.big_u79 {
+    background-image: url("../../img/u2/u79.gif");
+}
+body.manual img.big_u80 {
+    background-image: url("../../img/u2/u80.gif");
+}
+body.manual img.big_u81 {
+    background-image: url("../../img/u2/u81.gif");
+}
+body.manual img.big_u82 {
+    background-image: url("../../img/u2/u82.gif");
+}
+body.manual img.big_u83 {
+    background-image: url("../../img/u2/u83.gif");
+}
+body.manual img.big_u84 {
+    background-image: url("../../img/u2/u84.gif");
+}
+body.manual img.big_u85 {
+    background-image: url("../../img/u2/u85.gif");
+}
+body.manual img.big_u86 {
+    background-image: url("../../img/u2/u86.gif");
+}
+body.manual img.big_u87 {
+    background-image: url("../../img/u2/u87.gif");
+}
+body.manual img.big_u88 {
+    background-image: url("../../img/u2/u88.gif");
+}
+body.manual img.big_u89 {
+    background-image: url("../../img/u2/u89.gif");
+}
+body.manual img.big_u90 {
+    background-image: url("../../img/u2/u90.gif");
+}
 div.plus table#gold_features td.preview img {
     height: 150px;
     width: 150px;
@@ -9295,8 +9554,160 @@ input.accept{width:12px;height:12px;background-image:url(../../img/a/acc.gif);}
     text-align:center;
     margin-top:15px;
 }
-
+/* Waterworks (Egipteni): bonusul efectiv al oazelor in 37_land */
+#oases td.res span.ww_base {
+    color: #999;
+    font-size: 10px;
+    text-decoration: line-through;
+}
+p.ww_summary {
+    margin: 6px 0 0 0;
+    padding: 5px 8px;
+    background: #f3f6ec;
+    border: 1px solid #d9e2c4;
+    border-radius: 3px;
+    font-size: 11px;
+    color: #4a5a2a;
+}
+p.ww_summary img.building {
+    vertical-align: middle;
+    margin-right: 4px;
+}
 .error{
     color:red;
     margin-top:10px;
 }
+
+/* Iconitele de trib din statistici, centrate (submenu2 centrat).
+   Regulile originale le pun cu float:left si un margin-left de 29px, deci
+   raman lipite in stanga. Aici anulam plutirea si le asezam pe mijloc.
+   Se aplica tuturor paginilor de clasament care au acest submeniu. */
+div.statistics div#submenu2 {
+    margin: 6px 0 10px 0;
+    text-align: center;
+}
+div.statistics div#submenu2 img {
+    float: none;
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 2px;
+}
+/* ==========================================================================
+   Minunea Lumii, cate un stil pentru fiecare trib.
+
+   Clasa de trib (.wwt1 ... .wwt9) se pune peste cea de nivel (.g40_x).
+   Triburile fara imagini pe disc nu primesc clasa, deci raman pe regulile
+   originale (fallback automat).
+
+   IMPORTANT - de ce sunt doua sectiuni:
+   imaginea se aplica peste tot (harta satului SI logo-ul din pagina de
+   constructie), dar inaltimea si pozitia DOAR pe harta. Pe pagina de
+   constructie logo-ul are 100px si trebuie sa ramana asa; o regula de
+   inaltime globala l-ar umfla si ar strica asezarea.
+
+   INCADRARE: minunea creste in sus dintr-o baza fixa, la 267px.
+   Schimba BASE in genereaza-ww.py si regenereaza. Mai mic = mai sus.
+   (Jocul original folosea 292px.)
+   ========================================================================== */
+
+/* --- 1. IMAGINEA: se aplica oriunde apare minunea --- */
+/* trib 1 */
+img.wwt1.g40 { background-image: url("../../img/g/ww/t1/g40_0.png"); }
+img.wwt1.g40_1 { background-image: url("../../img/g/ww/t1/g40_1.png"); }
+img.wwt1.g40_2 { background-image: url("../../img/g/ww/t1/g40_2.png"); }
+img.wwt1.g40_3 { background-image: url("../../img/g/ww/t1/g40_3.png"); }
+img.wwt1.g40_4 { background-image: url("../../img/g/ww/t1/g40_4.png"); }
+img.wwt1.g40_5 { background-image: url("../../img/g/ww/t1/g40_5.png"); }
+/* trib 2 */
+img.wwt2.g40 { background-image: url("../../img/g/ww/t2/g40_0.png"); }
+img.wwt2.g40_1 { background-image: url("../../img/g/ww/t2/g40_1.png"); }
+img.wwt2.g40_2 { background-image: url("../../img/g/ww/t2/g40_2.png"); }
+img.wwt2.g40_3 { background-image: url("../../img/g/ww/t2/g40_3.png"); }
+img.wwt2.g40_4 { background-image: url("../../img/g/ww/t2/g40_4.png"); }
+img.wwt2.g40_5 { background-image: url("../../img/g/ww/t2/g40_5.png"); }
+/* trib 3 */
+img.wwt3.g40 { background-image: url("../../img/g/ww/t3/g40_0.png"); }
+img.wwt3.g40_1 { background-image: url("../../img/g/ww/t3/g40_1.png"); }
+img.wwt3.g40_2 { background-image: url("../../img/g/ww/t3/g40_2.png"); }
+img.wwt3.g40_3 { background-image: url("../../img/g/ww/t3/g40_3.png"); }
+img.wwt3.g40_4 { background-image: url("../../img/g/ww/t3/g40_4.png"); }
+img.wwt3.g40_5 { background-image: url("../../img/g/ww/t3/g40_5.png"); }
+/* trib 6 */
+img.wwt6.g40 { background-image: url("../../img/g/ww/t6/g40_0.png"); }
+img.wwt6.g40_1 { background-image: url("../../img/g/ww/t6/g40_1.png"); }
+img.wwt6.g40_2 { background-image: url("../../img/g/ww/t6/g40_2.png"); }
+img.wwt6.g40_3 { background-image: url("../../img/g/ww/t6/g40_3.png"); }
+img.wwt6.g40_4 { background-image: url("../../img/g/ww/t6/g40_4.png"); }
+img.wwt6.g40_5 { background-image: url("../../img/g/ww/t6/g40_5.png"); }
+/* trib 7 */
+img.wwt7.g40 { background-image: url("../../img/g/ww/t7/g40_0.png"); }
+img.wwt7.g40_1 { background-image: url("../../img/g/ww/t7/g40_1.png"); }
+img.wwt7.g40_2 { background-image: url("../../img/g/ww/t7/g40_2.png"); }
+img.wwt7.g40_3 { background-image: url("../../img/g/ww/t7/g40_3.png"); }
+img.wwt7.g40_4 { background-image: url("../../img/g/ww/t7/g40_4.png"); }
+img.wwt7.g40_5 { background-image: url("../../img/g/ww/t7/g40_5.png"); }
+/* trib 8 (provizoriu: imagini de la romani) */
+img.wwt8.g40 { background-image: url("../../img/g/ww/t8/g40_0.png"); }
+img.wwt8.g40_1 { background-image: url("../../img/g/ww/t8/g40_1.png"); }
+img.wwt8.g40_2 { background-image: url("../../img/g/ww/t8/g40_2.png"); }
+img.wwt8.g40_3 { background-image: url("../../img/g/ww/t8/g40_3.png"); }
+img.wwt8.g40_4 { background-image: url("../../img/g/ww/t8/g40_4.png"); }
+img.wwt8.g40_5 { background-image: url("../../img/g/ww/t8/g40_5.png"); }
+/* trib 9 (provizoriu: imagini de la romani) */
+img.wwt9.g40 { background-image: url("../../img/g/ww/t9/g40_0.png"); }
+img.wwt9.g40_1 { background-image: url("../../img/g/ww/t9/g40_1.png"); }
+img.wwt9.g40_2 { background-image: url("../../img/g/ww/t9/g40_2.png"); }
+img.wwt9.g40_3 { background-image: url("../../img/g/ww/t9/g40_3.png"); }
+img.wwt9.g40_4 { background-image: url("../../img/g/ww/t9/g40_4.png"); }
+img.wwt9.g40_5 { background-image: url("../../img/g/ww/t9/g40_5.png"); }
+
+/* --- 2. INALTIMEA SI POZITIA: doar pe harta satului --- */
+/* trib 1 */
+div.village2 div#village_map img.wwt1.g40 { height: 174px; top: 93px; }
+div.village2 div#village_map img.wwt1.g40_1 { height: 173px; top: 94px; }
+div.village2 div#village_map img.wwt1.g40_2 { height: 180px; top: 87px; }
+div.village2 div#village_map img.wwt1.g40_3 { height: 217px; top: 50px; }
+div.village2 div#village_map img.wwt1.g40_4 { height: 302px; top: -35px; }
+div.village2 div#village_map img.wwt1.g40_5 { height: 302px; top: -35px; }
+/* trib 2 */
+div.village2 div#village_map img.wwt2.g40 { height: 146px; top: 121px; }
+div.village2 div#village_map img.wwt2.g40_1 { height: 244px; top: 23px; }
+div.village2 div#village_map img.wwt2.g40_2 { height: 231px; top: 36px; }
+div.village2 div#village_map img.wwt2.g40_3 { height: 285px; top: -18px; }
+div.village2 div#village_map img.wwt2.g40_4 { height: 285px; top: -18px; }
+div.village2 div#village_map img.wwt2.g40_5 { height: 302px; top: -35px; }
+/* trib 3 */
+div.village2 div#village_map img.wwt3.g40 { height: 259px; top: 8px; }
+div.village2 div#village_map img.wwt3.g40_1 { height: 258px; top: 9px; }
+div.village2 div#village_map img.wwt3.g40_2 { height: 259px; top: 8px; }
+div.village2 div#village_map img.wwt3.g40_3 { height: 256px; top: 11px; }
+div.village2 div#village_map img.wwt3.g40_4 { height: 262px; top: 5px; }
+div.village2 div#village_map img.wwt3.g40_5 { height: 261px; top: 6px; }
+/* trib 6 */
+div.village2 div#village_map img.wwt6.g40 { height: 97px; top: 170px; }
+div.village2 div#village_map img.wwt6.g40_1 { height: 140px; top: 127px; }
+div.village2 div#village_map img.wwt6.g40_2 { height: 210px; top: 57px; }
+div.village2 div#village_map img.wwt6.g40_3 { height: 300px; top: -33px; }
+div.village2 div#village_map img.wwt6.g40_4 { height: 300px; top: -33px; }
+div.village2 div#village_map img.wwt6.g40_5 { height: 302px; top: -35px; }
+/* trib 7 */
+div.village2 div#village_map img.wwt7.g40 { height: 133px; top: 134px; }
+div.village2 div#village_map img.wwt7.g40_1 { height: 155px; top: 112px; }
+div.village2 div#village_map img.wwt7.g40_2 { height: 183px; top: 84px; }
+div.village2 div#village_map img.wwt7.g40_3 { height: 270px; top: -3px; }
+div.village2 div#village_map img.wwt7.g40_4 { height: 295px; top: -28px; }
+div.village2 div#village_map img.wwt7.g40_5 { height: 302px; top: -35px; }
+/* trib 8 */
+div.village2 div#village_map img.wwt8.g40 { height: 174px; top: 93px; }
+div.village2 div#village_map img.wwt8.g40_1 { height: 173px; top: 94px; }
+div.village2 div#village_map img.wwt8.g40_2 { height: 180px; top: 87px; }
+div.village2 div#village_map img.wwt8.g40_3 { height: 217px; top: 50px; }
+div.village2 div#village_map img.wwt8.g40_4 { height: 302px; top: -35px; }
+div.village2 div#village_map img.wwt8.g40_5 { height: 302px; top: -35px; }
+/* trib 9 */
+div.village2 div#village_map img.wwt9.g40 { height: 174px; top: 93px; }
+div.village2 div#village_map img.wwt9.g40_1 { height: 173px; top: 94px; }
+div.village2 div#village_map img.wwt9.g40_2 { height: 180px; top: 87px; }
+div.village2 div#village_map img.wwt9.g40_3 { height: 217px; top: 50px; }
+div.village2 div#village_map img.wwt9.g40_4 { height: 302px; top: -35px; }
+div.village2 div#village_map img.wwt9.g40_5 { height: 302px; top: -35px; }

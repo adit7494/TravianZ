@@ -33,13 +33,13 @@
 </style>
 
 <div class="search-wrap">
-  <div class="search-head">Found emails (<?php echo count($result);?>)</div>
+  <div class="search-head"><?= sprintf(ADM_LOOKUP_FOUND, ADM_LOOKUP_EMAILS, count($result)) ?></div>
 
   <table class="search-table">
 	<tr>
-		<td>UID</td>
-		<td>NAME</td>
-		<td>EMAIL</td>
+		<td><?php echo ADM_UID_2; ?></td>
+		<td><?php echo ADM_NAME_2; ?></td>
+		<td><?php echo ADM_EMAIL_2; ?></td>
 	</tr>
 <?php if($result){
 for ($i = 0; $i <= count($result)-1; $i++) {
@@ -52,7 +52,7 @@ echo '
 	</tr>
 ';
 }} else {
-echo '<tr><td colspan="3" class="no-res">No results</td></tr>';
+echo '<tr><td colspan="3" class="no-res">'.ADM_LOOKUP_NO_MATCHES.'</td></tr>';
 }
 ?>
   </table>

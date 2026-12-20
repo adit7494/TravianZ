@@ -3,20 +3,26 @@
 #################################################################################
 ##              -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-                 ##
 ## --------------------------------------------------------------------------- ##
-##  Project:       TravianZ                                                    ##
-##  Version:       30.04.2026	           			       			   		   ##
-##  Filename       BBCode.php                                                  ##
-##  Developed by:  Shadow							   						   ##
-##  Refactor by:   Shadow 									 		       	   ##
-##  License:       TravianZ Project                                            ##
-##  Copyright:     TravianZ (c) 2010-2026. All rights reserved.                ##
-##  URLs:          https://travianz.org                                        ##
-##                 https://github.com/Shadowss/TravianZ                        ##
-##                                                                             ##
+##  Filename       : BBCode.php                      	                       ##
+##  Type           : BBCode System Backend                                     ##
+## --------------------------------------------------------------------------- ##
+##  Developed by   : Shadow           			                               ##
+##  Refactored by  : Shadow & Ferywir									       ##
+##  Thanks to      : ronix, InCube, Akakori, Elmar & Kirilloid                 ##
+## --------------------------------------------------------------------------- ##
+##  Contact        : cata7007@gmail.com                                        ##
+##  Project        : TravianZ                                                  ##
+##  URLs:          : https://travianz.org                                      ##
+##  GitHub         : https://github.com/Shadowss/TravianZ                      ##
+## --------------------------------------------------------------------------- ##
+##  License        : TravianZ Project                                          ##
+##  Copyright      : TravianZ (c) 2010-2026. All rights reserved.              ##
+## --------------------------------------------------------------------------- ##
 #################################################################################
 
 include_once("config.php");
-include_once("Lang/" . LANG . ".php");
+require_once __DIR__ . "/Lang/loader.php";
+tz_load_language(LANG);
 
 /**
  * Ensure input exists (avoid undefined variable issues)
@@ -44,8 +50,8 @@ $replace[] = "<i>$1</i>";
 $pattern[] = "/\[u\](.*?)\[\/u\]/is";
 $replace[] = "<u>$1</u>";
 
-/* Unit placeholders tid1 - tid50 */
-for ($i = 1; $i <= 50; $i++) {
+/* Unit placeholders tid1 - tid90 */
+for ($i = 1; $i <= 90; $i++) {
     $pattern[] = "/\[tid{$i}\]/";
     $replace[] = "<img class='unit u{$i}' src='img/x.gif' title='" . constant("U{$i}") . "' alt='" . constant("U{$i}") . "'>";
 }

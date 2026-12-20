@@ -1,11 +1,34 @@
 <?php
+
+#################################################################################
+##                -= YOU MAY NOT REMOVE OR CHANGE THIS NOTICE =-               ##
+## --------------------------------------------------------------------------- ##
+##  Filename       : 15.tpl                                                    ##
+##  Type           : Plus - Activate Gold Club                                 ##
+## --------------------------------------------------------------------------- ##
+##  Developed by   : Shadow                                                    ##
+## --------------------------------------------------------------------------- ##
+##  Contact        : cata7007@gmail.com                                        ##
+##  Project        : TravianZ                                                  ##
+##  URLs:          : https://travianz.org                                      ##
+##  GitHub         : https://github.com/Shadowss/TravianZ                      ##
+## --------------------------------------------------------------------------- ##
+##  License        : TravianZ Project                                          ##
+##  Copyright      : TravianZ (c) 2010-2026. All rights reserved.              ##
+## --------------------------------------------------------------------------- ##
+#################################################################################
+
 // Gold Club activation – 100 gold, atomic
 $uid = (int)$session->uid;
 $wid = (int)$village->wid;
 $now = time();
 $cost = 100;
 
-if($session->sit != 0) {
+// PERMISIUNI SITTER: cumparaturile cu aur.
+// Inlocuieste vechiul "$session->sit", care citea un flag din tabela online
+// scris cu INSERT IGNORE - deci nu se actualiza daca randul exista deja.
+// sitterCan() se bazeaza pe sesiune, deci e mereu corect.
+if(!$session->sitterCan(SITTER_PERM_GOLD)) {
     header("Location: plus.php?id=3"); exit;
 }
 
